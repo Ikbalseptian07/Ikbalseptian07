@@ -313,6 +313,14 @@ const UI = {
   id: {
     hero: "RPP selesai sebelum kopi Anda dingin.",
     heroSub: "Ketik mata pelajaran, kelas, dan topik — Modul Ajar lengkap tersusun dalam hitungan detik.",
+    tagline: "Modul Ajar Kurikulum Merdeka, langsung jadi tanpa ribet",
+    heroNote: "Gratis, tanpa daftar — hasilnya bisa langsung diedit, disimpan, dan dicetak.",
+    infoTitle: "Cara memakai RPP AI",
+    infoS1: "Pilih mata pelajaran dan kelas, lalu ketik topik yang mau diajarkan.",
+    infoS2: "Atur jumlah JP dan semester, lalu tekan tombol buat RPP.",
+    infoS3: "Periksa drafnya — klik bagian mana pun untuk mengedit langsung.",
+    infoS4: "Simpan ke riwayat, salin, unduh sebagai .md, atau cetak ke PDF.",
+    infoNote: "Gratis, tanpa daftar. RPP yang tersimpan hanya ada di peramban Anda. Draf dibuat otomatis — guru tetap meninjau sebelum dipakai mengajar.",
     subject: "Mata Pelajaran", grade: "Kelas", topic: "Topik / Materi", topicPh: "misal: Teks Deskripsi",
     time: "Alokasi Waktu", semester: "Semester", teacher: "Nama Guru (opsional)", teacherPh: "misal: Ikbal Septian, S.Pd.",
     school: "Nama Sekolah (opsional)", schoolPh: "misal: SMP Negeri 1 Baturaja",
@@ -331,6 +339,14 @@ const UI = {
   en: {
     hero: "A lesson plan before your coffee gets cold.",
     heroSub: "Type the subject, grade, and topic — a complete lesson plan, ready in seconds.",
+    tagline: "Kurikulum Merdeka lesson plans, made easy",
+    heroNote: "Free, no sign-up — edit, save, and print right away.",
+    infoTitle: "How to use RPP AI",
+    infoS1: "Pick the subject and grade, then type the topic you want to teach.",
+    infoS2: "Set the number of periods and the semester, then press the generate button.",
+    infoS3: "Check the draft — click any section to edit it directly.",
+    infoS4: "Save it to your history, copy it, download it as .md, or print it to PDF.",
+    infoNote: "Free, no sign-up. Saved plans stay in your browser only. Drafts are generated automatically — teachers still review them before using them in class.",
     subject: "Subject", grade: "Grade", topic: "Topic", topicPh: "e.g. Descriptive Text",
     time: "Time Allocation", semester: "Semester", teacher: "Teacher Name (optional)", teacherPh: "e.g. Ikbal Septian, M.Pd.",
     school: "School Name (optional)", schoolPh: "e.g. Baturaja Junior High School",
@@ -617,8 +633,22 @@ function copyDoc() {
     () => { const r = document.createRange(); r.selectNode($("doc")); const s = getSelection(); s.removeAllRanges(); s.addRange(r); document.execCommand("copy"); s.removeAllRanges(); });
 }
 
+/* ---------- theme + info modal ---------- */
+function setTheme(t) {
+  document.documentElement.dataset.theme = t;
+  try { localStorage.setItem("rpp_theme", t); } catch (e) {}
+  const b = $("themeBtn");
+  if (b) b.textContent = t === "dark" ? "☀️" : "🌙";
+}
+
 document.addEventListener("DOMContentLoaded", () => {
   applyMode("id");
+  try { setTheme(localStorage.getItem("rpp_theme") || "light"); } catch (e) { setTheme("light"); }
+  $("themeBtn").addEventListener("click", () => setTheme(document.documentElement.dataset.theme === "dark" ? "light" : "dark"));
+  $("infoBtn").addEventListener("click", () => { $("infoModal").hidden = false; });
+  $("infoClose").addEventListener("click", () => { $("infoModal").hidden = true; });
+  $("infoModal").addEventListener("click", e => { if (e.target === $("infoModal")) $("infoModal").hidden = true; });
+  document.addEventListener("keydown", e => { if (e.key === "Escape") $("infoModal").hidden = true; });
   $("modeToggle").addEventListener("click", () => applyMode(mode === "id" ? "en" : "id"));
   $("genBtn").addEventListener("click", doGenerate);
   $("topik").addEventListener("keydown", e => { if (e.key === "Enter") doGenerate(); });
