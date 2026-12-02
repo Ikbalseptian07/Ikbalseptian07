@@ -548,8 +548,7 @@ function applyMode(m) {
   $("kelas").innerHTML = Array.from({ length: 12 }, (_, i) => `<option value="${i + 1}"${i + 1 === 7 ? " selected" : ""}>${mode === "en" ? "Grade " : "Kelas "}${i + 1}</option>`).join("");
   $("jp").innerHTML = [1, 2, 3, 4].map(n => `<option value="${n}"${n === 2 ? " selected" : ""}>${n} ${mode === "en" ? (n === 1 ? "period" : "periods") : "JP"}</option>`).join("");
   $("semester").innerHTML = `<option>${u.sem1}</option><option>${u.sem2}</option>`;
-  $("modeId").classList.toggle("active", mode === "id");
-  $("modeEn").classList.toggle("active", mode === "en");
+  $("modeToggle").textContent = mode === "id" ? "🌐 English" : "🌐 Indonesia";
   renderHistory();
 }
 
@@ -620,8 +619,7 @@ function copyDoc() {
 
 document.addEventListener("DOMContentLoaded", () => {
   applyMode("id");
-  $("modeId").addEventListener("click", () => applyMode("id"));
-  $("modeEn").addEventListener("click", () => applyMode("en"));
+  $("modeToggle").addEventListener("click", () => applyMode(mode === "id" ? "en" : "id"));
   $("genBtn").addEventListener("click", doGenerate);
   $("topik").addEventListener("keydown", e => { if (e.key === "Enter") doGenerate(); });
   $("saveBtn").addEventListener("click", saveCurrent);
