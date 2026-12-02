@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Akses Area — Find, book, and access rooms &amp; areas</title>
+<meta name="description" content="Akses Area helps you find the right room or area, book it in seconds, and walk in with a personal access code. AI recommendations included.">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <div class="logo">Akses<span>Area</span></div>
+    <nav>
+      <a href="#explore">Explore</a>
+      <a href="#ai">AI Finder</a>
+      <a href="#bookings">My Bookings</a>
+      <a href="#how">How it works</a>
+    </nav>
+  </div>
+</header>
+
+<div class="hero" id="ai">
+  <div class="wrap">
+    <h1>Find the right space.<br>Book it. Walk in.</h1>
+    <p>Akses Area matches you with meeting rooms, coworking desks, studios and halls — then gives you a personal access code to get in. Just describe what you need.</p>
+    <div class="ai-box">
+      <input id="aiInput" type="text" placeholder="e.g. meeting room for 8 people, budget 200 ribu, needs a projector" aria-label="Describe what you need">
+      <button id="aiBtn" class="btn btn-light">Find my space</button>
+    </div>
+    <div class="examples">Try:
+      <button data-example="podcast room for 4 people with mics">podcast room for 4</button>
+      <button data-example="coworking space in Bandung under 100 ribu">cheap coworking in Bandung</button>
+      <button data-example="event hall for 80 people with stage and parking">event hall for 80 people</button>
+    </div>
+    <div id="aiResults" style="margin-top:20px"></div>
+  </div>
+</div>
+
+<main class="wrap">
+
+  <section id="explore">
+    <h2>Explore areas</h2>
+    <p class="sub"><span id="resultCount">9 areas</span> · prices in Indonesian Rupiah (IDR) per hour</p>
+    <div class="filters">
+      <div class="filter-row"><label>Type</label><span id="typeChips"></span></div>
+      <div class="filter-row">
+        <label>Capacity <select id="capacitySel">
+          <option value="0">Any</option><option value="2">2+ people</option><option value="4">4+ people</option>
+          <option value="8">8+ people</option><option value="15">15+ people</option><option value="30">30+ people</option>
+        </select></label>
+        <label>Max price <input id="priceRange" type="range" min="50000" max="500000" step="50000" value="500000"> <span id="priceLabel">up to Rp500.000/hour</span></label>
+      </div>
+      <div class="filter-row"><label>Facilities</label><span id="facilityChecks"></span></div>
+    </div>
+    <div class="grid" id="areaGrid"></div>
+  </section>
+
+  <section id="bookings">
+    <h2>My bookings</h2>
+    <p class="sub">Your access codes live here. Show the code at the door to get in.</p>
+    <div id="bookingList"></div>
+  </section>
+
+  <section id="how">
+    <h2>How it works</h2>
+    <p class="sub">Three steps from "I need a room" to sitting in it.</p>
+    <div class="steps">
+      <div class="step"><div class="num">1</div><h3>Describe or browse</h3><p>Tell the AI Finder what you need in plain words, or filter the catalogue by type, capacity, price and facilities.</p></div>
+      <div class="step"><div class="num">2</div><h3>Book in seconds</h3><p>Pick a date, time and duration. The price is shown up front — no hidden fees, no back-and-forth.</p></div>
+      <div class="step"><div class="num">3</div><h3>Walk in with your code</h3><p>You get a personal access code (AA-XXXXXX) and an access pass. Show it at the door and the area is yours.</p></div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <strong>Akses Area</strong> — built for SLAY HACKS 2026. A client-side demo: areas, recommendations and bookings all run in your browser, no account or server needed. Prices are sample rates for demonstration.
+  </div>
+</footer>
+
+<div class="modal" id="modal" role="dialog" aria-modal="true">
+  <div class="modal-card">
+    <button class="modal-close" id="modalClose" aria-label="Close">&times;</button>
+    <form id="bookForm">
+      <h3 id="bookTitle">Book area</h3>
+      <p class="muted" id="bookSummary"></p>
+      <div class="field-row">
+        <div class="field"><label>Date</label><input id="bookDate" type="date" required></div>
+        <div class="field"><label>Start time</label><input id="bookTime" type="time" value="09:00" required></div>
+        <div class="field"><label>Hours</label><select id="bookHours"><option>1</option><option>2</option><option>3</option><option>4</option><option>6</option><option>8</option></select></div>
+      </div>
+      <div class="field"><label>Your name</label><input id="bookName" type="text" placeholder="e.g. Ikbal Septian" required></div>
+      <p class="total" id="bookTotal"></p>
+      <button class="btn btn-primary" type="submit" style="width:100%">Confirm booking</button>
+    </form>
+    <div class="success" id="bookSuccess" hidden>
+      <h3>You're booked!</h3>
+      <p class="muted" id="successText"></p>
+      <div class="access-code" id="accessCode"></div>
+      <canvas id="accessPass" width="168" height="168"></canvas>
+      <p class="muted">Show this code at the door to access your area.</p>
+      <button class="btn btn-ghost" onclick="document.getElementById('modal').classList.remove('open')">Done</button>
+    </div>
+  </div>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
