@@ -24,6 +24,11 @@ header { background:#fff; border-bottom:1px solid var(--line); }
 .hero h1 { font-size:36px; line-height:1.12; margin:0 0 10px; letter-spacing:-.02em; }
 .hero p { margin:0; opacity:.93; max-width:640px; font-size:16px; }
 
+/* mode toggle */
+.mode-toggle { display:flex; gap:8px; margin-bottom:16px; flex-wrap:wrap; }
+.chip { border:1px solid var(--line); background:#fff; border-radius:999px; padding:7px 16px; cursor:pointer; font-size:14px; }
+.chip.active { background:var(--brand); color:#fff; border-color:var(--brand); }
+
 /* form */
 .form-card { background:#fff; border:1px solid var(--line); border-radius:14px; padding:20px; margin-top:-18px; position:relative; box-shadow:0 4px 20px rgba(0,0,0,.06); }
 .form-grid { display:grid; grid-template-columns:1fr 1fr; gap:14px; }
@@ -102,16 +107,20 @@ footer { border-top:1px solid var(--line); margin-top:44px; padding:22px 0 36px;
 
 <div class="hero">
   <div class="wrap">
-    <h1>RPP selesai sebelum<br>kopi Anda dingin.</h1>
-    <p>Ketik mata pelajaran, kelas, dan topik — RPP AI menyusun Modul Ajar lengkap: Capaian Pembelajaran, Tujuan, langkah pembelajaran, asesmen, rubrik, LKPD, sampai soal dan kunci jawaban. Guru meninjau, mengedit, lalu memakai.</p>
+    <h1 data-i18n="hero">RPP selesai sebelum<br>kopi Anda dingin.</h1>
+    <p data-i18n="heroSub">Ketik mata pelajaran, kelas, dan topik — RPP AI menyusun Modul Ajar lengkap: Capaian Pembelajaran, Tujuan, langkah pembelajaran, asesmen, rubrik, LKPD, sampai soal dan kunci jawaban. Guru meninjau, mengedit, lalu memakai.</p>
   </div>
 </div>
 
 <main class="wrap">
   <div class="form-card">
+    <div class="mode-toggle">
+      <button id="modeId" class="chip active" type="button">Indonesia · Kurikulum Merdeka</button>
+      <button id="modeEn" class="chip" type="button">Global · English</button>
+    </div>
     <div class="form-grid">
       <div class="field">
-        <label>Mata Pelajaran</label>
+        <label data-i18n="subject">Mata Pelajaran</label>
         <select id="subject">
           <option>Bahasa Indonesia</option><option>Matematika</option><option>IPA</option>
           <option>IPS</option><option>Bahasa Inggris</option><option>Informatika</option>
@@ -119,7 +128,7 @@ footer { border-top:1px solid var(--line); margin-top:44px; padding:22px 0 36px;
         </select>
       </div>
       <div class="field">
-        <label>Kelas</label>
+        <label data-i18n="grade">Kelas</label>
         <select id="kelas">
           <option value="1">Kelas 1</option><option value="2">Kelas 2</option><option value="3">Kelas 3</option>
           <option value="4">Kelas 4</option><option value="5">Kelas 5</option><option value="6">Kelas 6</option>
@@ -128,63 +137,63 @@ footer { border-top:1px solid var(--line); margin-top:44px; padding:22px 0 36px;
         </select>
       </div>
       <div class="field full">
-        <label>Topik / Materi</label>
+        <label data-i18n="topic">Topik / Materi</label>
         <input id="topik" type="text" placeholder="misal: Teks Deskripsi" autocomplete="off">
       </div>
       <div class="field">
-        <label>Alokasi Waktu</label>
+        <label data-i18n="time">Alokasi Waktu</label>
         <select id="jp"><option value="1">1 JP</option><option value="2" selected>2 JP</option><option value="3">3 JP</option><option value="4">4 JP</option></select>
       </div>
       <div class="field">
-        <label>Semester</label>
+        <label data-i18n="semester">Semester</label>
         <select id="semester"><option>Ganjil</option><option>Genap</option></select>
       </div>
       <div class="field">
-        <label>Nama Guru (opsional)</label>
+        <label data-i18n="teacher">Nama Guru (opsional)</label>
         <input id="guru" type="text" placeholder="misal: Ikbal Septian, S.Pd.">
       </div>
       <div class="field">
-        <label>Nama Sekolah (opsional)</label>
+        <label data-i18n="school">Nama Sekolah (opsional)</label>
         <input id="sekolah" type="text" placeholder="misal: SMP Negeri 1 Baturaja">
       </div>
     </div>
     <div class="form-actions">
-      <button id="genBtn" class="btn btn-primary">Buatkan RPP-nya</button>
-      <button id="sampleBtn" class="btn btn-ghost">Coba contoh</button>
-      <span class="hint">Semua bagian hasil bisa diedit langsung — klik teksnya, lalu ubah.</span>
+      <button id="genBtn" class="btn btn-primary" data-i18n="gen">Buatkan RPP-nya</button>
+      <button id="sampleBtn" class="btn btn-ghost" data-i18n="sample">Coba contoh</button>
+      <span class="hint" data-i18n="hint">Semua bagian hasil bisa diedit langsung — klik teksnya, lalu ubah.</span>
     </div>
   </div>
 
   <div class="toolbar" id="toolbar" hidden>
-    <button id="saveBtn" class="btn btn-primary">Simpan</button>
-    <button id="copyBtn" class="btn btn-ghost">Salin</button>
-    <button id="dlBtn" class="btn btn-ghost">Unduh (.md)</button>
-    <button id="printBtn" class="btn btn-ghost">Cetak / PDF</button>
-    <span class="note">Draf otomatis — periksa dan sesuaikan sebelum dipakai mengajar.</span>
+    <button id="saveBtn" class="btn btn-primary" data-i18n="save">Simpan</button>
+    <button id="copyBtn" class="btn btn-ghost" data-i18n="copy">Salin</button>
+    <button id="dlBtn" class="btn btn-ghost" data-i18n="dl">Unduh (.md)</button>
+    <button id="printBtn" class="btn btn-ghost" data-i18n="print">Cetak / PDF</button>
+    <span class="note" data-i18n="note">Draf otomatis — periksa dan sesuaikan sebelum dipakai mengajar.</span>
   </div>
 
   <div id="output"></div>
 
   <section class="block">
-    <h2>Cara kerja</h2>
-    <p class="sub">Tiga langkah dari topik ke dokumen siap pakai.</p>
+    <h2 data-i18n="how">Cara kerja</h2>
+    <p class="sub" data-i18n="howSub">Tiga langkah dari topik ke dokumen siap pakai.</p>
     <div class="how">
-      <div class="step"><div class="num">1</div><h3>Isi kebutuhan</h3><p>Pilih mata pelajaran dan kelas, ketik topiknya. RPP AI memetakan fase dan Capaian Pembelajaran yang sesuai.</p></div>
-      <div class="step"><div class="num">2</div><h3>Draf tersusun</h3><p>Modul Ajar lengkap tersusun: CP, TP, ATP, Profil Pelajar Pancasila, langkah pembelajaran, asesmen, rubrik, LKPD, soal + kunci.</p></div>
-      <div class="step"><div class="num">3</div><h3>Guru yang memutuskan</h3><p>Edit bagian mana pun langsung di halaman, simpan, salin, unduh, atau cetak ke PDF. AI menyusun draf — guru tetap pemegang kendali.</p></div>
+      <div class="step"><div class="num">1</div><h3 data-i18n="step1t">Isi kebutuhan</h3><p data-i18n="step1x">Pilih mata pelajaran dan kelas, ketik topiknya. RPP AI memetakan fase dan Capaian Pembelajaran yang sesuai.</p></div>
+      <div class="step"><div class="num">2</div><h3 data-i18n="step2t">Draf tersusun</h3><p data-i18n="step2x">Modul Ajar lengkap tersusun: CP, TP, ATP, Profil Pelajar Pancasila, langkah pembelajaran, asesmen, rubrik, LKPD, soal + kunci.</p></div>
+      <div class="step"><div class="num">3</div><h3 data-i18n="step3t">Guru yang memutuskan</h3><p data-i18n="step3x">Edit bagian mana pun langsung di halaman, simpan, salin, unduh, atau cetak ke PDF. AI menyusun draf — guru tetap pemegang kendali.</p></div>
     </div>
   </section>
 
   <section class="block">
-    <h2>RPP tersimpan</h2>
-    <p class="sub">Tersimpan di peramban Anda (localStorage).</p>
+    <h2 data-i18n="hist">RPP tersimpan</h2>
+    <p class="sub" data-i18n="histSub">Tersimpan di peramban Anda (localStorage).</p>
     <div id="historyList"></div>
   </section>
 </main>
 
 <footer>
   <div class="wrap">
-    <strong>RPP AI</strong> — dibuat untuk SLAY HACKS 2026. Draf dihasilkan dari basis pengetahuan terstruktur Kurikulum Merdeka (tanpa API key); guru wajib meninjau dan menyesuaikan sebelum digunakan. Harga dan contoh bersifat demonstrasi.
+    <strong>RPP AI</strong> <span data-i18n="footer">— dibuat untuk SLAY HACKS 2026. Draf dihasilkan dari basis pengetahuan terstruktur Kurikulum Merdeka (tanpa API key); guru wajib meninjau dan menyesuaikan sebelum digunakan. Harga dan contoh bersifat demonstrasi.</span>
   </div>
 </footer>
 
@@ -196,7 +205,7 @@ const JP_MINUTES = { "1": 35, "2": 35, "3": 35, "4": 35, "5": 35, "6": 35, "7": 
 const PHASE_OF = k => (k <= 2 ? "A" : k <= 4 ? "B" : k <= 6 ? "C" : k <= 9 ? "D" : k === 10 ? "E" : "F");
 const PHASE_NAME = { A: "Fase A (Kelas 1–2)", B: "Fase B (Kelas 3–4)", C: "Fase C (Kelas 5–6)", D: "Fase D (Kelas 7–9)", E: "Fase E (Kelas 10)", F: "Fase F (Kelas 11–12)" };
 
-const SUBJECTS = {
+const SUBJECTS_ID = {
   "Bahasa Indonesia": {
     cp: {
       SD: "Peserta didik mampu membaca dan memahami teks sederhana, menyampaikan gagasan secara lisan dan tulis dengan bahasa yang santun, serta menulis teks pendek dengan ejaan yang tepat.",
@@ -325,6 +334,219 @@ const SUBJECTS = {
   }
 };
 
+/* ---------- Global (English) knowledge base ---------- */
+const SUBJECTS_EN = {
+  "English Language Arts": {
+    cp: {
+      SD: "Students can read and understand simple texts, express ideas orally and in writing with appropriate language, and write short texts with correct spelling.",
+      SMP: "Students can understand, analyze, and evaluate descriptive, narrative, and expository texts; express ideas critically; and write texts with proper structure and language conventions.",
+      SMA: "Students can analyze and evaluate a wide range of texts critically, appreciate literature, and produce academic and creative texts that communicate clearly."
+    },
+    inti: [
+      "Students read a sample text about {topik} and identify the main idea and supporting details in each paragraph.",
+      "Students discuss in groups: compare two texts about {topik} and judge which is more effective, with reasons.",
+      "Students outline a piece about {topik} (opening – body – closing), then develop one paragraph with a clear topic sentence.",
+      "Students present their writing about {topik}; classmates respond with specific, respectful feedback."
+    ],
+    asesmen: "Formative: observation of discussion participation and paragraph drafts about {topik}. Summative: a complete written text about {topik} with a scoring rubric."
+  },
+  "Mathematics": {
+    cp: {
+      SD: "Students can understand numbers, operations, measurement, and basic geometry, and solve everyday problems with simple reasoning.",
+      SMP: "Students can understand numbers, algebra, geometry, and statistics; model real problems mathematically; and reason and communicate solutions.",
+      SMA: "Students can understand advanced mathematical concepts, model real phenomena, and reason and make data-based decisions."
+    },
+    inti: [
+      "Students examine a real-world problem about {topik}, then write down what is known and what is asked.",
+      "Students work in pairs to model the {topik} problem mathematically and solve it in two different ways.",
+      "Students present their solution strategy for {topik}; the class compares which way is most efficient and why.",
+      "Students work through tiered practice on {topik} (easy – medium – challenging) and check answers with a partner."
+    ],
+    asesmen: "Formative: short quiz and observation of problem-solving on {topik}. Summative: written test with applied {topik} problems in real contexts."
+  },
+  "Science": {
+    cp: {
+      SD: "Students can observe natural phenomena around them, ask questions, run simple experiments, and draw conclusions from observations.",
+      SMP: "Students can understand science concepts (living things, matter, energy, earth and space), carry out scientific investigations, and communicate results systematically.",
+      SMA: "Students can understand science concepts in depth, design and run investigations, analyze data, and evaluate the impact of science and technology on society."
+    },
+    inti: [
+      "Students observe a phenomenon related to {topik} (video / picture / demo) and write an investigation question.",
+      "Students form a hypothesis about {topik}, then design a simple experiment with clear variables.",
+      "Students run the experiment / observation about {topik}, record data in a table, and draw an evidence-based conclusion.",
+      "Students communicate their findings about {topik} as a short report or poster and answer classmates' questions."
+    ],
+    asesmen: "Formative: observation of science-process skills during the {topik} investigation. Summative: investigation report and concept test on {topik}."
+  },
+  "Social Studies": {
+    cp: {
+      SD: "Students can understand the social and cultural environment around them and show care and responsibility as community members.",
+      SMP: "Students can understand geography, history, economics, and sociology concepts; analyze social change; and think critically about issues around them.",
+      SMA: "Students can analyze social, economic, and political issues critically from multiple perspectives and propose solutions grounded in democratic values."
+    },
+    inti: [
+      "Students analyze sources (maps / texts / images) about {topik} and note the key facts they find.",
+      "Students discuss in groups: what causes and effects does the {topik} event or phenomenon have on society?",
+      "Students build a concept map of {topik} showing how the ideas connect.",
+      "Students present their analysis of {topik} and propose one realistic action for the school community."
+    ],
+    asesmen: "Formative: concept map and discussion participation on {topik}. Summative: short analytical essay on {topik} with a scoring rubric."
+  },
+  "Computer Science": {
+    cp: {
+      SD: "Students can recognize information-technology devices, use them safely, and think computationally in simple ways.",
+      SMP: "Students can understand computer systems, networks, and data; apply computational thinking; and create simple digital works.",
+      SMA: "Students can analyze computer systems and networks, process data, and design and build programs that solve real problems."
+    },
+    inti: [
+      "Students look at real examples of {topik} in daily life and write down a problem technology could solve.",
+      "Students break the {topik} problem into small steps (decomposition) and write a simple algorithm.",
+      "Students practice {topik} on a computer (build / test / debug), noting errors and how they fixed them.",
+      "Students present their {topik} project and explain the logic behind it to classmates."
+    ],
+    asesmen: "Formative: observation of the work process and algorithm worksheet for {topik}. Summative: project or practical test on {topik} with a scoring rubric."
+  },
+  "Civics": {
+    cp: {
+      SD: "Students can understand democratic values in daily life and show honesty, care, and responsibility.",
+      SMP: "Students can understand the constitution and democratic principles; analyze citizenship issues; and act democratically.",
+      SMA: "Students can analyze citizenship and constitutional issues critically and participate actively as democratic citizens."
+    },
+    inti: [
+      "Students read a case study about {topik} and identify the democratic values involved.",
+      "Students discuss in groups: how should a good citizen act in a situation like {topik}?",
+      "Students create a simple poster or infographic about {topik} that encourages values-based behavior.",
+      "Students present their discussion on {topik} and agree on one real action for the class or school."
+    ],
+    asesmen: "Formative: observation of attitude and discussion participation on {topik}. Summative: poster project and written reflection on {topik}."
+  },
+  "Physical Education": {
+    cp: {
+      SD: "Students can perform basic locomotor, non-locomotor, and manipulative movements and understand the importance of an active, healthy life.",
+      SMP: "Students can perform specific movements across sports and games, maintain fitness, and apply healthy lifestyle habits.",
+      SMA: "Students can analyze and perform physical activities skillfully and design a personal fitness program."
+    },
+    inti: [
+      "Students warm up and practice basic movements related to {topik} with teacher guidance.",
+      "Students practice the {topik} technique in pairs or groups with peer feedback.",
+      "Students play a game or simulation applying {topik} and discuss which strategies worked.",
+      "Students cool down and record their {topik} performance on a reflection sheet."
+    ],
+    asesmen: "Formative: observation of movement skills for {topik} during practice. Summative: practical test on {topik} with a movement rubric."
+  },
+  "Arts": {
+    cp: {
+      SD: "Students can explore and express themselves through visual art, music, dance, or theatre, and appreciate art around them.",
+      SMP: "Students can understand the elements and principles of art, create with various media, and appreciate local and world art.",
+      SMA: "Students can analyze artworks, create original work with a clear concept, and exhibit and defend their work."
+    },
+    inti: [
+      "Students observe sample artworks related to {topik} and identify the elements and techniques used.",
+      "Students practice the basic technique of {topik} with teacher guidance and experiment with available media.",
+      "Students create their own work about {topik}, individually or in groups, based on a concept they planned.",
+      "Students exhibit their {topik} work and give respectful appreciation of classmates' work."
+    ],
+    asesmen: "Formative: observation of the creative process for {topik} and initial sketches. Summative: final {topik} artwork with a rubric (idea, technique, expression, presentation)."
+  },
+  "World Languages": {
+    cp: {
+      SD: "Students can understand and use simple expressions in the target language about themselves and their surroundings.",
+      SMP: "Students can understand and produce simple spoken and written texts in the target language and interact with confidence.",
+      SMA: "Students can understand and produce a range of texts in the target language critically and communicatively for academic and professional purposes."
+    },
+    inti: [
+      "Students listen to / read a short text about {topik} and underline the key information.",
+      "Students work in pairs: ask and answer questions about {topik} using the target expressions.",
+      "Students draft a short text about {topik} (dialogue / description / recount), then revise it with a peer.",
+      "Students present their work about {topik}; the class gives feedback using polite phrases."
+    ],
+    asesmen: "Formative: observation of pair work and draft text about {topik}. Summative: written text and short oral presentation about {topik}."
+  }
+};
+
+const PPP_EN = ["Critical thinking", "Creativity", "Collaboration", "Communication", "Character", "Citizenship"];
+const PENDAHULUAN_EN = [
+  "The teacher opens the lesson with a greeting and attendance, then shares today's learning goals and connects them to students' experience.",
+  "The teacher activates prior knowledge: asks a prompting question about {topik} to surface what students already know.",
+  "The teacher gives a short motivation: why {topik} matters and how it is useful in everyday life.",
+  "The teacher runs a quick diagnostic (Q&A / 3-question quiz) to map students' starting understanding of {topik}."
+];
+const PENUTUP_EN = [
+  "Teacher and students conclude the lesson on {topik} together. Each student shares one new thing learned today.",
+  "The teacher gives feedback on the learning process and assigns a follow-up task related to {topik}.",
+  "The teacher leads a reflection: what is understood, what is still difficult, and how to improve.",
+  "The teacher closes the lesson and previews the next meeting."
+];
+
+/* Document strings per mode */
+const DOC = {
+  id: {
+    title: "MODUL AJAR", a: "A. Identitas", b: "B. Capaian Pembelajaran (CP)", c: "C. Tujuan Pembelajaran (TP)",
+    d: "D. Alur Tujuan Pembelajaran (ATP)", e: "E. Profil Pelajar Pancasila", f: "F. Model & Metode Pembelajaran",
+    g: "G. Langkah-Langkah Pembelajaran", h: "H. Asesmen", i: "I. Lampiran 1 — LKPD", j: "J. Lampiran 2 — Soal & Kunci Jawaban",
+    k: "K. Refleksi", media: "Media & Sumber Belajar:", steps: ["Pendahuluan", "Kegiatan Inti", "Penutup"],
+    diag: "Asesmen Diagnostik (awal pembelajaran):", rubrik: "Rubrik Penilaian",
+    rubrikHead: ["Aspek", "1 — Belum Berkembang", "2 — Mulai Berkembang", "3 — Berkembang Sesuai Harapan", "4 — Sangat Berkembang"],
+    foot: "Dibuat dengan RPP AI — draf otomatis, guru meninjau dan menyesuaikan sebelum digunakan.",
+    refGuru: "Refleksi Guru:", refGuruText: "Apa yang berjalan baik dalam pembelajaran hari ini? Bagian mana yang perlu diperbaiki pada pertemuan berikutnya?",
+    refSiswa: "Refleksi Siswa:", refSiswaText: "Apa satu hal baru yang kamu pelajari tentang {topik} hari ini? Apa yang masih membuatmu penasaran?",
+    kunci: "Kunci:"
+  },
+  en: {
+    title: "LESSON PLAN", a: "A. Lesson Information", b: "B. Learning Standards", c: "C. Learning Objectives",
+    d: "D. Learning Sequence", e: "E. Learner Profile", f: "F. Model & Methods",
+    g: "G. Lesson Procedure", h: "H. Assessment", i: "I. Appendix 1 — Worksheet", j: "J. Appendix 2 — Quiz & Answer Key",
+    k: "K. Reflection", media: "Media & Resources:", steps: ["Opening", "Main Activities", "Closing"],
+    diag: "Diagnostic Assessment (start of lesson):", rubrik: "Scoring Rubric",
+    rubrikHead: ["Aspect", "1 — Beginning", "2 — Developing", "3 — Proficient", "4 — Advanced"],
+    foot: "Created with RPP AI — an automatic draft; the teacher reviews and adapts it before use.",
+    refGuru: "Teacher Reflection:", refGuruText: "What went well in today's lesson? What should be improved next time?",
+    refSiswa: "Student Reflection:", refSiswaText: "What is one new thing you learned about {topik} today? What are you still curious about?",
+    kunci: "Answer:"
+  }
+};
+const ID_LABEL_EN = { "Nama Sekolah": "School", "Mata Pelajaran": "Subject", "Kelas / Fase": "Grade / Stage", "Semester": "Semester", "Alokasi Waktu": "Time Allocation", "Materi / Topik": "Topic", "Guru": "Teacher", "Tanggal": "Date" };
+
+/* UI strings per mode */
+const UI = {
+  id: {
+    hero: "RPP selesai sebelum kopi Anda dingin.",
+    heroSub: "Ketik mata pelajaran, kelas, dan topik — RPP AI menyusun Modul Ajar lengkap: Capaian Pembelajaran, Tujuan, langkah pembelajaran, asesmen, rubrik, LKPD, sampai soal dan kunci jawaban. Guru meninjau, mengedit, lalu memakai.",
+    subject: "Mata Pelajaran", grade: "Kelas", topic: "Topik / Materi", topicPh: "misal: Teks Deskripsi",
+    time: "Alokasi Waktu", semester: "Semester", teacher: "Nama Guru (opsional)", teacherPh: "misal: Ikbal Septian, S.Pd.",
+    school: "Nama Sekolah (opsional)", schoolPh: "misal: SMP Negeri 1 Baturaja",
+    gen: "Buatkan RPP-nya", sample: "Coba contoh", hint: "Semua bagian hasil bisa diedit langsung — klik teksnya, lalu ubah.",
+    save: "Simpan", copy: "Salin", dl: "Unduh (.md)", print: "Cetak / PDF",
+    note: "Draf otomatis — periksa dan sesuaikan sebelum dipakai mengajar.",
+    how: "Cara kerja", howSub: "Tiga langkah dari topik ke dokumen siap pakai.",
+    hist: "RPP tersimpan", histSub: "Tersimpan di peramban Anda (localStorage).",
+    emptyHist: "Belum ada RPP tersimpan. Buat satu, lalu tekan \"Simpan\".",
+    sem1: "Ganjil", sem2: "Genap", jp: "JP",
+    step1t: "Isi kebutuhan", step1x: "Pilih mata pelajaran dan kelas, ketik topiknya. RPP AI memetakan fase dan Capaian Pembelajaran yang sesuai.",
+    step2t: "Draf tersusun", step2x: "Modul Ajar lengkap tersusun: CP, TP, ATP, Profil Pelajar Pancasila, langkah pembelajaran, asesmen, rubrik, LKPD, soal + kunci.",
+    step3t: "Guru yang memutuskan", step3x: "Edit bagian mana pun langsung di halaman, simpan, salin, unduh, atau cetak ke PDF. AI menyusun draf — guru tetap pemegang kendali.",
+    footer: "— dibuat untuk SLAY HACKS 2026. Draf dihasilkan dari basis pengetahuan terstruktur Kurikulum Merdeka (tanpa API key); guru wajib meninjau dan menyesuaikan sebelum digunakan. Harga dan contoh bersifat demonstrasi."
+  },
+  en: {
+    hero: "A lesson plan before your coffee gets cold.",
+    heroSub: "Type the subject, grade, and topic — RPP AI builds a complete lesson plan: standards, objectives, procedure, assessment, rubric, worksheet, and quiz with answer key. The teacher reviews, edits, then uses it.",
+    subject: "Subject", grade: "Grade", topic: "Topic", topicPh: "e.g. Descriptive Text",
+    time: "Time Allocation", semester: "Semester", teacher: "Teacher Name (optional)", teacherPh: "e.g. Ikbal Septian, M.Pd.",
+    school: "School Name (optional)", schoolPh: "e.g. Baturaja Junior High School",
+    gen: "Generate My Lesson Plan", sample: "Try an example", hint: "Every section of the result is editable — click the text and change it.",
+    save: "Save", copy: "Copy", dl: "Download (.md)", print: "Print / PDF",
+    note: "Automatic draft — review and adapt before teaching.",
+    how: "How it works", howSub: "Three steps from topic to ready document.",
+    hist: "Saved lesson plans", histSub: "Saved in your browser (localStorage).",
+    emptyHist: "No saved plans yet. Create one, then press \"Save\".",
+    sem1: "Semester 1", sem2: "Semester 2", jp: "period",
+    step1t: "Fill in the need", step1x: "Pick the subject and grade, type the topic. RPP AI maps the stage and the matching learning standards.",
+    step2t: "Draft assembled", step2x: "A complete lesson plan: standards, objectives, sequence, learner profile, procedure, assessment, rubric, worksheet, quiz + key.",
+    step3t: "Teacher decides", step3x: "Edit any section right on the page, save, copy, download, or print to PDF. AI drafts — the teacher stays in charge.",
+    footer: "— built for SLAY HACKS 2026. Drafts come from a structured curriculum knowledge base (no API key); teachers must review and adapt before use. Prices and examples are for demonstration."
+  }
+};
+
 const PENDAHULUAN = [
   "Guru membuka pembelajaran dengan salam, doa, dan memeriksa kehadiran. Guru menyampaikan tujuan pembelajaran hari ini dan mengaitkannya dengan pengalaman siswa.",
   "Guru melakukan apersepsi: mengajukan pertanyaan pemantik tentang {topik} untuk menggali pengetahuan awal siswa.",
@@ -341,67 +563,103 @@ const PPP = ["Beriman, bertakwa kepada Tuhan YME, dan berakhlak mulia", "Berkebi
 const pick = (arr, seed) => arr[Math.abs(seed) % arr.length];
 const hash = s => { let h = 0; for (let i = 0; i < s.length; i++) h = (Math.imul(h, 31) + s.charCodeAt(i)) | 0; return h; };
 
-function generateRPP(input) {
+const PHASE_NAME_EN = { A: "Stage A (Grades 1–2)", B: "Stage B (Grades 3–4)", C: "Stage C (Grades 5–6)", D: "Stage D (Grades 7–9)", E: "Stage E (Grade 10)", F: "Stage F (Grades 11–12)" };
+
+function generateRPP(input, mode) {
+  mode = mode || "id";
+  const en = mode === "en";
   const { subject, kelas, topik, jp, semester, guru, sekolah } = input;
   const fase = PHASE_OF(Number(kelas));
-  const sub = SUBJECTS[subject];
+  const KB = en ? SUBJECTS_EN : SUBJECTS_ID;
+  const sub = KB[subject];
   const level = Number(kelas) <= 6 ? "SD" : Number(kelas) <= 9 ? "SMP" : "SMA";
-  const menit = JP_MINUTES[kelas] * Number(jp);
+  const perJP = en ? 45 : JP_MINUTES[kelas];
+  const menit = perJP * Number(jp);
   const seed = hash(topik + subject + kelas);
   const inti = sub.inti.map(a => a.replaceAll("{topik}", topik));
-  const pendahuluan = pick(PENDAHULUAN, seed).replaceAll("{topik}", topik);
-  const penutup = pick(PENUTUP, seed + 7).replaceAll("{topik}", topik);
-  const ppp = [PPP[seed % 6], PPP[(seed + 2) % 6], PPP[(seed + 4) % 6]];
-  const tp = [
+  const pendahuluan = pick(en ? PENDAHULUAN_EN : PENDAHULUAN, seed).replaceAll("{topik}", topik);
+  const penutup = pick(en ? PENUTUP_EN : PENUTUP, seed + 7).replaceAll("{topik}", topik);
+  const PL = en ? PPP_EN : PPP;
+  const ppp = [PL[seed % 6], PL[(seed + 2) % 6], PL[(seed + 4) % 6]];
+  const tp = en ? [
+    `Students can understand the concept of ${topik} and explain it in their own words.`,
+    `Students can apply ${topik} to solve a problem or complete a given task.`,
+    `Students can communicate what they learned about ${topik} orally and/or in writing with confidence.`
+  ] : [
     `Peserta didik mampu memahami konsep ${topik} dan menjelaskan dengan bahasa sendiri.`,
     `Peserta didik mampu menerapkan ${topik} untuk menyelesaikan masalah atau tugas yang diberikan.`,
     `Peserta didik mampu mengomunikasikan hasil belajar tentang ${topik} secara lisan dan/atau tertulis dengan percaya diri.`
   ];
+  const atp = en ? [
+    `Meeting 1: Getting to know ${topik} — understanding the basic concept and examples.`,
+    `Meeting 2: Going deeper into ${topik} — practice and group discussion.`,
+    `Meeting 3: Applying ${topik} — completing a task/project and presenting the result.`
+  ] : [
+    `Pertemuan 1: Mengenal ${topik} — memahami konsep dasar dan contohnya.`,
+    `Pertemuan 2: Mendalami ${topik} — berlatih dan berdiskusi dalam kelompok.`,
+    `Pertemuan 3: Menerapkan ${topik} — mengerjakan tugas/proyek dan mempresentasikan hasilnya.`
+  ];
+  const model = en
+    ? "Problem Based Learning with a differentiated approach — content, process, and product adapted to students' readiness."
+    : "Pembelajaran Berbasis Masalah (Problem Based Learning) dengan pendekatan berdiferensiasi — konten, proses, dan produk disesuaikan dengan kesiapan belajar siswa.";
+  const media = en
+    ? ["Whiteboard / projector", "Student Worksheet — see Appendix", "Sample text/picture/video about " + topik, subject + " textbook, grade " + kelas]
+    : ["Papan tulis / proyektor", "Lembar Kerja Peserta Didik (LKPD) — lihat Lampiran", "Contoh teks/gambar/video tentang " + topik, "Buku paket " + subject + " kelas " + kelas];
+  const diagnostik = en ? [
+    `What do you already know about ${topik}?`,
+    `Have you ever come across ${topik} in everyday life? Tell us about it.`,
+    `Why do you think ${topik} is important to learn?`
+  ] : [
+    `Apa yang sudah kamu ketahui tentang ${topik}?`,
+    `Pernahkah kamu menemukan ${topik} dalam kehidupan sehari-hari? Ceritakan.`,
+    `Menurutmu, mengapa ${topik} penting untuk dipelajari?`
+  ];
+  const rubrik = en ? [
+    ["Conceptual understanding", "Does not yet understand " + topik, "Understands parts of " + topik, "Understands " + topik + " well", "Understands " + topik + " deeply and can explain it to others"],
+    ["Skills", "Cannot complete the task yet", "Completes the task with much help", "Completes the task independently", "Completes the task independently and creatively"],
+    ["Attitude & participation", "Passive, not engaged", "Engaged when prompted", "Actively participates and collaborates", "Active, takes initiative, and helps peers"]
+  ] : [
+    ["Pemahaman konsep", "Belum memahami konsep " + topik, "Memahami sebagian konsep " + topik, "Memahami konsep " + topik + " dengan baik", "Memahami konsep " + topik + " secara mendalam dan bisa menjelaskan kepada orang lain"],
+    ["Keterampilan", "Belum mampu menyelesaikan tugas", "Menyelesaikan tugas dengan banyak bantuan", "Menyelesaikan tugas secara mandiri", "Menyelesaikan tugas secara mandiri dan kreatif"],
+    ["Sikap & partisipasi", "Pasif, tidak terlibat", "Terlibat jika diminta", "Aktif berpartisipasi dan bekerja sama", "Aktif, inisiatif, dan membantu teman"]
+  ];
+  const lkpd = en ? [
+    `Look at the sample about ${topik} from the teacher, then write down 3 important things you found.`,
+    `Discuss with your deskmate: what is challenging about ${topik} and how can it be overcome?`,
+    `Complete the task about ${topik} on your own, then swap with a classmate to check each other's work.`,
+    `Write down one question about ${topik} that still makes you curious.`
+  ] : [
+    `Amati contoh tentang ${topik} yang diberikan guru, lalu tuliskan 3 hal penting yang kamu temukan.`,
+    `Diskusikan dengan teman sebangkumu: apa tantangan dalam memahami ${topik} dan bagaimana cara mengatasinya?`,
+    `Kerjakan tugas tentang ${topik} secara mandiri, lalu tukarkan dengan teman untuk saling memeriksa.`,
+    `Tuliskan satu pertanyaan tentang ${topik} yang masih membuatmu penasaran.`
+  ];
+  const soal = en ? [
+    { q: `Which statement about ${topik} is most accurate?`, opts: [`${topik} is only learned at school and has nothing to do with everyday life.`, `${topik} can be understood through examples, practice, and real-life application.`, `${topik} needs no study because everyone is born knowing it.`, `${topik} only matters for students who want to become teachers.`], key: 1 },
+    { q: `If you had to explain ${topik} to a friend, what is the best first step?`, opts: ["Give the answer right away with no explanation.", "Explain it with an example close to your friend's experience.", "Tell your friend to read the book alone.", "Say the topic is too hard."], key: 1 },
+    { q: `Which is an example of applying ${topik} in everyday life?`, opts: ["Ignoring problems related to the topic.", "Using your understanding of the topic to make a decision.", "Memorizing a definition without understanding it.", "Waiting for someone else to explain every time."], key: 1 }
+  ] : [
+    { q: `Manakah pernyataan yang paling tepat tentang ${topik}?`, opts: [`${topik} hanya dipelajari di sekolah dan tidak ada kaitannya dengan kehidupan sehari-hari.`, `${topik} dapat dipahami melalui contoh, latihan, dan penerapannya dalam situasi nyata.`, `${topik} tidak perlu dipelajari karena sudah dikuasai sejak lahir.`, `${topik} hanya penting bagi siswa yang ingin menjadi guru.`], key: 1 },
+    { q: `Jika kamu diminta menjelaskan ${topik} kepada temanmu, langkah pertama yang paling tepat adalah …`, opts: ["Langsung memberi jawaban tanpa penjelasan.", "Menjelaskan dengan contoh yang dekat dengan pengalaman teman.", "Menyuruh teman membaca buku sendiri.", "Mengatakan bahwa topik itu terlalu sulit."], key: 1 },
+    { q: `Contoh penerapan ${topik} dalam kehidupan sehari-hari adalah …`, opts: ["Mengabaikan masalah yang berkaitan dengan topik tersebut.", "Menggunakan pemahaman tentang topik tersebut untuk mengambil keputusan.", "Menghafal definisi tanpa memahami maknanya.", "Menunggu orang lain menjelaskan setiap saat."], key: 1 }
+  ];
+  const dateStr = new Date().toLocaleDateString(en ? "en-US" : "id-ID", { day: "numeric", month: "long", year: "numeric" });
   return {
-    meta: { subject, kelas, fase, topik, jp, menit, semester, guru, sekolah, tanggal: new Date().toLocaleDateString("id-ID", { day: "numeric", month: "long", year: "numeric" }) },
+    meta: { subject, kelas, fase, topik, jp, menit, semester, guru, sekolah, mode, tanggal: dateStr },
     identitas: [
       ["Nama Sekolah", sekolah || "................................"],
       ["Mata Pelajaran", subject],
-      ["Kelas / Fase", `Kelas ${kelas} / ${PHASE_NAME[fase]}`],
+      ["Kelas / Fase", en ? `Grade ${kelas} / ${PHASE_NAME_EN[fase]}` : `Kelas ${kelas} / ${PHASE_NAME[fase]}`],
       ["Semester", semester],
-      ["Alokasi Waktu", `${jp} JP x ${JP_MINUTES[kelas]} menit (${menit} menit)`],
+      ["Alokasi Waktu", en ? `${jp} periods x ${perJP} min (${menit} min)` : `${jp} JP x ${perJP} menit (${menit} menit)`],
       ["Materi / Topik", topik],
       ["Guru", guru || "................................"],
-      ["Tanggal", new Date().toLocaleDateString("id-ID", { day: "numeric", month: "long", year: "numeric" })]
+      ["Tanggal", dateStr]
     ],
     cp: sub.cp[level],
-    tp,
-    atp: [
-      `Pertemuan 1: Mengenal ${topik} — memahami konsep dasar dan contohnya.`,
-      `Pertemuan 2: Mendalami ${topik} — berlatih dan berdiskusi dalam kelompok.`,
-      `Pertemuan 3: Menerapkan ${topik} — mengerjakan tugas/proyek dan mempresentasikan hasilnya.`
-    ],
-    ppp,
-    model: "Pembelajaran Berbasis Masalah (Problem Based Learning) dengan pendekatan berdiferensiasi — konten, proses, dan produk disesuaikan dengan kesiapan belajar siswa.",
-    media: ["Papan tulis / proyektor", "Lembar Kerja Peserta Didik (LKPD) — lihat Lampiran", "Contoh teks/gambar/video tentang " + topik, "Buku paket " + subject + " kelas " + kelas],
-    pendahuluan, inti, penutup,
+    tp, atp, ppp, model, media, pendahuluan, inti, penutup,
     asesmen: sub.asesmen.replaceAll("{topik}", topik),
-    diagnostik: [
-      `Apa yang sudah kamu ketahui tentang ${topik}?`,
-      `Pernahkah kamu menemukan ${topik} dalam kehidupan sehari-hari? Ceritakan.`,
-      `Menurutmu, mengapa ${topik} penting untuk dipelajari?`
-    ],
-    rubrik: [
-      ["Pemahaman konsep", "Belum memahami konsep " + topik, "Memahami sebagian konsep " + topik, "Memahami konsep " + topik + " dengan baik", "Memahami konsep " + topik + " secara mendalam dan bisa menjelaskan kepada orang lain"],
-      ["Keterampilan", "Belum mampu menyelesaikan tugas", "Menyelesaikan tugas dengan banyak bantuan", "Menyelesaikan tugas secara mandiri", "Menyelesaikan tugas secara mandiri dan kreatif"],
-      ["Sikap & partisipasi", "Pasif, tidak terlibat", "Terlibat jika diminta", "Aktif berpartisipasi dan bekerja sama", "Aktif, inisiatif, dan membantu teman"]
-    ],
-    lkpd: [
-      `Amati contoh tentang ${topik} yang diberikan guru, lalu tuliskan 3 hal penting yang kamu temukan.`,
-      `Diskusikan dengan teman sebangkumu: apa tantangan dalam memahami ${topik} dan bagaimana cara mengatasinya?`,
-      `Kerjakan tugas tentang ${topik} secara mandiri, lalu tukarkan dengan teman untuk saling memeriksa.`,
-      `Tuliskan satu pertanyaan tentang ${topik} yang masih membuatmu penasaran.`
-    ],
-    soal: [
-      { q: `Manakah pernyataan yang paling tepat tentang ${topik}?`, opts: [`${topik} hanya dipelajari di sekolah dan tidak ada kaitannya dengan kehidupan sehari-hari.`, `${topik} dapat dipahami melalui contoh, latihan, dan penerapannya dalam situasi nyata.`, `${topik} tidak perlu dipelajari karena sudah dikuasai sejak lahir.`, `${topik} hanya penting bagi siswa yang ingin menjadi guru.`], key: 1 },
-      { q: `Jika kamu diminta menjelaskan ${topik} kepada temanmu, langkah pertama yang paling tepat adalah …`, opts: ["Langsung memberi jawaban tanpa penjelasan.", "Menjelaskan dengan contoh yang dekat dengan pengalaman teman.", "Menyuruh teman membaca buku sendiri.", "Mengatakan bahwa topik itu terlalu sulit."], key: 1 },
-      { q: `Contoh penerapan ${topik} dalam kehidupan sehari-hari adalah …`, opts: ["Mengabaikan masalah yang berkaitan dengan topik tersebut.", "Menggunakan pemahaman tentang topik tersebut untuk mengambil keputusan.", "Menghafal definisi tanpa memahami maknanya.", "Menunggu orang lain menjelaskan setiap saat."], key: 1 }
-    ]
+    diagnostik, rubrik, lkpd, soal
   };
 }
 
@@ -411,40 +669,46 @@ const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;",
 
 function renderRPP(rpp) {
   const m = rpp.meta;
-  const rows = rpp.identitas.map(([k, v]) => `<tr><td>${esc(k)}</td><td>${esc(v)}</td></tr>`).join("");
+  const en = m.mode === "en";
+  const d = DOC[m.mode || "id"];
+  const min = en ? "min" : "menit";
+  const rows = rpp.identitas.map(([k, v]) => `<tr><td>${esc(en ? (ID_LABEL_EN[k] || k) : k)}</td><td>${esc(v)}</td></tr>`).join("");
   const rubrikRows = rpp.rubrik.map(r =>
     `<tr><td><strong>${esc(r[0])}</strong></td>${r.slice(1).map(c => `<td>${esc(c)}</td>`).join("")}</tr>`).join("");
   const soalHtml = rpp.soal.map((s, i) => `
     <div class="soal"><p><strong>${i + 1}. ${esc(s.q)}</strong></p>
     <ol type="a">${s.opts.map((o, j) => `<li${j === s.key ? ' class="key"' : ""}>${esc(o)}</li>`).join("")}</ol>
-    <p class="kunci">Kunci: ${"abcd"[s.key]} — ${esc(s.opts[s.key])}</p></div>`).join("");
+    <p class="kunci">${d.kunci} ${"abcd"[s.key]} — ${esc(s.opts[s.key])}</p></div>`).join("");
+  const headSub = en
+    ? `Grade ${esc(m.kelas)} / ${esc(PHASE_NAME_EN[m.fase])} · Semester ${esc(m.semester)} · ${esc(m.jp)} periods`
+    : `Kelas ${esc(m.kelas)} / ${esc(PHASE_NAME[m.fase])} · Semester ${esc(m.semester)} · ${esc(m.jp)} JP`;
   $("output").innerHTML = `
   <div class="doc" id="doc">
     <div class="doc-head" contenteditable="true">
-      <h2>MODUL AJAR</h2>
-      <p><strong>${esc(m.subject)} — ${esc(m.topik)}</strong><br>Kelas ${esc(m.kelas)} / ${esc(PHASE_NAME[m.fase])} · Semester ${esc(m.semester)} · ${esc(m.jp)} JP</p>
+      <h2>${d.title}</h2>
+      <p><strong>${esc(m.subject)} — ${esc(m.topik)}</strong><br>${headSub}</p>
     </div>
-    <section><h3>A. Identitas</h3><table class="identitas">${rows}</table></section>
-    <section contenteditable="true"><h3>B. Capaian Pembelajaran (CP)</h3><p>${esc(rpp.cp)}</p></section>
-    <section contenteditable="true"><h3>C. Tujuan Pembelajaran (TP)</h3><ol>${rpp.tp.map(t => `<li>${esc(t)}</li>`).join("")}</ol></section>
-    <section contenteditable="true"><h3>D. Alur Tujuan Pembelajaran (ATP)</h3><ol>${rpp.atp.map(t => `<li>${esc(t)}</li>`).join("")}</ol></section>
-    <section contenteditable="true"><h3>E. Profil Pelajar Pancasila</h3><ul>${rpp.ppp.map(p => `<li>${esc(p)}</li>`).join("")}</ul></section>
-    <section contenteditable="true"><h3>F. Model &amp; Metode Pembelajaran</h3><p>${esc(rpp.model)}</p>
-    <p><strong>Media &amp; Sumber Belajar:</strong></p><ul>${rpp.media.map(x => `<li>${esc(x)}</li>`).join("")}</ul></section>
-    <section contenteditable="true"><h3>G. Langkah-Langkah Pembelajaran (${esc(m.menit)} menit)</h3>
-      <p><strong>1. Pendahuluan (±10 menit)</strong></p><p>${esc(rpp.pendahuluan)}</p>
-      <p><strong>2. Kegiatan Inti (±${esc(m.menit - 20)} menit)</strong></p><ol>${rpp.inti.map(a => `<li>${esc(a)}</li>`).join("")}</ol>
-      <p><strong>3. Penutup (±10 menit)</strong></p><p>${esc(rpp.penutup)}</p></section>
-    <section contenteditable="true"><h3>H. Asesmen</h3><p>${esc(rpp.asesmen)}</p>
-      <p><strong>Asesmen Diagnostik (awal pembelajaran):</strong></p><ol>${rpp.diagnostik.map(d => `<li>${esc(d)}</li>`).join("")}</ol>
-      <p><strong>Rubrik Penilaian</strong></p>
-      <table class="rubrik"><tr><th>Aspek</th><th>1 — Belum Berkembang</th><th>2 — Mulai Berkembang</th><th>3 — Berkembang Sesuai Harapan</th><th>4 — Sangat Berkembang</th></tr>${rubrikRows}</table></section>
-    <section contenteditable="true"><h3>I. Lampiran 1 — LKPD</h3><ol>${rpp.lkpd.map(l => `<li>${esc(l)}</li>`).join("")}</ol></section>
-    <section contenteditable="true"><h3>J. Lampiran 2 — Soal &amp; Kunci Jawaban</h3>${soalHtml}</section>
-    <section contenteditable="true"><h3>K. Refleksi</h3>
-      <p><strong>Refleksi Guru:</strong> Apa yang berjalan baik dalam pembelajaran hari ini? Bagian mana yang perlu diperbaiki pada pertemuan berikutnya?</p>
-      <p><strong>Refleksi Siswa:</strong> Apa satu hal baru yang kamu pelajari tentang ${esc(m.topik)} hari ini? Apa yang masih membuatmu penasaran?</p></section>
-    <p class="doc-foot">Dibuat dengan RPP AI — draf otomatis, guru meninjau dan menyesuaikan sebelum digunakan.</p>
+    <section><h3>${d.a}</h3><table class="identitas">${rows}</table></section>
+    <section contenteditable="true"><h3>${d.b}</h3><p>${esc(rpp.cp)}</p></section>
+    <section contenteditable="true"><h3>${d.c}</h3><ol>${rpp.tp.map(t => `<li>${esc(t)}</li>`).join("")}</ol></section>
+    <section contenteditable="true"><h3>${d.d}</h3><ol>${rpp.atp.map(t => `<li>${esc(t)}</li>`).join("")}</ol></section>
+    <section contenteditable="true"><h3>${d.e}</h3><ul>${rpp.ppp.map(p => `<li>${esc(p)}</li>`).join("")}</ul></section>
+    <section contenteditable="true"><h3>${d.f}</h3><p>${esc(rpp.model)}</p>
+    <p><strong>${d.media}</strong></p><ul>${rpp.media.map(x => `<li>${esc(x)}</li>`).join("")}</ul></section>
+    <section contenteditable="true"><h3>${d.g} (${esc(m.menit)} ${min})</h3>
+      <p><strong>1. ${d.steps[0]} (±10 ${min})</strong></p><p>${esc(rpp.pendahuluan)}</p>
+      <p><strong>2. ${d.steps[1]} (±${esc(m.menit - 20)} ${min})</strong></p><ol>${rpp.inti.map(a => `<li>${esc(a)}</li>`).join("")}</ol>
+      <p><strong>3. ${d.steps[2]} (±10 ${min})</strong></p><p>${esc(rpp.penutup)}</p></section>
+    <section contenteditable="true"><h3>${d.h}</h3><p>${esc(rpp.asesmen)}</p>
+      <p><strong>${d.diag}</strong></p><ol>${rpp.diagnostik.map(x => `<li>${esc(x)}</li>`).join("")}</ol>
+      <p><strong>${d.rubrik}</strong></p>
+      <table class="rubrik"><tr>${d.rubrikHead.map(h => `<th>${esc(h)}</th>`).join("")}</tr>${rubrikRows}</table></section>
+    <section contenteditable="true"><h3>${d.i}</h3><ol>${rpp.lkpd.map(l => `<li>${esc(l)}</li>`).join("")}</ol></section>
+    <section contenteditable="true"><h3>${d.j}</h3>${soalHtml}</section>
+    <section contenteditable="true"><h3>${d.k}</h3>
+      <p><strong>${d.refGuru}</strong> ${d.refGuruText}</p>
+      <p><strong>${d.refSiswa}</strong> ${d.refSiswaText.replaceAll("{topik}", esc(m.topik))}</p></section>
+    <p class="doc-foot">${d.foot}</p>
   </div>`;
   $("toolbar").hidden = false;
   $("output").scrollIntoView({ behavior: "smooth" });
@@ -456,14 +720,37 @@ function saveHistory(h) { localStorage.setItem("rpp_history", JSON.stringify(h))
 function renderHistory() {
   const h = loadHistory();
   $("historyList").innerHTML = h.length ? h.map((x, i) =>
-    `<div class="hist-row"><div><strong>${esc(x.topik)}</strong><span class="muted"> · ${esc(x.subject)} · Kelas ${esc(x.kelas)} · ${esc(x.tanggal)}</span></div>
-    <button class="btn btn-ghost" onclick="loadSaved(${i})">Buka</button>
-    <button class="btn btn-ghost" onclick="deleteSaved(${i})">Hapus</button></div>`).join("")
-    : `<p class="empty">Belum ada RPP tersimpan. Buat satu, lalu tekan "Simpan".</p>`;
+    `<div class="hist-row"><div><strong>${esc(x.topik)}</strong><span class="muted"> · ${esc(x.subject)} · ${x.mode === "en" ? "Grade" : "Kelas"} ${esc(x.kelas)} · ${esc(x.tanggal)}</span></div>
+    <button class="btn btn-ghost" onclick="loadSaved(${i})">${mode === "en" ? "Open" : "Buka"}</button>
+    <button class="btn btn-ghost" onclick="deleteSaved(${i})">${mode === "en" ? "Delete" : "Hapus"}</button></div>`).join("")
+    : `<p class="empty">${UI[mode].emptyHist}</p>`;
 }
 
 /* ---------- actions ---------- */
 let currentInput = null, currentRPP = null;
+let mode = "id";
+
+function applyMode(m) {
+  mode = m;
+  const u = UI[mode];
+  document.querySelectorAll("[data-i18n]").forEach(n => {
+    const k = n.dataset.i18n;
+    if (u[k] !== undefined) n.textContent = u[k];
+  });
+  $("topik").placeholder = u.topicPh;
+  $("guru").placeholder = u.teacherPh;
+  $("sekolah").placeholder = u.schoolPh;
+  const subjects = mode === "en" ? Object.keys(SUBJECTS_EN) : Object.keys(SUBJECTS_ID);
+  const cur = $("subject").value;
+  $("subject").innerHTML = subjects.map(s => `<option>${s}</option>`).join("");
+  if (subjects.includes(cur)) $("subject").value = cur;
+  $("kelas").innerHTML = Array.from({ length: 12 }, (_, i) => `<option value="${i + 1}"${i + 1 === 7 ? " selected" : ""}>${mode === "en" ? "Grade " : "Kelas "}${i + 1}</option>`).join("");
+  $("jp").innerHTML = [1, 2, 3, 4].map(n => `<option value="${n}"${n === 2 ? " selected" : ""}>${n} ${mode === "en" ? (n === 1 ? "period" : "periods") : "JP"}</option>`).join("");
+  $("semester").innerHTML = `<option>${u.sem1}</option><option>${u.sem2}</option>`;
+  $("modeId").classList.toggle("active", mode === "id");
+  $("modeEn").classList.toggle("active", mode === "en");
+  renderHistory();
+}
 
 function doGenerate() {
   const input = {
@@ -473,19 +760,21 @@ function doGenerate() {
     jp: $("jp").value,
     semester: $("semester").value,
     guru: $("guru").value.trim(),
-    sekolah: $("sekolah").value.trim()
+    sekolah: $("sekolah").value.trim(),
+    mode
   };
-  if (!input.topik) { $("topik").focus(); $("topik").placeholder = "Tulis topiknya dulu, misal: Teks Deskripsi"; return; }
+  if (!input.topik) { $("topik").focus(); $("topik").placeholder = mode === "en" ? "Type the topic first, e.g. Descriptive Text" : "Tulis topiknya dulu, misal: Teks Deskripsi"; return; }
   currentInput = input;
-  currentRPP = generateRPP(input);
+  currentRPP = generateRPP(input, mode);
   renderRPP(currentRPP);
 }
 function loadSaved(i) {
   const h = loadHistory(), x = h[i];
   if (!x) return;
+  applyMode(x.mode || "id");
   $("subject").value = x.subject; $("kelas").value = x.kelas; $("topik").value = x.topik;
   $("jp").value = x.jp; $("semester").value = x.semester; $("guru").value = x.guru || ""; $("sekolah").value = x.sekolah || "";
-  currentInput = x; currentRPP = generateRPP(x); renderRPP(currentRPP);
+  currentInput = x; currentRPP = generateRPP(x, x.mode || "id"); renderRPP(currentRPP);
 }
 function deleteSaved(i) { const h = loadHistory(); h.splice(i, 1); saveHistory(h); renderHistory(); }
 function saveCurrent() {
@@ -493,7 +782,7 @@ function saveCurrent() {
   const h = loadHistory();
   h.unshift({ ...currentInput, tanggal: new Date().toLocaleDateString("id-ID") });
   saveHistory(h.slice(0, 20)); renderHistory();
-  $("saveBtn").textContent = "Tersimpan ✓"; setTimeout(() => $("saveBtn").textContent = "Simpan", 1500);
+  $("saveBtn").textContent = "Tersimpan ✓"; setTimeout(() => $("saveBtn").textContent = UI[mode].save, 1500);
 }
 function docToMarkdown() {
   const doc = $("doc");
@@ -517,7 +806,7 @@ function downloadMD() {
   const blob = new Blob([docToMarkdown()], { type: "text/markdown;charset=utf-8" });
   const a = document.createElement("a");
   a.href = URL.createObjectURL(blob);
-  a.download = `RPP-${currentInput.subject}-${currentInput.topik}`.replace(/[^\w\-]+/g, "-") + ".md";
+  a.download = `${currentInput.mode === "en" ? "Lesson-Plan" : "RPP"}-${currentInput.subject}-${currentInput.topik}`.replace(/[^\w\-]+/g, "-") + ".md";
   a.click();
   URL.revokeObjectURL(a.href);
 }
@@ -529,7 +818,9 @@ function copyDoc() {
 }
 
 document.addEventListener("DOMContentLoaded", () => {
-  renderHistory();
+  applyMode("id");
+  $("modeId").addEventListener("click", () => applyMode("id"));
+  $("modeEn").addEventListener("click", () => applyMode("en"));
   $("genBtn").addEventListener("click", doGenerate);
   $("topik").addEventListener("keydown", e => { if (e.key === "Enter") doGenerate(); });
   $("saveBtn").addEventListener("click", saveCurrent);
@@ -537,8 +828,13 @@ document.addEventListener("DOMContentLoaded", () => {
   $("copyBtn").addEventListener("click", copyDoc);
   $("printBtn").addEventListener("click", () => window.print());
   $("sampleBtn").addEventListener("click", () => {
-    $("subject").value = "Bahasa Indonesia"; $("kelas").value = "7";
-    $("topik").value = "Teks Deskripsi"; $("jp").value = "2"; $("semester").value = "Ganjil";
+    if (mode === "en") {
+      $("subject").value = "English Language Arts"; $("kelas").value = "7";
+      $("topik").value = "Descriptive Text"; $("jp").value = "2"; $("semester").value = "Semester 1";
+    } else {
+      $("subject").value = "Bahasa Indonesia"; $("kelas").value = "7";
+      $("topik").value = "Teks Deskripsi"; $("jp").value = "2"; $("semester").value = "Ganjil";
+    }
     doGenerate();
   });
 });

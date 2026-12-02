@@ -18,16 +18,20 @@
 
 <div class="hero">
   <div class="wrap">
-    <h1>RPP selesai sebelum<br>kopi Anda dingin.</h1>
-    <p>Ketik mata pelajaran, kelas, dan topik — RPP AI menyusun Modul Ajar lengkap: Capaian Pembelajaran, Tujuan, langkah pembelajaran, asesmen, rubrik, LKPD, sampai soal dan kunci jawaban. Guru meninjau, mengedit, lalu memakai.</p>
+    <h1 data-i18n="hero">RPP selesai sebelum<br>kopi Anda dingin.</h1>
+    <p data-i18n="heroSub">Ketik mata pelajaran, kelas, dan topik — RPP AI menyusun Modul Ajar lengkap: Capaian Pembelajaran, Tujuan, langkah pembelajaran, asesmen, rubrik, LKPD, sampai soal dan kunci jawaban. Guru meninjau, mengedit, lalu memakai.</p>
   </div>
 </div>
 
 <main class="wrap">
   <div class="form-card">
+    <div class="mode-toggle">
+      <button id="modeId" class="chip active" type="button">Indonesia · Kurikulum Merdeka</button>
+      <button id="modeEn" class="chip" type="button">Global · English</button>
+    </div>
     <div class="form-grid">
       <div class="field">
-        <label>Mata Pelajaran</label>
+        <label data-i18n="subject">Mata Pelajaran</label>
         <select id="subject">
           <option>Bahasa Indonesia</option><option>Matematika</option><option>IPA</option>
           <option>IPS</option><option>Bahasa Inggris</option><option>Informatika</option>
@@ -35,7 +39,7 @@
         </select>
       </div>
       <div class="field">
-        <label>Kelas</label>
+        <label data-i18n="grade">Kelas</label>
         <select id="kelas">
           <option value="1">Kelas 1</option><option value="2">Kelas 2</option><option value="3">Kelas 3</option>
           <option value="4">Kelas 4</option><option value="5">Kelas 5</option><option value="6">Kelas 6</option>
@@ -44,63 +48,63 @@
         </select>
       </div>
       <div class="field full">
-        <label>Topik / Materi</label>
+        <label data-i18n="topic">Topik / Materi</label>
         <input id="topik" type="text" placeholder="misal: Teks Deskripsi" autocomplete="off">
       </div>
       <div class="field">
-        <label>Alokasi Waktu</label>
+        <label data-i18n="time">Alokasi Waktu</label>
         <select id="jp"><option value="1">1 JP</option><option value="2" selected>2 JP</option><option value="3">3 JP</option><option value="4">4 JP</option></select>
       </div>
       <div class="field">
-        <label>Semester</label>
+        <label data-i18n="semester">Semester</label>
         <select id="semester"><option>Ganjil</option><option>Genap</option></select>
       </div>
       <div class="field">
-        <label>Nama Guru (opsional)</label>
+        <label data-i18n="teacher">Nama Guru (opsional)</label>
         <input id="guru" type="text" placeholder="misal: Ikbal Septian, S.Pd.">
       </div>
       <div class="field">
-        <label>Nama Sekolah (opsional)</label>
+        <label data-i18n="school">Nama Sekolah (opsional)</label>
         <input id="sekolah" type="text" placeholder="misal: SMP Negeri 1 Baturaja">
       </div>
     </div>
     <div class="form-actions">
-      <button id="genBtn" class="btn btn-primary">Buatkan RPP-nya</button>
-      <button id="sampleBtn" class="btn btn-ghost">Coba contoh</button>
-      <span class="hint">Semua bagian hasil bisa diedit langsung — klik teksnya, lalu ubah.</span>
+      <button id="genBtn" class="btn btn-primary" data-i18n="gen">Buatkan RPP-nya</button>
+      <button id="sampleBtn" class="btn btn-ghost" data-i18n="sample">Coba contoh</button>
+      <span class="hint" data-i18n="hint">Semua bagian hasil bisa diedit langsung — klik teksnya, lalu ubah.</span>
     </div>
   </div>
 
   <div class="toolbar" id="toolbar" hidden>
-    <button id="saveBtn" class="btn btn-primary">Simpan</button>
-    <button id="copyBtn" class="btn btn-ghost">Salin</button>
-    <button id="dlBtn" class="btn btn-ghost">Unduh (.md)</button>
-    <button id="printBtn" class="btn btn-ghost">Cetak / PDF</button>
-    <span class="note">Draf otomatis — periksa dan sesuaikan sebelum dipakai mengajar.</span>
+    <button id="saveBtn" class="btn btn-primary" data-i18n="save">Simpan</button>
+    <button id="copyBtn" class="btn btn-ghost" data-i18n="copy">Salin</button>
+    <button id="dlBtn" class="btn btn-ghost" data-i18n="dl">Unduh (.md)</button>
+    <button id="printBtn" class="btn btn-ghost" data-i18n="print">Cetak / PDF</button>
+    <span class="note" data-i18n="note">Draf otomatis — periksa dan sesuaikan sebelum dipakai mengajar.</span>
   </div>
 
   <div id="output"></div>
 
   <section class="block">
-    <h2>Cara kerja</h2>
-    <p class="sub">Tiga langkah dari topik ke dokumen siap pakai.</p>
+    <h2 data-i18n="how">Cara kerja</h2>
+    <p class="sub" data-i18n="howSub">Tiga langkah dari topik ke dokumen siap pakai.</p>
     <div class="how">
-      <div class="step"><div class="num">1</div><h3>Isi kebutuhan</h3><p>Pilih mata pelajaran dan kelas, ketik topiknya. RPP AI memetakan fase dan Capaian Pembelajaran yang sesuai.</p></div>
-      <div class="step"><div class="num">2</div><h3>Draf tersusun</h3><p>Modul Ajar lengkap tersusun: CP, TP, ATP, Profil Pelajar Pancasila, langkah pembelajaran, asesmen, rubrik, LKPD, soal + kunci.</p></div>
-      <div class="step"><div class="num">3</div><h3>Guru yang memutuskan</h3><p>Edit bagian mana pun langsung di halaman, simpan, salin, unduh, atau cetak ke PDF. AI menyusun draf — guru tetap pemegang kendali.</p></div>
+      <div class="step"><div class="num">1</div><h3 data-i18n="step1t">Isi kebutuhan</h3><p data-i18n="step1x">Pilih mata pelajaran dan kelas, ketik topiknya. RPP AI memetakan fase dan Capaian Pembelajaran yang sesuai.</p></div>
+      <div class="step"><div class="num">2</div><h3 data-i18n="step2t">Draf tersusun</h3><p data-i18n="step2x">Modul Ajar lengkap tersusun: CP, TP, ATP, Profil Pelajar Pancasila, langkah pembelajaran, asesmen, rubrik, LKPD, soal + kunci.</p></div>
+      <div class="step"><div class="num">3</div><h3 data-i18n="step3t">Guru yang memutuskan</h3><p data-i18n="step3x">Edit bagian mana pun langsung di halaman, simpan, salin, unduh, atau cetak ke PDF. AI menyusun draf — guru tetap pemegang kendali.</p></div>
     </div>
   </section>
 
   <section class="block">
-    <h2>RPP tersimpan</h2>
-    <p class="sub">Tersimpan di peramban Anda (localStorage).</p>
+    <h2 data-i18n="hist">RPP tersimpan</h2>
+    <p class="sub" data-i18n="histSub">Tersimpan di peramban Anda (localStorage).</p>
     <div id="historyList"></div>
   </section>
 </main>
 
 <footer>
   <div class="wrap">
-    <strong>RPP AI</strong> — dibuat untuk SLAY HACKS 2026. Draf dihasilkan dari basis pengetahuan terstruktur Kurikulum Merdeka (tanpa API key); guru wajib meninjau dan menyesuaikan sebelum digunakan. Harga dan contoh bersifat demonstrasi.
+    <strong>RPP AI</strong> <span data-i18n="footer">— dibuat untuk SLAY HACKS 2026. Draf dihasilkan dari basis pengetahuan terstruktur Kurikulum Merdeka (tanpa API key); guru wajib meninjau dan menyesuaikan sebelum digunakan. Harga dan contoh bersifat demonstrasi.</span>
   </div>
 </footer>
 

@@ -49,6 +49,10 @@ teacher review flow.
 
 ## Demo
 
+- **Two modes**: *Indonesia (Kurikulum Merdeka)* — Modul Ajar in Indonesian with CP/TP/ATP,
+  Profil Pelajar Pancasila, and LKPD; and *Global (English)* — a lesson plan in English
+  with learning standards, objectives, procedure, assessment, rubric, worksheet, and
+  quiz, using 45-minute periods. Switch with the toggle at the top of the form.
 - Live demo (GitHub Pages): https://ikbalseptian07.github.io/ — enable Pages in the
   repo settings (Deploy from branch: `main`, folder: `/ (root)`) if the link is not live yet.
 - Run locally: open `index.html` in any browser, or `python3 -m http.server` in this folder.
