@@ -312,7 +312,7 @@ const ID_LABEL_EN = { "Nama Sekolah": "School", "Mata Pelajaran": "Subject", "Ke
 const UI = {
   id: {
     hero: "RPP selesai sebelum kopi Anda dingin.",
-    heroSub: "Ketik mata pelajaran, kelas, dan topik — RPP AI menyusun Modul Ajar lengkap: Capaian Pembelajaran, Tujuan, langkah pembelajaran, asesmen, rubrik, LKPD, sampai soal dan kunci jawaban. Guru meninjau, mengedit, lalu memakai.",
+    heroSub: "Ketik mata pelajaran, kelas, dan topik — Modul Ajar lengkap tersusun dalam hitungan detik.",
     subject: "Mata Pelajaran", grade: "Kelas", topic: "Topik / Materi", topicPh: "misal: Teks Deskripsi",
     time: "Alokasi Waktu", semester: "Semester", teacher: "Nama Guru (opsional)", teacherPh: "misal: Ikbal Septian, S.Pd.",
     school: "Nama Sekolah (opsional)", schoolPh: "misal: SMP Negeri 1 Baturaja",
@@ -330,7 +330,7 @@ const UI = {
   },
   en: {
     hero: "A lesson plan before your coffee gets cold.",
-    heroSub: "Type the subject, grade, and topic — RPP AI builds a complete lesson plan: standards, objectives, procedure, assessment, rubric, worksheet, and quiz with answer key. The teacher reviews, edits, then uses it.",
+    heroSub: "Type the subject, grade, and topic — a complete lesson plan, ready in seconds.",
     subject: "Subject", grade: "Grade", topic: "Topic", topicPh: "e.g. Descriptive Text",
     time: "Time Allocation", semester: "Semester", teacher: "Teacher Name (optional)", teacherPh: "e.g. Ikbal Septian, M.Pd.",
     school: "School Name (optional)", schoolPh: "e.g. Baturaja Junior High School",
