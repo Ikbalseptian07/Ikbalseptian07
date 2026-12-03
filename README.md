@@ -71,6 +71,7 @@ teacher review flow.
 node --check app.js          # sintaks
 node tests/generator.test.js  # generator mode Indonesia + Global, tanpa DOM
 node tools/check-single.js    # rpp-ai.html harus sama dengan versi multi-file
+node tools/build-single.js    # rebuild rpp-ai.html dari styles.css + app.js
 ```
 
 CI (`.github/workflows/ci.yml`) menjalankan ketiganya di setiap push dan pull request.

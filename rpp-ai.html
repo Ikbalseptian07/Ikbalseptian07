@@ -747,7 +747,6 @@ function generateRPP(input, mode) {
   const en = mode === "en";
   const { subject, kelas, topik, jp, semester, guru, sekolah } = input;
   const sem = semNum(semester);
-  const fase = PHASE_OF(Number(kelas));
   const KB = en ? SUBJECTS_EN : SUBJECTS_ID;
   /* never crash on a subject/grade that is not in the knowledge base (old saves, typo) */
   const subjectName = KB[subject] ? subject : Object.keys(KB)[0];
