@@ -22,14 +22,19 @@ header { background:var(--card); border-bottom:1px solid var(--line); }
 .hero p { margin:0; opacity:.93; max-width:600px; font-size:15px; text-align:justify; }
 .hero-note { margin-top:8px !important; font-size:13px !important; opacity:.85 !important; }
 .hero-teacher { position:absolute; right:0; bottom:0; height:100%; width:auto; max-width:48%; object-fit:cover; object-position:right center; z-index:0; -webkit-mask-image:linear-gradient(to right,transparent 0,#000 32%); mask-image:linear-gradient(to right,transparent 0,#000 32%); animation:teacherFloat 5s ease-in-out infinite; }
+#heroTeacher { z-index:2; }
+.hero-teacher-2 { right:130px; height:80%; z-index:1; animation:teacherFloat 6s ease-in-out .7s infinite; }
+.hero-teacher-3 { display:none; right:280px; height:68%; z-index:0; animation:teacherFloat 7s ease-in-out 1.4s infinite; }
+.hero-glow { position:absolute; right:30px; bottom:-110px; width:480px; height:480px; border-radius:50%; background:radial-gradient(circle,rgba(255,255,255,.16),rgba(255,255,255,0) 65%); z-index:0; pointer-events:none; }
 @keyframes teacherFloat { 0%,100% { transform:translateY(0); } 50% { transform:translateY(-8px); } }
 .spark { position:absolute; z-index:1; width:10px; height:10px; border-radius:50%; background:rgba(255,255,255,.75); animation:sparkFloat 4s ease-in-out infinite; }
 .spark.s1 { top:20%; right:26%; animation-delay:.6s; }
 .spark.s2 { top:58%; right:34%; width:7px; height:7px; animation-delay:1.4s; }
 @keyframes sparkFloat { 0%,100% { transform:translateY(0); opacity:.45; } 50% { transform:translateY(-12px); opacity:1; } }
 @media (max-width:640px) {
-  .hero h1, .hero p { max-width:88%; }
-  .hero-teacher { max-width:54%; }
+  .hero h1, .hero p { max-width:100%; }
+  .hero-teacher { position:static; display:block; height:190px; max-width:62%; margin:16px 0 -10px auto; }
+  .hero-glow, .spark { display:none; }
 }
 @media (prefers-reduced-motion: reduce) {
   .hero-teacher, .spark { animation:none; }
@@ -133,10 +138,12 @@ footer { border-top:1px solid var(--line); margin-top:44px; padding:22px 0 36px;
 /* desktop (laptop/PC): use the wide screen instead of a narrow phone column */
 @media (min-width:1024px) {
   .wrap { max-width:1120px; }
-  .hero { padding:34px 0 38px; }
+  .hero { padding:44px 0 48px; }
   .hero h1 { font-size:40px; max-width:640px; }
   .hero p { font-size:16px; max-width:640px; }
   .hero-teacher { max-width:42%; }
+  .hero-teacher-2 { right:120px; height:82%; }
+  .hero-teacher-3 { display:block; right:230px; height:68%; }
   .form-card { padding:26px 28px; }
   .form-grid { grid-template-columns:repeat(3, 1fr); }
   .doc { max-width:860px; }
@@ -144,6 +151,7 @@ footer { border-top:1px solid var(--line); margin-top:44px; padding:22px 0 36px;
 }
 @media (max-width:640px) {
   .nav .tagline { display:none; }
+  .hero-teacher-2, .hero-teacher-3 { display:none; }
   .form-grid { grid-template-columns:1fr; }
   .hero h1 { font-size:28px; }
   .doc { padding:24px 20px; }
