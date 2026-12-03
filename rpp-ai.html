@@ -679,12 +679,13 @@ const UI = {
     step1t: "Isi kebutuhan", step1x: "Pilih mata pelajaran dan kelas, ketik topiknya. RPP AI memetakan fase dan Capaian Pembelajaran yang sesuai.",
     step2t: "Draf tersusun", step2x: "Modul Ajar lengkap tersusun: CP, TP, ATP, Profil Pelajar Pancasila, langkah pembelajaran, asesmen, rubrik, LKPD, soal + kunci.",
     step3t: "Guru yang memutuskan", step3x: "Edit bagian mana pun langsung di halaman, simpan, salin, unduh, atau cetak ke PDF. AI menyusun draf, guru tetap pemegang kendali.",
-    footer: "Dibuat untuk SLAY HACKS 2026. Draf dihasilkan dari basis pengetahuan terstruktur Kurikulum Merdeka (tanpa API key); guru wajib meninjau dan menyesuaikan sebelum digunakan. Harga dan contoh bersifat demonstrasi.",
+    footer: "Dibuat untuk SLAY HACKS 2026. Draf dihasilkan dari basis pengetahuan terstruktur Kurikulum Merdeka (tanpa API key); guru wajib meninjau dan menyesuaikan sebelum digunakan.",
     errTopic: "Tulis topiknya dulu, misal: Teks Deskripsi",
     confirmNew: "Dokumen yang sedang dibuka akan disusun ulang dan editan di halaman akan hilang. Lanjut?",
     confirmMode: "Ganti bahasa akan menyusun ulang dokumen dalam bahasa lain dan editan di halaman akan hilang. Lanjut?",
     confirmDelete: "Hapus RPP ini dari riwayat?",
-    copyFailed: "Gagal menyalin otomatis. Tekan lama dokumen, lalu pilih Salin."
+    copyFailed: "Gagal menyalin otomatis. Tekan lama dokumen, lalu pilih Salin.",
+    saveFailed: "Riwayat gagal disimpan. Peramban menolak penyimpanan (mode privat atau ruang penuh). Unduh .md sebagai cadangan."
   },
   en: {
     hero: "A lesson plan before your coffee gets cold.",
@@ -722,12 +723,13 @@ const UI = {
     step1t: "Fill in the need", step1x: "Pick the subject and grade, type the topic. RPP AI maps the stage and the matching learning standards.",
     step2t: "Draft assembled", step2x: "A complete lesson plan: standards, objectives, sequence, learner profile, procedure, assessment, rubric, worksheet, quiz + key.",
     step3t: "Teacher decides", step3x: "Edit any section right on the page, save, copy, download, or print to PDF. AI drafts, the teacher stays in charge.",
-    footer: "Built for SLAY HACKS 2026. Drafts come from a structured curriculum knowledge base (no API key); teachers must review and adapt before use. Prices and examples are for demonstration.",
+    footer: "Built for SLAY HACKS 2026. Drafts come from a structured curriculum knowledge base (no API key); teachers must review and adapt before use.",
     errTopic: "Type the topic first, e.g. Descriptive Text",
     confirmNew: "The document that is open will be rebuilt and your edits on the page will be lost. Continue?",
     confirmMode: "Switching the language rebuilds the document in the other language and your edits on the page will be lost. Continue?",
     confirmDelete: "Delete this lesson plan from the history?",
-    copyFailed: "Could not copy automatically. Press and hold the document, then choose Copy."
+    copyFailed: "Could not copy automatically. Press and hold the document, then choose Copy.",
+    saveFailed: "Could not save to history. The browser refused storage (private mode or full). Download the .md as a backup."
   }
 };
 
@@ -891,7 +893,7 @@ function renderRPP(rpp, scroll = true) {
       <h2>${d.title}</h2>
       <p><strong>${esc(m.subject)}: ${esc(m.topik)}</strong><br>${headSub}</p>
     </div>
-    <section><h3>${d.a}</h3><div class="tbl-wrap"><table class="identitas">${rows}</table></div></section>
+    <section contenteditable="true"><h3>${d.a}</h3><div class="tbl-wrap"><table class="identitas">${rows}</table></div></section>
     <section contenteditable="true"><h3>${d.b}</h3><p>${esc(rpp.cp)}</p></section>
     <section contenteditable="true"><h3>${d.c}</h3><ol>${rpp.tp.map(t => `<li>${esc(t)}</li>`).join("")}</ol></section>
     <section contenteditable="true"><h3>${d.d}</h3><ol>${rpp.atp.map(t => `<li>${esc(t)}</li>`).join("")}</ol></section>
@@ -927,11 +929,12 @@ function loadHistory() {
     return Array.isArray(h) ? h : [];
   } catch { return []; }
 }
-function saveHistory(h) { try { localStorage.setItem("rpp_history", JSON.stringify(h)); } catch (e) { /* storage penuh: riwayat lama dibiarkan */ } }
+/* mengembalikan false kalau peramban menolak menyimpan (mode privat / ruang penuh) */
+function saveHistory(h) { try { localStorage.setItem("rpp_history", JSON.stringify(h)); return true; } catch (e) { return false; } }
 function renderHistory() {
   const h = loadHistory();
   $("historyList").innerHTML = h.length ? h.map((x, i) =>
-    `<div class="hist-row"><div><strong>${esc(x.topik)}</strong><span class="muted"> · ${esc(x.subject)} · ${x.mode === "en" ? "Grade" : "Kelas"} ${esc(x.kelas)} · ${esc(x.tanggal)}</span></div>
+    `<div class="hist-row"><div><strong>${esc(x.topik || "—")}</strong><span class="muted"> · ${esc(x.subject || "")} · ${x.mode === "en" ? "Grade" : "Kelas"} ${esc(x.kelas || "")} · ${esc(x.tanggal || "")}</span></div>
     <button class="btn btn-ghost" onclick="loadSaved(${i})">${x.mode === "en" ? "Open" : "Buka"}</button>
     <button class="btn btn-ghost" onclick="deleteSaved(${i})">${x.mode === "en" ? "Delete" : "Hapus"}</button></div>`).join("")
     : `<p class="empty">${UI[mode].emptyHist}</p>`;
@@ -1039,9 +1042,21 @@ function loadSaved(i) {
   const h = loadHistory(), x = h[i];
   if (!x) return;
   if ((x.mode || "id") !== mode) applyMode(x.mode || "id", true);
-  $("subject").value = x.subject; $("kelas").value = x.kelas; $("topik").value = x.topik;
-  $("jp").value = x.jp; $("semester").value = semNum(x.semester); $("guru").value = x.guru || ""; $("sekolah").value = x.sekolah || "";
-  currentInput = { subject: x.subject, kelas: x.kelas, topik: x.topik, jp: x.jp, semester: semNum(x.semester), guru: x.guru || "", sekolah: x.sekolah || "", mode: x.mode || "id" };
+  const KELAS = ["1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "11", "12"];
+  const JP = ["1", "2", "3", "4"];
+  $("subject").value = x.subject;
+  if ($("subject").selectedIndex < 0) $("subject").selectedIndex = 0;
+  $("kelas").value = KELAS.includes(String(x.kelas)) ? String(x.kelas) : "7";
+  $("topik").value = x.topik || "";
+  $("jp").value = JP.includes(String(x.jp)) ? String(x.jp) : "2";
+  $("semester").value = semNum(x.semester);
+  $("guru").value = x.guru || "";
+  $("sekolah").value = x.sekolah || "";
+  currentInput = {
+    subject: $("subject").value, kelas: $("kelas").value, topik: $("topik").value,
+    jp: $("jp").value, semester: semNum(x.semester),
+    guru: $("guru").value, sekolah: $("sekolah").value, mode: x.mode || "id"
+  };
   currentRPP = generateRPP(currentInput, currentInput.mode);
   /* pulihkan dokumen persis seperti saat disimpan, termasuk semua editan guru */
   if (typeof x.doc === "string" && x.doc) {
@@ -1077,11 +1092,19 @@ function saveCurrent() {
   const at = h.findIndex(same);
   if (at >= 0) h.splice(at, 1);
   h.unshift(entry);
-  saveHistory(h.slice(0, 20));
+  const saved = saveHistory(h.slice(0, 20));
   renderHistory();
+  if (!saved) {
+    /* jangan bilang "Tersimpan" kalau peramban menolaknya */
+    const note = document.querySelector(".toolbar .note");
+    if (note) {
+      note.textContent = UI[modeAtSave].saveFailed;
+      setTimeout(() => { note.textContent = UI[mode].note; }, 5000);
+    }
+  }
   const btn = $("saveBtn");
   if (btn) {
-    btn.textContent = UI[modeAtSave].saved;
+    btn.textContent = saved ? UI[modeAtSave].saved : UI[modeAtSave].save;
     setTimeout(() => { btn.textContent = UI[mode].save; }, 1500);
   }
 }
@@ -1092,7 +1115,8 @@ function docToMarkdown() {
   const headTitle = doc.querySelector(".doc-head h2");
   let md = `# ${flat(headTitle ? headTitle.textContent : "MODUL AJAR")}\n\n`;
   const headLine = doc.querySelector(".doc-head p");
-  if (headLine) md += `${flat(headLine.textContent)}\n\n`;
+  /* innerText mempertahankan <br> sebagai baris baru, jadi mata pelajaran dan kelas tidak menempel */
+  if (headLine) md += `${flat(headLine.innerText || headLine.textContent)}\n\n`;
   doc.querySelectorAll("section").forEach(s => {
     const h = s.querySelector("h3");
     md += `## ${flat(h ? h.textContent : "")}\n\n`;
@@ -1123,7 +1147,9 @@ function docToMarkdown() {
 }
 function downloadMD() {
   if (!currentRPP || !currentInput) return;
-  const blob = new Blob([docToMarkdown()], { type: "text/markdown;charset=utf-8" });
+  const md = docToMarkdown();
+  if (!md) return;
+  const blob = new Blob([md], { type: "text/markdown;charset=utf-8" });
   const url = URL.createObjectURL(blob);
   const a = document.createElement("a");
   a.href = url;
@@ -1138,6 +1164,7 @@ function exportMsg(t) { const n = $("exportMsg"); if (n) n.textContent = t || ""
 function openExport() {
   if (!currentRPP || !currentInput) return;
   const src = $("doc");
+  if (!src) return;
   const clone = src.cloneNode(true);
   clone.removeAttribute("id");
   clone.querySelectorAll("[contenteditable]").forEach(n => n.removeAttribute("contenteditable"));
@@ -1149,11 +1176,13 @@ function openExport() {
 }
 function closeExport() { closeModal("exportModal"); }
 function exportCopy() {
-  const t = $("doc").innerText;
+  const doc = $("doc");
+  if (!doc) return;
+  const t = doc.innerText;
   (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).then(
     () => exportMsg(UI[mode].exportCopied),
     () => {
-      const r = document.createRange(); r.selectNode($("doc"));
+      const r = document.createRange(); r.selectNode(doc);
       const s = getSelection(); s.removeAllRanges(); s.addRange(r);
       const copied = document.execCommand("copy");
       s.removeAllRanges();
@@ -1169,11 +1198,18 @@ function setTheme(t) {
   try { localStorage.setItem("rpp_theme", t); } catch (e) {}
   const b = $("themeBtn");
   if (b) b.textContent = t === "dark" ? "☀️" : "🌙";
+  /* warna bilah status iOS ikut tema */
+  const meta = document.querySelector('meta[name="theme-color"]');
+  if (meta) meta.setAttribute("content", t === "dark" ? "#111827" : "#1d4ed8");
 }
 
 document.addEventListener("DOMContentLoaded", () => {
   applyMode("id");
-  try { setTheme(localStorage.getItem("rpp_theme") || "light"); } catch (e) { setTheme("light"); }
+  /* ikuti tema perangkat kalau guru belum pernah memilih */
+  let savedTheme = null;
+  try { savedTheme = localStorage.getItem("rpp_theme"); } catch (e) {}
+  const prefersDark = !!(window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches);
+  setTheme(savedTheme || (prefersDark ? "dark" : "light"));
   $("themeBtn").addEventListener("click", () => setTheme(document.documentElement.dataset.theme === "dark" ? "light" : "dark"));
   $("infoBtn").addEventListener("click", () => openModal("infoModal"));
   $("infoClose").addEventListener("click", () => closeModal("infoModal"));
@@ -1183,6 +1219,7 @@ document.addEventListener("DOMContentLoaded", () => {
   $("genBtn").addEventListener("click", doGenerate);
   $("topik").addEventListener("keydown", e => { if (e.key === "Enter") doGenerate(); });
   $("topik").addEventListener("input", clearTopicError);
+  ["guru", "sekolah"].forEach(id => $(id).addEventListener("keydown", e => { if (e.key === "Enter") doGenerate(); }));
   $("saveBtn").addEventListener("click", saveCurrent);
   $("copyBtn").addEventListener("click", openExport);
   $("dlBtn").addEventListener("click", openExport);
