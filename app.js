@@ -348,7 +348,12 @@ const UI = {
     step1t: "Isi kebutuhan", step1x: "Pilih mata pelajaran dan kelas, ketik topiknya. RPP AI memetakan fase dan Capaian Pembelajaran yang sesuai.",
     step2t: "Draf tersusun", step2x: "Modul Ajar lengkap tersusun: CP, TP, ATP, Profil Pelajar Pancasila, langkah pembelajaran, asesmen, rubrik, LKPD, soal + kunci.",
     step3t: "Guru yang memutuskan", step3x: "Edit bagian mana pun langsung di halaman, simpan, salin, unduh, atau cetak ke PDF. AI menyusun draf, guru tetap pemegang kendali.",
-    footer: "Dibuat untuk SLAY HACKS 2026. Draf dihasilkan dari basis pengetahuan terstruktur Kurikulum Merdeka (tanpa API key); guru wajib meninjau dan menyesuaikan sebelum digunakan. Harga dan contoh bersifat demonstrasi."
+    footer: "Dibuat untuk SLAY HACKS 2026. Draf dihasilkan dari basis pengetahuan terstruktur Kurikulum Merdeka (tanpa API key); guru wajib meninjau dan menyesuaikan sebelum digunakan. Harga dan contoh bersifat demonstrasi.",
+    errTopic: "Tulis topiknya dulu, misal: Teks Deskripsi",
+    confirmNew: "Dokumen yang sedang dibuka akan disusun ulang dan editan di halaman akan hilang. Lanjut?",
+    confirmMode: "Ganti bahasa akan menyusun ulang dokumen dalam bahasa lain dan editan di halaman akan hilang. Lanjut?",
+    confirmDelete: "Hapus RPP ini dari riwayat?",
+    copyFailed: "Gagal menyalin otomatis. Tekan lama dokumen, lalu pilih Salin."
   },
   en: {
     hero: "A lesson plan before your coffee gets cold.",
@@ -386,7 +391,12 @@ const UI = {
     step1t: "Fill in the need", step1x: "Pick the subject and grade, type the topic. RPP AI maps the stage and the matching learning standards.",
     step2t: "Draft assembled", step2x: "A complete lesson plan: standards, objectives, sequence, learner profile, procedure, assessment, rubric, worksheet, quiz + key.",
     step3t: "Teacher decides", step3x: "Edit any section right on the page, save, copy, download, or print to PDF. AI drafts, the teacher stays in charge.",
-    footer: "Built for SLAY HACKS 2026. Drafts come from a structured curriculum knowledge base (no API key); teachers must review and adapt before use. Prices and examples are for demonstration."
+    footer: "Built for SLAY HACKS 2026. Drafts come from a structured curriculum knowledge base (no API key); teachers must review and adapt before use. Prices and examples are for demonstration.",
+    errTopic: "Type the topic first, e.g. Descriptive Text",
+    confirmNew: "The document that is open will be rebuilt and your edits on the page will be lost. Continue?",
+    confirmMode: "Switching the language rebuilds the document in the other language and your edits on the page will be lost. Continue?",
+    confirmDelete: "Delete this lesson plan from the history?",
+    copyFailed: "Could not copy automatically. Press and hold the document, then choose Copy."
   }
 };
 
@@ -420,13 +430,17 @@ function generateRPP(input, mode) {
   const en = mode === "en";
   const { subject, kelas, topik, jp, semester, guru, sekolah } = input;
   const sem = semNum(semester);
-  const fase = PHASE_OF(Number(kelas));
   const KB = en ? SUBJECTS_EN : SUBJECTS_ID;
-  const sub = KB[subject];
-  const level = Number(kelas) <= 6 ? "SD" : Number(kelas) <= 9 ? "SMP" : "SMA";
-  const perJP = en ? 45 : JP_MINUTES[kelas];
-  const menit = perJP * Number(jp);
-  const seed = hash(topik + subject + kelas);
+  /* never crash on a subject/grade that is not in the knowledge base (old saves, typo) */
+  const subjectName = KB[subject] ? subject : Object.keys(KB)[0];
+  const sub = KB[subjectName];
+  const safeKelas = JP_MINUTES[kelas] ? String(kelas) : "7";
+  const fase = PHASE_OF(Number(safeKelas));
+  const jpNum = Math.min(4, Math.max(1, Number(jp) || 1));
+  const level = Number(safeKelas) <= 6 ? "SD" : Number(safeKelas) <= 9 ? "SMP" : "SMA";
+  const perJP = en ? 45 : JP_MINUTES[safeKelas];
+  const menit = perJP * jpNum;
+  const seed = Math.abs(hash(topik + subjectName + safeKelas));
   const inti = sub.inti.map(a => a.replaceAll("{topik}", topik));
   const pendahuluan = pick(en ? PENDAHULUAN_EN : PENDAHULUAN, seed).replaceAll("{topik}", topik);
   const penutup = pick(en ? PENUTUP_EN : PENUTUP, seed + 7).replaceAll("{topik}", topik);
@@ -454,8 +468,8 @@ function generateRPP(input, mode) {
     ? "Problem Based Learning with a differentiated approach: content, process, and product adapted to students' readiness."
     : "Pembelajaran Berbasis Masalah (Problem Based Learning) dengan pendekatan berdiferensiasi: konten, proses, dan produk disesuaikan dengan kesiapan belajar siswa.";
   const media = en
-    ? ["Whiteboard / projector", "Student Worksheet, see Appendix", "Sample text/picture/video about " + topik, subject + " textbook, grade " + kelas]
-    : ["Papan tulis / proyektor", "Lembar Kerja Peserta Didik (LKPD), lihat Lampiran", "Contoh teks/gambar/video tentang " + topik, "Buku paket " + subject + " kelas " + kelas];
+    ? ["Whiteboard / projector", "Student Worksheet, see Appendix", "Sample text/picture/video about " + topik, subjectName + " textbook, grade " + safeKelas]
+    : ["Papan tulis / proyektor", "Lembar Kerja Peserta Didik (LKPD), lihat Lampiran", "Contoh teks/gambar/video tentang " + topik, "Buku paket " + subjectName + " kelas " + safeKelas];
   const diagnostik = en ? [
     `What do you already know about ${topik}?`,
     `Have you ever come across ${topik} in everyday life? Tell us about it.`,
@@ -496,13 +510,13 @@ function generateRPP(input, mode) {
   ];
   const dateStr = new Date().toLocaleDateString(en ? "en-US" : "id-ID", { day: "numeric", month: "long", year: "numeric" });
   return {
-    meta: { subject, kelas, fase, topik, jp, menit, semester: sem, guru, sekolah, mode, tanggal: dateStr },
+    meta: { subject: subjectName, kelas: safeKelas, fase, topik, jp: jpNum, menit, semester: sem, guru, sekolah, mode, tanggal: dateStr },
     identitas: [
       ["Nama Sekolah", sekolah || "................................"],
-      ["Mata Pelajaran", subject],
-      ["Kelas / Fase", en ? `Grade ${kelas} / ${PHASE_NAME_EN[fase]}` : `Kelas ${kelas} / ${PHASE_NAME[fase]}`],
+      ["Mata Pelajaran", subjectName],
+      ["Kelas / Fase", en ? `Grade ${safeKelas} / ${PHASE_NAME_EN[fase]}` : `Kelas ${safeKelas} / ${PHASE_NAME[fase]}`],
       ["Semester", semLabel(sem, mode)],
-      ["Alokasi Waktu", en ? `${jp} periods x ${perJP} min (${menit} min)` : `${jp} JP x ${perJP} menit (${menit} menit)`],
+      ["Alokasi Waktu", en ? `${jpNum} ${jpNum === 1 ? "period" : "periods"} x ${perJP} min (${menit} min)` : `${jpNum} JP x ${perJP} menit (${menit} menit)`],
       ["Materi / Topik", topik],
       ["Guru", guru || "................................"],
       ["Tanggal", dateStr]
@@ -531,7 +545,7 @@ function renderRPP(rpp, scroll = true) {
     <ol type="a">${s.opts.map((o, j) => `<li${j === s.key ? ' class="key"' : ""}>${esc(o)}</li>`).join("")}</ol>
     <p class="kunci">${d.kunci} ${"abcd"[s.key]}. ${esc(s.opts[s.key])}</p></div>`).join("");
   const headSub = en
-    ? `Grade ${esc(m.kelas)} / ${esc(PHASE_NAME_EN[m.fase])} · ${esc(semLabel(m.semester, "en"))} · ${esc(m.jp)} periods`
+    ? `Grade ${esc(m.kelas)} / ${esc(PHASE_NAME_EN[m.fase])} · ${esc(semLabel(m.semester, "en"))} · ${esc(m.jp)} ${Number(m.jp) === 1 ? "period" : "periods"}`
     : `Kelas ${esc(m.kelas)} / ${esc(PHASE_NAME[m.fase])} · Semester ${esc(semLabel(m.semester, "id"))} · ${esc(m.jp)} JP`;
   const signName = esc(m.guru || "................................");
   const signBlock = `
@@ -546,7 +560,7 @@ function renderRPP(rpp, scroll = true) {
       <h2>${d.title}</h2>
       <p><strong>${esc(m.subject)}: ${esc(m.topik)}</strong><br>${headSub}</p>
     </div>
-    <section><h3>${d.a}</h3><table class="identitas">${rows}</table></section>
+    <section><h3>${d.a}</h3><div class="tbl-wrap"><table class="identitas">${rows}</table></div></section>
     <section contenteditable="true"><h3>${d.b}</h3><p>${esc(rpp.cp)}</p></section>
     <section contenteditable="true"><h3>${d.c}</h3><ol>${rpp.tp.map(t => `<li>${esc(t)}</li>`).join("")}</ol></section>
     <section contenteditable="true"><h3>${d.d}</h3><ol>${rpp.atp.map(t => `<li>${esc(t)}</li>`).join("")}</ol></section>
@@ -560,7 +574,7 @@ function renderRPP(rpp, scroll = true) {
     <section contenteditable="true"><h3>${d.h}</h3><p>${esc(rpp.asesmen)}</p>
       <p><strong>${d.diag}</strong></p><ol>${rpp.diagnostik.map(x => `<li>${esc(x)}</li>`).join("")}</ol>
       <p><strong>${d.rubrik}</strong></p>
-      <table class="rubrik"><tr>${d.rubrikHead.map(h => `<th>${esc(h)}</th>`).join("")}</tr>${rubrikRows}</table></section>
+      <div class="tbl-wrap"><table class="rubrik"><tr>${d.rubrikHead.map(h => `<th>${esc(h)}</th>`).join("")}</tr>${rubrikRows}</table></div></section>
     <section contenteditable="true"><h3>${d.i}</h3><ol>${rpp.lkpd.map(l => `<li>${esc(l)}</li>`).join("")}</ol></section>
     <section contenteditable="true"><h3>${d.j}</h3>${soalHtml}</section>
     <section contenteditable="true"><h3>${d.k}</h3>
@@ -570,26 +584,65 @@ function renderRPP(rpp, scroll = true) {
     <p class="doc-foot">${d.foot}</p>
   </div>`;
   $("toolbar").hidden = false;
+  /* catat teks hasil render, supaya editan guru bisa dideteksi sebelum ditimpa */
+  lastRenderedText = $("doc") ? $("doc").innerText : "";
   if (scroll) $("output").scrollIntoView({ behavior: "smooth" });
 }
 
 /* ---------- history ---------- */
-function loadHistory() { try { return JSON.parse(localStorage.getItem("rpp_history") || "[]"); } catch { return []; } }
-function saveHistory(h) { localStorage.setItem("rpp_history", JSON.stringify(h)); }
+function loadHistory() {
+  try {
+    const h = JSON.parse(localStorage.getItem("rpp_history") || "[]");
+    return Array.isArray(h) ? h : [];
+  } catch { return []; }
+}
+function saveHistory(h) { try { localStorage.setItem("rpp_history", JSON.stringify(h)); } catch (e) { /* storage penuh: riwayat lama dibiarkan */ } }
 function renderHistory() {
   const h = loadHistory();
   $("historyList").innerHTML = h.length ? h.map((x, i) =>
     `<div class="hist-row"><div><strong>${esc(x.topik)}</strong><span class="muted"> · ${esc(x.subject)} · ${x.mode === "en" ? "Grade" : "Kelas"} ${esc(x.kelas)} · ${esc(x.tanggal)}</span></div>
-    <button class="btn btn-ghost" onclick="loadSaved(${i})">${mode === "en" ? "Open" : "Buka"}</button>
-    <button class="btn btn-ghost" onclick="deleteSaved(${i})">${mode === "en" ? "Delete" : "Hapus"}</button></div>`).join("")
+    <button class="btn btn-ghost" onclick="loadSaved(${i})">${x.mode === "en" ? "Open" : "Buka"}</button>
+    <button class="btn btn-ghost" onclick="deleteSaved(${i})">${x.mode === "en" ? "Delete" : "Hapus"}</button></div>`).join("")
     : `<p class="empty">${UI[mode].emptyHist}</p>`;
 }
 
 /* ---------- actions ---------- */
 let currentInput = null, currentRPP = null;
 let mode = "id";
+/* teks dokumen saat terakhir dirender: dipakai untuk tahu apakah guru sudah mengedit */
+let lastRenderedText = "";
 
-function applyMode(m) {
+const docIsEdited = () => {
+  const doc = $("doc");
+  return !!doc && lastRenderedText !== "" && doc.innerText !== lastRenderedText;
+};
+function openModal(id) {
+  const n = $(id);
+  if (!n) return;
+  n.hidden = false;
+  document.body.classList.add("modal-open");
+}
+function closeModal(id) {
+  const n = $(id);
+  if (n) n.hidden = true;
+  if (!document.querySelector(".modal-backdrop:not([hidden])")) document.body.classList.remove("modal-open");
+}
+function showTopicError() {
+  const t = $("topik");
+  t.focus();
+  t.setAttribute("aria-invalid", "true");
+  const e = $("topikError");
+  if (e) { e.textContent = UI[mode].errTopic; e.hidden = false; }
+}
+function clearTopicError() {
+  $("topik").removeAttribute("aria-invalid");
+  const e = $("topikError");
+  if (e) e.hidden = true;
+}
+
+function applyMode(m, force) {
+  /* jangan buang editan guru tanpa peringatan */
+  if (!force && m !== mode && currentRPP && docIsEdited() && !confirm(UI[mode].confirmMode)) return;
   mode = m;
   const u = UI[mode];
   document.querySelectorAll("[data-i18n]").forEach(n => {
@@ -621,10 +674,10 @@ function applyMode(m) {
   $("modeToggle").textContent = mode === "id" ? "🌐 English" : "🌐 Indonesia";
   renderHistory();
   /* the document itself switches language too: re-render from the form (or the last input if the topic field was cleared) */
-  if (currentRPP) {
+  if (currentRPP && currentInput) {
     const input = $("topik").value.trim() ? readForm() : { ...currentInput, mode };
-    currentInput = input;
-    currentRPP = generateRPP(input, mode);
+    currentInput = { ...input, mode };
+    currentRPP = generateRPP(currentInput, mode);
     renderRPP(currentRPP, false);
   }
 }
@@ -643,7 +696,10 @@ function readForm() {
 }
 function doGenerate() {
   const input = readForm();
-  if (!input.topik) { $("topik").focus(); $("topik").placeholder = mode === "en" ? "Type the topic first, e.g. Descriptive Text" : "Tulis topiknya dulu, misal: Teks Deskripsi"; return; }
+  if (!input.topik) { showTopicError(); return; }
+  clearTopicError();
+  /* dokumen lama yang sudah diedit tidak ditimpa tanpa izin */
+  if (currentRPP && docIsEdited() && !confirm(UI[mode].confirmNew)) return;
   currentInput = input;
   currentRPP = generateRPP(input, mode);
   renderRPP(currentRPP);
@@ -651,53 +707,105 @@ function doGenerate() {
 function loadSaved(i) {
   const h = loadHistory(), x = h[i];
   if (!x) return;
-  applyMode(x.mode || "id");
+  if ((x.mode || "id") !== mode) applyMode(x.mode || "id", true);
   $("subject").value = x.subject; $("kelas").value = x.kelas; $("topik").value = x.topik;
   $("jp").value = x.jp; $("semester").value = semNum(x.semester); $("guru").value = x.guru || ""; $("sekolah").value = x.sekolah || "";
-  currentInput = x; currentRPP = generateRPP(x, x.mode || "id"); renderRPP(currentRPP);
+  currentInput = { subject: x.subject, kelas: x.kelas, topik: x.topik, jp: x.jp, semester: semNum(x.semester), guru: x.guru || "", sekolah: x.sekolah || "", mode: x.mode || "id" };
+  currentRPP = generateRPP(currentInput, currentInput.mode);
+  /* pulihkan dokumen persis seperti saat disimpan, termasuk semua editan guru */
+  if (typeof x.doc === "string" && x.doc) {
+    $("output").innerHTML = x.doc;
+    $("toolbar").hidden = false;
+    lastRenderedText = $("doc") ? $("doc").innerText : "";
+    $("output").scrollIntoView({ behavior: "smooth" });
+  } else {
+    renderRPP(currentRPP);
+  }
 }
-function deleteSaved(i) { const h = loadHistory(); h.splice(i, 1); saveHistory(h); renderHistory(); }
+function deleteSaved(i) {
+  const h = loadHistory();
+  if (!h[i]) return;
+  if (!confirm(UI[mode].confirmDelete)) return;
+  h.splice(i, 1);
+  saveHistory(h);
+  renderHistory();
+}
 function saveCurrent() {
   if (!currentInput) return;
+  const doc = $("doc");
+  const modeAtSave = mode;
+  const entry = {
+    ...currentInput,
+    tanggal: new Date().toLocaleDateString(modeAtSave === "en" ? "en-US" : "id-ID"),
+    /* simpan hasil yang sudah diedit guru, bukan hanya isian formulir */
+    doc: doc ? doc.outerHTML : null
+  };
   const h = loadHistory();
-  h.unshift({ ...currentInput, tanggal: new Date().toLocaleDateString(mode === "en" ? "en-US" : "id-ID") });
-  saveHistory(h.slice(0, 20)); renderHistory();
-  $("saveBtn").textContent = UI[mode].saved; setTimeout(() => $("saveBtn").textContent = UI[mode].save, 1500);
+  /* satu RPP per topik/kelas/bahasa: simpan ulang menimpa versi lama */
+  const same = e => e.subject === entry.subject && e.kelas === entry.kelas && e.topik === entry.topik && (e.mode || "id") === (entry.mode || "id");
+  const at = h.findIndex(same);
+  if (at >= 0) h.splice(at, 1);
+  h.unshift(entry);
+  saveHistory(h.slice(0, 20));
+  renderHistory();
+  const btn = $("saveBtn");
+  if (btn) {
+    btn.textContent = UI[modeAtSave].saved;
+    setTimeout(() => { btn.textContent = UI[mode].save; }, 1500);
+  }
 }
 function docToMarkdown() {
   const doc = $("doc");
-  const en = currentInput.mode === "en";
-  const sem = semLabel(currentInput.semester, currentInput.mode);
-  let md = en
-    ? `# LESSON PLAN\n\n## ${currentInput.subject}: ${currentInput.topik}\nGrade ${currentInput.kelas} · ${sem} · ${currentInput.jp} periods\n\n`
-    : `# MODUL AJAR\n\n## ${currentInput.subject}: ${currentInput.topik}\nKelas ${currentInput.kelas} · Semester ${sem} · ${currentInput.jp} JP\n\n`;
+  if (!doc) return "";
+  const flat = t => t.replace(/\s+/g, " ").trim();
+  const headTitle = doc.querySelector(".doc-head h2");
+  let md = `# ${flat(headTitle ? headTitle.textContent : "MODUL AJAR")}\n\n`;
+  const headLine = doc.querySelector(".doc-head p");
+  if (headLine) md += `${flat(headLine.textContent)}\n\n`;
   doc.querySelectorAll("section").forEach(s => {
     const h = s.querySelector("h3");
-    md += `## ${h ? h.textContent : ""}\n\n`;
+    md += `## ${flat(h ? h.textContent : "")}\n\n`;
     s.querySelectorAll("p, li, tr").forEach(n => {
-      const t = n.textContent.trim();
+      const t = flat(n.textContent);
       if (!t) return;
       if (n.tagName === "LI") md += `- ${t}\n`;
-      else if (n.tagName === "TR") md += `| ${[...n.children].map(c => c.textContent.trim()).join(" | ")} |\n`;
-      else md += `${t}\n\n`;
+      else if (n.tagName === "TR") {
+        const cells = [...n.children].map(c => flat(c.textContent));
+        md += `| ${cells.join(" | ")} |\n`;
+        /* baris judul tabel butuh baris pemisah agar tabel Markdown terbaca */
+        if (n.querySelector("th")) md += `| ${cells.map(() => "---").join(" | ")} |\n`;
+      } else md += `${t}\n\n`;
+    });
+    md += "\n";
+  });
+  /* tanda tangan ada di luar <section>, jadi ditambahkan terpisah */
+  const signDate = doc.querySelector(".sign-date");
+  if (signDate) md += `${flat(signDate.textContent)}\n\n`;
+  doc.querySelectorAll(".sign > div").forEach(d => {
+    d.querySelectorAll("p").forEach(p => {
+      const t = flat(p.textContent);
+      if (t) md += `${t}\n`;
     });
     md += "\n";
   });
   return md;
 }
 function downloadMD() {
-  if (!currentRPP) return;
+  if (!currentRPP || !currentInput) return;
   const blob = new Blob([docToMarkdown()], { type: "text/markdown;charset=utf-8" });
+  const url = URL.createObjectURL(blob);
   const a = document.createElement("a");
-  a.href = URL.createObjectURL(blob);
+  a.href = url;
   a.download = `${currentInput.mode === "en" ? "Lesson-Plan" : "RPP"}-${currentInput.subject}-${currentInput.topik}`.replace(/[^\w\-]+/g, "-") + ".md";
+  document.body.appendChild(a);
   a.click();
-  URL.revokeObjectURL(a.href);
+  /* Safari membatalkan unduhan jika URL dicabut terlalu cepat */
+  setTimeout(() => { URL.revokeObjectURL(url); a.remove(); }, 1000);
 }
 /* ---------- export preview modal ---------- */
 function exportMsg(t) { const n = $("exportMsg"); if (n) n.textContent = t || ""; }
 function openExport() {
-  if (!currentRPP) return;
+  if (!currentRPP || !currentInput) return;
   const src = $("doc");
   const clone = src.cloneNode(true);
   clone.removeAttribute("id");
@@ -706,14 +814,20 @@ function openExport() {
   prev.innerHTML = "";
   prev.appendChild(clone);
   exportMsg("");
-  $("exportModal").hidden = false;
+  openModal("exportModal");
 }
-function closeExport() { $("exportModal").hidden = true; }
+function closeExport() { closeModal("exportModal"); }
 function exportCopy() {
   const t = $("doc").innerText;
   (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).then(
     () => exportMsg(UI[mode].exportCopied),
-    () => { const r = document.createRange(); r.selectNode($("doc")); const s = getSelection(); s.removeAllRanges(); s.addRange(r); document.execCommand("copy"); s.removeAllRanges(); exportMsg(UI[mode].exportCopied); });
+    () => {
+      const r = document.createRange(); r.selectNode($("doc"));
+      const s = getSelection(); s.removeAllRanges(); s.addRange(r);
+      const copied = document.execCommand("copy");
+      s.removeAllRanges();
+      exportMsg(copied ? UI[mode].exportCopied : UI[mode].copyFailed);
+    });
 }
 function exportDownload() { downloadMD(); exportMsg(UI[mode].exportDownloaded); }
 function exportPrint() { exportMsg(UI[mode].exportPrintHint); window.print(); }
@@ -730,13 +844,14 @@ document.addEventListener("DOMContentLoaded", () => {
   applyMode("id");
   try { setTheme(localStorage.getItem("rpp_theme") || "light"); } catch (e) { setTheme("light"); }
   $("themeBtn").addEventListener("click", () => setTheme(document.documentElement.dataset.theme === "dark" ? "light" : "dark"));
-  $("infoBtn").addEventListener("click", () => { $("infoModal").hidden = false; });
-  $("infoClose").addEventListener("click", () => { $("infoModal").hidden = true; });
-  $("infoModal").addEventListener("click", e => { if (e.target === $("infoModal")) $("infoModal").hidden = true; });
-  document.addEventListener("keydown", e => { if (e.key === "Escape") { $("infoModal").hidden = true; $("exportModal").hidden = true; } });
+  $("infoBtn").addEventListener("click", () => openModal("infoModal"));
+  $("infoClose").addEventListener("click", () => closeModal("infoModal"));
+  $("infoModal").addEventListener("click", e => { if (e.target === $("infoModal")) closeModal("infoModal"); });
+  document.addEventListener("keydown", e => { if (e.key === "Escape") { closeModal("infoModal"); closeModal("exportModal"); } });
   $("modeToggle").addEventListener("click", () => applyMode(mode === "id" ? "en" : "id"));
   $("genBtn").addEventListener("click", doGenerate);
   $("topik").addEventListener("keydown", e => { if (e.key === "Enter") doGenerate(); });
+  $("topik").addEventListener("input", clearTopicError);
   $("saveBtn").addEventListener("click", saveCurrent);
   $("copyBtn").addEventListener("click", openExport);
   $("dlBtn").addEventListener("click", openExport);

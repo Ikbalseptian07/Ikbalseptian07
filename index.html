@@ -2,8 +2,9 @@
 <html lang="id">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>RPP AI: Generator Modul Ajar Kurikulum Merdeka</title>
+<meta name="theme-color" content="#1d4ed8">
 <meta name="description" content="RPP AI: ketik mata pelajaran, kelas, dan topik untuk mendapatkan Modul Ajar Kurikulum Merdeka lengkap (CP, TP, ATP, langkah pembelajaran, asesmen, rubrik, LKPD, soal + kunci) yang siap diedit guru.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -63,7 +64,8 @@
       </div>
       <div class="field full">
         <label data-i18n="topic">Topik / Materi</label>
-        <input id="topik" type="text" placeholder="misal: Teks Deskripsi" autocomplete="off">
+        <input id="topik" type="text" placeholder="misal: Teks Deskripsi" autocomplete="off" enterkeyhint="go" autocapitalize="sentences" spellcheck="false">
+        <p class="field-error" id="topikError" hidden data-i18n="errTopic">Tulis topiknya dulu, misal: Teks Deskripsi</p>
       </div>
       <div class="field">
         <label data-i18n="semester">Semester</label>
@@ -93,7 +95,7 @@
     <span class="note" data-i18n="note">Draf otomatis. Periksa dan sesuaikan sebelum dipakai mengajar.</span>
   </div>
 
-  <div id="output"></div>
+  <div id="output" aria-live="polite"></div>
 
   <section class="block">
     <h2 data-i18n="how">Cara kerja</h2>
