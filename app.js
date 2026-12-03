@@ -317,6 +317,7 @@ const UI = {
     heroSub: "Ketik mata pelajaran, kelas, dan topik. Modul Ajar lengkap tersusun dalam hitungan detik.",
     tagline: "Modul Ajar Kurikulum Merdeka, langsung jadi tanpa ribet",
     heroNote: "Gratis, tanpa daftar. Hasilnya bisa langsung diedit, disimpan, dan dicetak.",
+    heroAlt: "Ilustrasi guru memegang buku",
     infoTitle: "Deskripsi dan Penggunaan RPP AI",
     infoDesc1: "RPP AI adalah aplikasi web gratis yang membantu guru menyusun Modul Ajar Kurikulum Merdeka dalam hitungan detik. Guru cukup memilih mata pelajaran dan kelas, lalu mengetik topik yang mau diajarkan. Aplikasi akan menyusun dokumen lengkap yang terdiri dari identitas pembelajaran, Capaian Pembelajaran (CP), Tujuan Pembelajaran (TP), Alur Tujuan Pembelajaran (ATP), Profil Pelajar Pancasila, model dan metode pembelajaran, media dan sumber belajar, langkah-langkah pembelajaran (Pendahuluan, Kegiatan Inti, dan Penutup) beserta pembagian waktunya, asesmen diagnostik, formatif, dan sumatif, rubrik penilaian empat level, Lembar Kerja Peserta Didik (LKPD), serta soal dan kunci jawaban.",
     infoDesc2: "Semua dokumen yang dihasilkan adalah draf otomatis yang disusun dari basis pengetahuan terstruktur Kurikulum Merdeka, tanpa perlu kunci API atau pendaftaran akun. Setiap bagian hasil bisa diklik dan diedit langsung di halaman, sehingga guru dapat menyesuaikan isinya dengan kondisi kelas, karakteristik siswa, dan kebijakan sekolah masing-masing. RPP AI juga tersedia dalam dua bahasa: mode Indonesia untuk Modul Ajar Kurikulum Merdeka, dan mode Global (English) untuk lesson plan berbahasa Inggris. Hasil yang disimpan hanya tersimpan di peramban Anda sendiri dan tidak dikirim ke server mana pun.",
@@ -332,6 +333,7 @@ const UI = {
     school: "Nama Sekolah (opsional)", schoolPh: "misal: SMP Negeri 1 Baturaja",
     gen: "Buatkan RPP-nya", sample: "Coba contoh", hint: "Semua bagian hasil bisa diedit langsung. Klik teksnya, lalu ubah.",
     save: "Simpan", copy: "Salin", dl: "Unduh (.md)", print: "Cetak / PDF",
+    saved: "Tersimpan ✓",
     exportTitle: "Pratinjau & Ekspor Dokumen",
     exportSub: "Ini tampilan Modul Ajar seperti yang akan disalin, diunduh, atau dicetak. Periksa dulu, lalu pilih salah satu.",
     exportClose: "Tutup",
@@ -353,6 +355,7 @@ const UI = {
     heroSub: "Type the subject, grade, and topic. A complete lesson plan, ready in seconds.",
     tagline: "Kurikulum Merdeka lesson plans, made easy",
     heroNote: "Free, no sign-up. Edit, save, and print right away.",
+    heroAlt: "Illustration of a teacher holding a book",
     infoTitle: "RPP AI Description and Usage",
     infoDesc1: "RPP AI is a free web app that helps teachers draft a complete Kurikulum Merdeka teaching module (Modul Ajar) in seconds. The teacher only needs to pick a subject and grade, then type the topic to be taught. The app then assembles a full document containing the lesson identity, Learning Outcomes (CP), Learning Objectives (TP), Learning Objective Sequence (ATP), Pancasila Student Profile, teaching model and methods, media and learning resources, step-by-step lesson procedures (Opening, Main Activities, and Closing) with time allocations, diagnostic, formative, and summative assessments, a four-level scoring rubric, a Student Worksheet (LKPD), and a quiz with an answer key.",
     infoDesc2: "Every generated document is an automatic draft built from a structured Kurikulum Merdeka knowledge base, with no API key or account registration required. Each section of the result can be clicked and edited right on the page, so teachers can adapt the content to their classroom conditions, their students' characteristics, and their school's policies. RPP AI is also available in two languages: Indonesian mode for Kurikulum Merdeka teaching modules, and Global (English) mode for English lesson plans. Anything you save is stored only in your own browser and is never sent to any server.",
@@ -368,6 +371,7 @@ const UI = {
     school: "School Name (optional)", schoolPh: "e.g. Baturaja Junior High School",
     gen: "Generate My Lesson Plan", sample: "Try an example", hint: "Every section of the result is editable. Click the text and change it.",
     save: "Save", copy: "Copy", dl: "Download (.md)", print: "Print / PDF",
+    saved: "Saved ✓",
     exportTitle: "Preview & Export Document",
     exportSub: "This is how the lesson plan will look when copied, downloaded, or printed. Check it first, then pick one.",
     exportClose: "Close",
@@ -404,10 +408,18 @@ const hash = s => { let h = 0; for (let i = 0; i < s.length; i++) h = (Math.imul
 
 const PHASE_NAME_EN = { A: "Stage A (Grades 1-2)", B: "Stage B (Grades 3-4)", C: "Stage C (Grades 5-6)", D: "Stage D (Grades 7-9)", E: "Stage E (Grade 10)", F: "Stage F (Grades 11-12)" };
 
+/* subject mapping across languages (same subject area, different list order) */
+const SUBJECT_MAP_ID_EN = { "Bahasa Indonesia": "English Language Arts", "Matematika": "Mathematics", "IPA": "Science", "IPS": "Social Studies", "Bahasa Inggris": "World Languages", "Informatika": "Computer Science", "PPKn": "Civics", "PJOK": "Physical Education", "Seni Budaya": "Arts" };
+const SUBJECT_MAP_EN_ID = Object.fromEntries(Object.entries(SUBJECT_MAP_ID_EN).map(([a, b]) => [b, a]));
+/* semester is stored as "1"/"2" regardless of language; old saves may hold labels */
+const semNum = v => (v === "Genap" || v === "2" || v === "Semester 2" ? "2" : "1");
+const semLabel = (v, m) => { const n = semNum(v); return m === "en" ? (n === "2" ? "Semester 2" : "Semester 1") : (n === "2" ? "Genap" : "Ganjil"); };
+
 function generateRPP(input, mode) {
   mode = mode || "id";
   const en = mode === "en";
   const { subject, kelas, topik, jp, semester, guru, sekolah } = input;
+  const sem = semNum(semester);
   const fase = PHASE_OF(Number(kelas));
   const KB = en ? SUBJECTS_EN : SUBJECTS_ID;
   const sub = KB[subject];
@@ -484,12 +496,12 @@ function generateRPP(input, mode) {
   ];
   const dateStr = new Date().toLocaleDateString(en ? "en-US" : "id-ID", { day: "numeric", month: "long", year: "numeric" });
   return {
-    meta: { subject, kelas, fase, topik, jp, menit, semester, guru, sekolah, mode, tanggal: dateStr },
+    meta: { subject, kelas, fase, topik, jp, menit, semester: sem, guru, sekolah, mode, tanggal: dateStr },
     identitas: [
       ["Nama Sekolah", sekolah || "................................"],
       ["Mata Pelajaran", subject],
       ["Kelas / Fase", en ? `Grade ${kelas} / ${PHASE_NAME_EN[fase]}` : `Kelas ${kelas} / ${PHASE_NAME[fase]}`],
-      ["Semester", semester],
+      ["Semester", semLabel(sem, mode)],
       ["Alokasi Waktu", en ? `${jp} periods x ${perJP} min (${menit} min)` : `${jp} JP x ${perJP} menit (${menit} menit)`],
       ["Materi / Topik", topik],
       ["Guru", guru || "................................"],
@@ -506,7 +518,7 @@ function generateRPP(input, mode) {
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 
-function renderRPP(rpp) {
+function renderRPP(rpp, scroll = true) {
   const m = rpp.meta;
   const en = m.mode === "en";
   const d = DOC[m.mode || "id"];
@@ -519,8 +531,8 @@ function renderRPP(rpp) {
     <ol type="a">${s.opts.map((o, j) => `<li${j === s.key ? ' class="key"' : ""}>${esc(o)}</li>`).join("")}</ol>
     <p class="kunci">${d.kunci} ${"abcd"[s.key]}. ${esc(s.opts[s.key])}</p></div>`).join("");
   const headSub = en
-    ? `Grade ${esc(m.kelas)} / ${esc(PHASE_NAME_EN[m.fase])} · Semester ${esc(m.semester)} · ${esc(m.jp)} periods`
-    : `Kelas ${esc(m.kelas)} / ${esc(PHASE_NAME[m.fase])} · Semester ${esc(m.semester)} · ${esc(m.jp)} JP`;
+    ? `Grade ${esc(m.kelas)} / ${esc(PHASE_NAME_EN[m.fase])} · ${esc(semLabel(m.semester, "en"))} · ${esc(m.jp)} periods`
+    : `Kelas ${esc(m.kelas)} / ${esc(PHASE_NAME[m.fase])} · Semester ${esc(semLabel(m.semester, "id"))} · ${esc(m.jp)} JP`;
   const signName = esc(m.guru || "................................");
   const signBlock = `
     <div class="sign-date" contenteditable="true">${d.signPlace}${esc(m.tanggal)}</div>
@@ -558,7 +570,7 @@ function renderRPP(rpp) {
     <p class="doc-foot">${d.foot}</p>
   </div>`;
   $("toolbar").hidden = false;
-  $("output").scrollIntoView({ behavior: "smooth" });
+  if (scroll) $("output").scrollIntoView({ behavior: "smooth" });
 }
 
 /* ---------- history ---------- */
@@ -584,31 +596,53 @@ function applyMode(m) {
     const k = n.dataset.i18n;
     if (u[k] !== undefined) n.textContent = u[k];
   });
+  document.documentElement.lang = mode;
+  document.title = mode === "en" ? "RPP AI: Lesson Plan Generator (Kurikulum Merdeka)" : "RPP AI: Generator Modul Ajar Kurikulum Merdeka";
+  const heroImg = $("heroTeacher"); if (heroImg) heroImg.alt = u.heroAlt;
   $("topik").placeholder = u.topicPh;
   $("guru").placeholder = u.teacherPh;
   $("sekolah").placeholder = u.schoolPh;
   const subjects = mode === "en" ? Object.keys(SUBJECTS_EN) : Object.keys(SUBJECTS_ID);
-  const cur = $("subject").value;
+  const curSubj = $("subject").value, curIdx = $("subject").selectedIndex;
+  const map = mode === "en" ? SUBJECT_MAP_ID_EN : SUBJECT_MAP_EN_ID;
   $("subject").innerHTML = subjects.map(s => `<option>${s}</option>`).join("");
-  if (subjects.includes(cur)) $("subject").value = cur;
-  $("kelas").innerHTML = Array.from({ length: 12 }, (_, i) => `<option value="${i + 1}"${i + 1 === 7 ? " selected" : ""}>${mode === "en" ? "Grade " : "Kelas "}${i + 1}</option>`).join("");
-  $("jp").innerHTML = [1, 2, 3, 4].map(n => `<option value="${n}"${n === 2 ? " selected" : ""}>${n} ${mode === "en" ? (n === 1 ? "period" : "periods") : "JP"}</option>`).join("");
-  $("semester").innerHTML = `<option>${u.sem1}</option><option>${u.sem2}</option>`;
+  if (subjects.includes(curSubj)) $("subject").value = curSubj;
+  else if (map[curSubj] && subjects.includes(map[curSubj])) $("subject").value = map[curSubj];
+  else $("subject").selectedIndex = Math.max(0, Math.min(curIdx || 0, subjects.length - 1));
+  const curKelas = $("kelas").value || "7";
+  $("kelas").innerHTML = Array.from({ length: 12 }, (_, i) => `<option value="${i + 1}">${mode === "en" ? "Grade " : "Kelas "}${i + 1}</option>`).join("");
+  $("kelas").value = ["1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "11", "12"].includes(curKelas) ? curKelas : "7";
+  const curJp = $("jp").value || "2";
+  $("jp").innerHTML = [1, 2, 3, 4].map(n => `<option value="${n}">${n} ${mode === "en" ? (n === 1 ? "period" : "periods") : "JP"}</option>`).join("");
+  $("jp").value = ["1", "2", "3", "4"].includes(curJp) ? curJp : "2";
+  const curSem = semNum($("semester").value);
+  $("semester").innerHTML = `<option value="1">${u.sem1}</option><option value="2">${u.sem2}</option>`;
+  $("semester").value = curSem;
   $("modeToggle").textContent = mode === "id" ? "🌐 English" : "🌐 Indonesia";
   renderHistory();
+  /* the document itself switches language too: re-render from the form (or the last input if the topic field was cleared) */
+  if (currentRPP) {
+    const input = $("topik").value.trim() ? readForm() : { ...currentInput, mode };
+    currentInput = input;
+    currentRPP = generateRPP(input, mode);
+    renderRPP(currentRPP, false);
+  }
 }
 
-function doGenerate() {
-  const input = {
+function readForm() {
+  return {
     subject: $("subject").value,
     kelas: $("kelas").value,
     topik: $("topik").value.trim(),
     jp: $("jp").value,
-    semester: $("semester").value,
+    semester: semNum($("semester").value),
     guru: $("guru").value.trim(),
     sekolah: $("sekolah").value.trim(),
     mode
   };
+}
+function doGenerate() {
+  const input = readForm();
   if (!input.topik) { $("topik").focus(); $("topik").placeholder = mode === "en" ? "Type the topic first, e.g. Descriptive Text" : "Tulis topiknya dulu, misal: Teks Deskripsi"; return; }
   currentInput = input;
   currentRPP = generateRPP(input, mode);
@@ -619,20 +653,24 @@ function loadSaved(i) {
   if (!x) return;
   applyMode(x.mode || "id");
   $("subject").value = x.subject; $("kelas").value = x.kelas; $("topik").value = x.topik;
-  $("jp").value = x.jp; $("semester").value = x.semester; $("guru").value = x.guru || ""; $("sekolah").value = x.sekolah || "";
+  $("jp").value = x.jp; $("semester").value = semNum(x.semester); $("guru").value = x.guru || ""; $("sekolah").value = x.sekolah || "";
   currentInput = x; currentRPP = generateRPP(x, x.mode || "id"); renderRPP(currentRPP);
 }
 function deleteSaved(i) { const h = loadHistory(); h.splice(i, 1); saveHistory(h); renderHistory(); }
 function saveCurrent() {
   if (!currentInput) return;
   const h = loadHistory();
-  h.unshift({ ...currentInput, tanggal: new Date().toLocaleDateString("id-ID") });
+  h.unshift({ ...currentInput, tanggal: new Date().toLocaleDateString(mode === "en" ? "en-US" : "id-ID") });
   saveHistory(h.slice(0, 20)); renderHistory();
-  $("saveBtn").textContent = "Tersimpan ✓"; setTimeout(() => $("saveBtn").textContent = UI[mode].save, 1500);
+  $("saveBtn").textContent = UI[mode].saved; setTimeout(() => $("saveBtn").textContent = UI[mode].save, 1500);
 }
 function docToMarkdown() {
   const doc = $("doc");
-  let md = `# MODUL AJAR\n\n## ${currentInput.subject}: ${currentInput.topik}\nKelas ${currentInput.kelas} · Semester ${currentInput.semester} · ${currentInput.jp} JP\n\n`;
+  const en = currentInput.mode === "en";
+  const sem = semLabel(currentInput.semester, currentInput.mode);
+  let md = en
+    ? `# LESSON PLAN\n\n## ${currentInput.subject}: ${currentInput.topik}\nGrade ${currentInput.kelas} · ${sem} · ${currentInput.jp} periods\n\n`
+    : `# MODUL AJAR\n\n## ${currentInput.subject}: ${currentInput.topik}\nKelas ${currentInput.kelas} · Semester ${sem} · ${currentInput.jp} JP\n\n`;
   doc.querySelectorAll("section").forEach(s => {
     const h = s.querySelector("h3");
     md += `## ${h ? h.textContent : ""}\n\n`;
@@ -712,10 +750,10 @@ document.addEventListener("DOMContentLoaded", () => {
   $("sampleBtn").addEventListener("click", () => {
     if (mode === "en") {
       $("subject").value = "English Language Arts"; $("kelas").value = "7";
-      $("topik").value = "Descriptive Text"; $("jp").value = "2"; $("semester").value = "Semester 1";
+      $("topik").value = "Descriptive Text"; $("jp").value = "2"; $("semester").value = "1";
     } else {
       $("subject").value = "Bahasa Indonesia"; $("kelas").value = "7";
-      $("topik").value = "Teks Deskripsi"; $("jp").value = "2"; $("semester").value = "Ganjil";
+      $("topik").value = "Teks Deskripsi"; $("jp").value = "2"; $("semester").value = "1";
     }
     doGenerate();
   });
