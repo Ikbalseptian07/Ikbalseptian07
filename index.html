@@ -132,6 +132,22 @@
   </div>
 </div>
 
+<div class="modal-backdrop" id="exportModal" hidden>
+  <div class="modal modal-wide" role="dialog" aria-modal="true" aria-labelledby="exportTitle">
+    <button class="modal-close" id="exportClose" type="button" aria-label="Tutup">✕</button>
+    <h2 id="exportTitle" data-i18n="exportTitle">Pratinjau &amp; Ekspor Dokumen</h2>
+    <p class="modal-desc" data-i18n="exportSub">Ini tampilan Modul Ajar seperti yang akan disalin, diunduh, atau dicetak. Periksa dulu, lalu pilih salah satu.</p>
+    <div class="export-preview" id="exportPreview"></div>
+    <div class="export-actions">
+      <button id="exportCopyBtn" class="btn btn-primary" type="button" data-i18n="copy">Salin</button>
+      <button id="exportDlBtn" class="btn btn-ghost" type="button" data-i18n="dl">Unduh (.md)</button>
+      <button id="exportPrintBtn" class="btn btn-ghost" type="button" data-i18n="print">Cetak / PDF</button>
+      <button id="exportDoneBtn" class="btn btn-ghost" type="button" data-i18n="exportClose">Tutup</button>
+    </div>
+    <p class="export-msg" id="exportMsg"></p>
+  </div>
+</div>
+
 <script src="app.js"></script>
 </body>
 </html>

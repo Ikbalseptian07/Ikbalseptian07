@@ -291,7 +291,8 @@ const DOC = {
     foot: "Dibuat dengan RPP AI — draf otomatis, guru meninjau dan menyesuaikan sebelum digunakan.",
     refGuru: "Refleksi Guru:", refGuruText: "Apa yang berjalan baik dalam pembelajaran hari ini? Bagian mana yang perlu diperbaiki pada pertemuan berikutnya?",
     refSiswa: "Refleksi Siswa:", refSiswaText: "Apa satu hal baru yang kamu pelajari tentang {topik} hari ini? Apa yang masih membuatmu penasaran?",
-    kunci: "Kunci:"
+    kunci: "Kunci:",
+    signPlace: "...................., ", signLeft: "Mengetahui,<br>Kepala Sekolah", signRight: "Guru Mata Pelajaran", signNip: "NIP."
   },
   en: {
     title: "LESSON PLAN", a: "A. Lesson Information", b: "B. Learning Standards", c: "C. Learning Objectives",
@@ -303,7 +304,8 @@ const DOC = {
     foot: "Created with RPP AI — an automatic draft; the teacher reviews and adapts it before use.",
     refGuru: "Teacher Reflection:", refGuruText: "What went well in today's lesson? What should be improved next time?",
     refSiswa: "Student Reflection:", refSiswaText: "What is one new thing you learned about {topik} today? What are you still curious about?",
-    kunci: "Answer:"
+    kunci: "Answer:",
+    signPlace: "...................., ", signLeft: "Approved by,<br>Principal", signRight: "Subject Teacher", signNip: "ID No."
   }
 };
 const ID_LABEL_EN = { "Nama Sekolah": "School", "Mata Pelajaran": "Subject", "Kelas / Fase": "Grade / Stage", "Semester": "Semester", "Alokasi Waktu": "Time Allocation", "Materi / Topik": "Topic", "Guru": "Teacher", "Tanggal": "Date" };
@@ -330,6 +332,12 @@ const UI = {
     school: "Nama Sekolah (opsional)", schoolPh: "misal: SMP Negeri 1 Baturaja",
     gen: "Buatkan RPP-nya", sample: "Coba contoh", hint: "Semua bagian hasil bisa diedit langsung — klik teksnya, lalu ubah.",
     save: "Simpan", copy: "Salin", dl: "Unduh (.md)", print: "Cetak / PDF",
+    exportTitle: "Pratinjau & Ekspor Dokumen",
+    exportSub: "Ini tampilan Modul Ajar seperti yang akan disalin, diunduh, atau dicetak. Periksa dulu, lalu pilih salah satu.",
+    exportClose: "Tutup",
+    exportCopied: "Disalin ✓ — tempel di mana saja (Ctrl+V).",
+    exportDownloaded: "File .md terunduh ✓",
+    exportPrintHint: "Jendela cetak dibuka — pilih “Save as PDF” untuk menyimpan sebagai PDF.",
     note: "Draf otomatis — periksa dan sesuaikan sebelum dipakai mengajar.",
     how: "Cara kerja", howSub: "Tiga langkah dari topik ke dokumen siap pakai.",
     hist: "RPP tersimpan", histSub: "Tersimpan di peramban Anda (localStorage).",
@@ -360,6 +368,12 @@ const UI = {
     school: "School Name (optional)", schoolPh: "e.g. Baturaja Junior High School",
     gen: "Generate My Lesson Plan", sample: "Try an example", hint: "Every section of the result is editable — click the text and change it.",
     save: "Save", copy: "Copy", dl: "Download (.md)", print: "Print / PDF",
+    exportTitle: "Preview & Export Document",
+    exportSub: "This is how the lesson plan will look when copied, downloaded, or printed. Check it first, then pick one.",
+    exportClose: "Close",
+    exportCopied: "Copied ✓ — paste it anywhere (Ctrl+V).",
+    exportDownloaded: "The .md file downloaded ✓",
+    exportPrintHint: "The print window opened — choose “Save as PDF” to save it as a PDF.",
     note: "Automatic draft — review and adapt before teaching.",
     how: "How it works", howSub: "Three steps from topic to ready document.",
     hist: "Saved lesson plans", histSub: "Saved in your browser (localStorage).",
@@ -507,6 +521,13 @@ function renderRPP(rpp) {
   const headSub = en
     ? `Grade ${esc(m.kelas)} / ${esc(PHASE_NAME_EN[m.fase])} · Semester ${esc(m.semester)} · ${esc(m.jp)} periods`
     : `Kelas ${esc(m.kelas)} / ${esc(PHASE_NAME[m.fase])} · Semester ${esc(m.semester)} · ${esc(m.jp)} JP`;
+  const signName = esc(m.guru || "................................");
+  const signBlock = `
+    <div class="sign-date" contenteditable="true">${d.signPlace}${esc(m.tanggal)}</div>
+    <div class="sign">
+      <div contenteditable="true"><p>${d.signLeft}</p><br><br><br><p class="sign-name">( ................................ )</p><p>${d.signNip} ................................</p></div>
+      <div contenteditable="true"><p>${d.signRight}</p><br><br><br><p class="sign-name">( ${signName} )</p><p>${d.signNip} ................................</p></div>
+    </div>`;
   $("output").innerHTML = `
   <div class="doc" id="doc">
     <div class="doc-head" contenteditable="true">
@@ -533,6 +554,7 @@ function renderRPP(rpp) {
     <section contenteditable="true"><h3>${d.k}</h3>
       <p><strong>${d.refGuru}</strong> ${d.refGuruText}</p>
       <p><strong>${d.refSiswa}</strong> ${d.refSiswaText.replaceAll("{topik}", esc(m.topik))}</p></section>
+    ${signBlock}
     <p class="doc-foot">${d.foot}</p>
   </div>`;
   $("toolbar").hidden = false;
@@ -634,12 +656,29 @@ function downloadMD() {
   a.click();
   URL.revokeObjectURL(a.href);
 }
-function copyDoc() {
+/* ---------- export preview modal ---------- */
+function exportMsg(t) { const n = $("exportMsg"); if (n) n.textContent = t || ""; }
+function openExport() {
+  if (!currentRPP) return;
+  const src = $("doc");
+  const clone = src.cloneNode(true);
+  clone.removeAttribute("id");
+  clone.querySelectorAll("[contenteditable]").forEach(n => n.removeAttribute("contenteditable"));
+  const prev = $("exportPreview");
+  prev.innerHTML = "";
+  prev.appendChild(clone);
+  exportMsg("");
+  $("exportModal").hidden = false;
+}
+function closeExport() { $("exportModal").hidden = true; }
+function exportCopy() {
   const t = $("doc").innerText;
   (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).then(
-    () => { $("copyBtn").textContent = "Tersalin ✓"; setTimeout(() => $("copyBtn").textContent = "Salin", 1500); },
-    () => { const r = document.createRange(); r.selectNode($("doc")); const s = getSelection(); s.removeAllRanges(); s.addRange(r); document.execCommand("copy"); s.removeAllRanges(); });
+    () => exportMsg(UI[mode].exportCopied),
+    () => { const r = document.createRange(); r.selectNode($("doc")); const s = getSelection(); s.removeAllRanges(); s.addRange(r); document.execCommand("copy"); s.removeAllRanges(); exportMsg(UI[mode].exportCopied); });
 }
+function exportDownload() { downloadMD(); exportMsg(UI[mode].exportDownloaded); }
+function exportPrint() { exportMsg(UI[mode].exportPrintHint); window.print(); }
 
 /* ---------- theme + info modal ---------- */
 function setTheme(t) {
@@ -656,14 +695,20 @@ document.addEventListener("DOMContentLoaded", () => {
   $("infoBtn").addEventListener("click", () => { $("infoModal").hidden = false; });
   $("infoClose").addEventListener("click", () => { $("infoModal").hidden = true; });
   $("infoModal").addEventListener("click", e => { if (e.target === $("infoModal")) $("infoModal").hidden = true; });
-  document.addEventListener("keydown", e => { if (e.key === "Escape") $("infoModal").hidden = true; });
+  document.addEventListener("keydown", e => { if (e.key === "Escape") { $("infoModal").hidden = true; $("exportModal").hidden = true; } });
   $("modeToggle").addEventListener("click", () => applyMode(mode === "id" ? "en" : "id"));
   $("genBtn").addEventListener("click", doGenerate);
   $("topik").addEventListener("keydown", e => { if (e.key === "Enter") doGenerate(); });
   $("saveBtn").addEventListener("click", saveCurrent);
-  $("dlBtn").addEventListener("click", downloadMD);
-  $("copyBtn").addEventListener("click", copyDoc);
-  $("printBtn").addEventListener("click", () => window.print());
+  $("copyBtn").addEventListener("click", openExport);
+  $("dlBtn").addEventListener("click", openExport);
+  $("printBtn").addEventListener("click", openExport);
+  $("exportCopyBtn").addEventListener("click", exportCopy);
+  $("exportDlBtn").addEventListener("click", exportDownload);
+  $("exportPrintBtn").addEventListener("click", exportPrint);
+  $("exportClose").addEventListener("click", closeExport);
+  $("exportDoneBtn").addEventListener("click", closeExport);
+  $("exportModal").addEventListener("click", e => { if (e.target === $("exportModal")) closeExport(); });
   $("sampleBtn").addEventListener("click", () => {
     if (mode === "en") {
       $("subject").value = "English Language Arts"; $("kelas").value = "7";
