@@ -598,7 +598,7 @@ function applyMode(m) {
   });
   document.documentElement.lang = mode;
   document.title = mode === "en" ? "RPP AI: Lesson Plan Generator (Kurikulum Merdeka)" : "RPP AI: Generator Modul Ajar Kurikulum Merdeka";
-  const heroImg = $("heroTeacher"); if (heroImg) heroImg.setAttribute("aria-label", u.heroAlt);
+  const heroImg = $("heroTeacher"); if (heroImg) heroImg.alt = u.heroAlt;
   $("topik").placeholder = u.topicPh;
   $("guru").placeholder = u.teacherPh;
   $("sekolah").placeholder = u.schoolPh;
