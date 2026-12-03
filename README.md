@@ -61,7 +61,19 @@ teacher review flow.
 ## Tech
 
 - Plain HTML + CSS + JavaScript. No framework, no build step, no backend.
-- History stored in `localStorage` (`rpp_history`).
+- History stored in `localStorage` (`rpp_history`), including the teacher's edits.
+- The single-file build (`rpp-ai.html`) inlines `styles.css` and `app.js`; after
+  editing any of them, keep the two builds identical.
+
+## Test
+
+```bash
+node --check app.js          # sintaks
+node tests/generator.test.js  # generator mode Indonesia + Global, tanpa DOM
+node tools/check-single.js    # rpp-ai.html harus sama dengan versi multi-file
+```
+
+CI (`.github/workflows/ci.yml`) menjalankan ketiganya di setiap push dan pull request.
 
 ## Files
 
