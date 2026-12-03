@@ -317,7 +317,7 @@ const UI = {
     heroSub: "Ketik mata pelajaran, kelas, dan topik. Modul Ajar lengkap tersusun dalam hitungan detik.",
     tagline: "Modul Ajar Kurikulum Merdeka, langsung jadi tanpa ribet",
     heroNote: "Gratis, tanpa daftar. Hasilnya bisa langsung diedit, disimpan, dan dicetak.",
-    heroAlt: "Ilustrasi guru memegang buku",
+    heroAlt: "Ilustrasi lima guru berseragam PNS di halaman sekolah",
     infoTitle: "Deskripsi dan Penggunaan RPP AI",
     infoDesc1: "RPP AI adalah aplikasi web gratis yang membantu guru menyusun Modul Ajar Kurikulum Merdeka dalam hitungan detik. Guru cukup memilih mata pelajaran dan kelas, lalu mengetik topik yang mau diajarkan. Aplikasi akan menyusun dokumen lengkap yang terdiri dari identitas pembelajaran, Capaian Pembelajaran (CP), Tujuan Pembelajaran (TP), Alur Tujuan Pembelajaran (ATP), Profil Pelajar Pancasila, model dan metode pembelajaran, media dan sumber belajar, langkah-langkah pembelajaran (Pendahuluan, Kegiatan Inti, dan Penutup) beserta pembagian waktunya, asesmen diagnostik, formatif, dan sumatif, rubrik penilaian empat level, Lembar Kerja Peserta Didik (LKPD), serta soal dan kunci jawaban.",
     infoDesc2: "Semua dokumen yang dihasilkan adalah draf otomatis yang disusun dari basis pengetahuan terstruktur Kurikulum Merdeka, tanpa perlu kunci API atau pendaftaran akun. Setiap bagian hasil bisa diklik dan diedit langsung di halaman, sehingga guru dapat menyesuaikan isinya dengan kondisi kelas, karakteristik siswa, dan kebijakan sekolah masing-masing. RPP AI juga tersedia dalam dua bahasa: mode Indonesia untuk Modul Ajar Kurikulum Merdeka, dan mode Global (English) untuk lesson plan berbahasa Inggris. Hasil yang disimpan hanya tersimpan di peramban Anda sendiri dan tidak dikirim ke server mana pun.",
@@ -355,7 +355,7 @@ const UI = {
     heroSub: "Type the subject, grade, and topic. A complete lesson plan, ready in seconds.",
     tagline: "Kurikulum Merdeka lesson plans, made easy",
     heroNote: "Free, no sign-up. Edit, save, and print right away.",
-    heroAlt: "Illustration of a teacher holding a book",
+    heroAlt: "Illustration of five teachers in uniform in the school yard",
     infoTitle: "RPP AI Description and Usage",
     infoDesc1: "RPP AI is a free web app that helps teachers draft a complete Kurikulum Merdeka teaching module (Modul Ajar) in seconds. The teacher only needs to pick a subject and grade, then type the topic to be taught. The app then assembles a full document containing the lesson identity, Learning Outcomes (CP), Learning Objectives (TP), Learning Objective Sequence (ATP), Pancasila Student Profile, teaching model and methods, media and learning resources, step-by-step lesson procedures (Opening, Main Activities, and Closing) with time allocations, diagnostic, formative, and summative assessments, a four-level scoring rubric, a Student Worksheet (LKPD), and a quiz with an answer key.",
     infoDesc2: "Every generated document is an automatic draft built from a structured Kurikulum Merdeka knowledge base, with no API key or account registration required. Each section of the result can be clicked and edited right on the page, so teachers can adapt the content to their classroom conditions, their students' characteristics, and their school's policies. RPP AI is also available in two languages: Indonesian mode for Kurikulum Merdeka teaching modules, and Global (English) mode for English lesson plans. Anything you save is stored only in your own browser and is never sent to any server.",
@@ -598,7 +598,7 @@ function applyMode(m) {
   });
   document.documentElement.lang = mode;
   document.title = mode === "en" ? "RPP AI: Lesson Plan Generator (Kurikulum Merdeka)" : "RPP AI: Generator Modul Ajar Kurikulum Merdeka";
-  const heroImg = $("heroTeacher"); if (heroImg) heroImg.alt = u.heroAlt;
+  const heroImg = $("heroTeacher"); if (heroImg) heroImg.setAttribute("aria-label", u.heroAlt);
   $("topik").placeholder = u.topicPh;
   $("guru").placeholder = u.teacherPh;
   $("sekolah").placeholder = u.schoolPh;
