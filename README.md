@@ -29,7 +29,10 @@ RPP AI drafts the whole Modul Ajar in seconds, and the teacher stays in control:
 ## AI implementation
 
 The generator (`app.js`) is a structured knowledge-based engine that runs fully
-client-side — no API key, no server, works offline after first load:
+client-side — no API key, no server. It works offline after the first load
+when served over http(s) (the app shell is cached by a service worker); the
+single-file `rpp-ai.html` works fully offline by itself; Google Fonts falls
+back to system fonts when offline:
 
 - **Understanding** — maps grade → phase (A–F) and subject → the matching Capaian
   Pembelajaran, time allocation (35/40/45 min per JP by level), and a
@@ -40,7 +43,8 @@ client-side — no API key, no server, works offline after first load:
   and topic-framed quiz items with keys. A seeded pick varies the opening/closing
   per topic so repeated generations don't read identical.
 - **Teacher-in-the-loop** — `contenteditable` sections, save-to-history
-  (localStorage), copy/download/print. The interface makes clear this is a draft
+  (localStorage), copy/download/print. History saves the full document HTML,
+  including the teacher's edits. The interface makes clear this is a draft
   the teacher reviews.
 
 Upgrade path: plug a free Gemini API key into the generator to replace template
@@ -53,15 +57,15 @@ teacher review flow.
   Profil Pelajar Pancasila, and LKPD; and *Global (English)* — a lesson plan in English
   with learning standards, objectives, procedure, assessment, rubric, worksheet, and
   quiz, using 45-minute periods. Switch with the toggle at the top of the form.
-- Live demo (GitHub Pages): https://ikbalseptian07.github.io/ — enable Pages in the
-  repo settings (Deploy from branch: `main`, folder: `/ (root)`) if the link is not live yet.
+- Live demo (GitHub Pages): https://ikbalseptian07.github.io/Ikbalseptian07/
 - Run locally: open `index.html` in any browser, or `python3 -m http.server` in this folder.
 - Try: Bahasa Indonesia, Kelas 7, topik "Teks Deskripsi", 2 JP — or press "Coba contoh".
 
 ## Tech
 
 - Plain HTML + CSS + JavaScript. No framework, no build step, no backend.
-- History stored in `localStorage` (`rpp_history`).
+- History stored in `localStorage` (`rpp_history`); session drafts in
+  `rpp_draft`. PWA: `manifest.json` + `sw.js` (offline after first load).
 
 ## Files
 
@@ -69,6 +73,8 @@ teacher review flow.
 - `styles.css` — styling
 - `app.js` — subject knowledge base, generator, rendering, history
 - `rpp-ai.html` — single-file build (CSS + JS inlined) for easy sharing
+- `manifest.json` + `sw.js` — PWA manifest and service worker (offline shell)
+- `guru-pns.png` — hero illustration (also the PWA icon)
 
 ## License
 

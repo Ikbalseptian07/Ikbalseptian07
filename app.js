@@ -1,4 +1,4 @@
-// RPP AI — Generator Modul Ajar Kurikulum Merdeka.
+// RPP AI - Generator Modul Ajar Kurikulum Merdeka.
 // Draf otomatis dari basis pengetahuan terstruktur (tanpa API key): guru meninjau
 // dan mengedit sebelum dipakai. Semua bagian hasil bisa diedit langsung di halaman.
 
@@ -284,27 +284,41 @@ const DOC = {
   id: {
     title: "MODUL AJAR", a: "A. Identitas", b: "B. Capaian Pembelajaran (CP)", c: "C. Tujuan Pembelajaran (TP)",
     d: "D. Alur Tujuan Pembelajaran (ATP)", e: "E. Profil Pelajar Pancasila", f: "F. Model & Metode Pembelajaran",
-    g: "G. Langkah-Langkah Pembelajaran", h: "H. Asesmen", i: "I. Lampiran 1: LKPD", j: "J. Lampiran 2: Soal & Kunci Jawaban",
-    k: "K. Refleksi", media: "Media & Sumber Belajar:", steps: ["Pendahuluan", "Kegiatan Inti", "Penutup"],
+    g: "G. Langkah-Langkah Pembelajaran", h: "H. Asesmen",
+    i: "I. KKTP (Kriteria Ketercapaian Tujuan Pembelajaran)", j: "J. Program Semester", k: "K. Jurnal Mengajar",
+    l: "L. Lampiran 1: LKPD (Siswa)", m: "M. Lampiran 2: Kunci LKPD (Guru)", n: "N. Lampiran 3: Soal & Kunci Jawaban",
+    o: "O. Refleksi", media: "Media & Sumber Belajar:", steps: ["Pendahuluan", "Kegiatan Inti", "Penutup"],
     diag: "Asesmen Diagnostik (awal pembelajaran):", rubrik: "Rubrik Penilaian",
     rubrikHead: ["Aspek", "1. Belum Berkembang", "2. Mulai Berkembang", "3. Berkembang Sesuai Harapan", "4. Sangat Berkembang"],
     foot: "Dibuat dengan RPP AI. Draf otomatis, guru meninjau dan menyesuaikan sebelum digunakan.",
     refGuru: "Refleksi Guru:", refGuruText: "Apa yang berjalan baik dalam pembelajaran hari ini? Bagian mana yang perlu diperbaiki pada pertemuan berikutnya?",
     refSiswa: "Refleksi Siswa:", refSiswaText: "Apa satu hal baru yang kamu pelajari tentang {topik} hari ini? Apa yang masih membuatmu penasaran?",
     kunci: "Kunci:",
+    kunciEssay: "Poin kunci:",
+    kktpIntro: "Kriteria Ketercapaian Tujuan Pembelajaran (KKTP) untuk topik {topik}. Nilai di bawah 60 mengikuti remedial dan pendampingan.",
+    kktpHead: ["Interval Nilai", "Predikat", "Keterangan"],
+    progsemHead: ["Minggu", "Materi", "Kegiatan"],
+    jurnalHead: ["Tanggal", "Kelas", "Materi", "Kehadiran", "Catatan"],
     signPlace: "...................., ", signLeft: "Mengetahui,<br>Kepala Sekolah", signRight: "Guru Mata Pelajaran", signNip: "NIP."
   },
   en: {
     title: "LESSON PLAN", a: "A. Lesson Information", b: "B. Learning Standards", c: "C. Learning Objectives",
     d: "D. Learning Sequence", e: "E. Learner Profile", f: "F. Model & Methods",
-    g: "G. Lesson Procedure", h: "H. Assessment", i: "I. Appendix 1: Worksheet", j: "J. Appendix 2: Quiz & Answer Key",
-    k: "K. Reflection", media: "Media & Resources:", steps: ["Opening", "Main Activities", "Closing"],
+    g: "G. Lesson Procedure", h: "H. Assessment",
+    i: "I. Learning Criteria (KKTP)", j: "J. Semester Program", k: "K. Teaching Journal",
+    l: "L. Appendix 1: Worksheet (Students)", m: "M. Appendix 2: Worksheet Key (Teacher)", n: "N. Appendix 3: Quiz & Answer Key",
+    o: "O. Reflection", media: "Media & Resources:", steps: ["Opening", "Main Activities", "Closing"],
     diag: "Diagnostic Assessment (start of lesson):", rubrik: "Scoring Rubric",
     rubrikHead: ["Aspect", "1. Beginning", "2. Developing", "3. Proficient", "4. Advanced"],
     foot: "Created with RPP AI. An automatic draft; the teacher reviews and adapts it before use.",
     refGuru: "Teacher Reflection:", refGuruText: "What went well in today's lesson? What should be improved next time?",
     refSiswa: "Student Reflection:", refSiswaText: "What is one new thing you learned about {topik} today? What are you still curious about?",
     kunci: "Answer:",
+    kunciEssay: "Key points:",
+    kktpIntro: "Learning criteria (KKTP) for the topic {topik}. Scores below 60 take remedial work and extra guidance.",
+    kktpHead: ["Score Interval", "Predicate", "Description"],
+    progsemHead: ["Week", "Material", "Activity"],
+    jurnalHead: ["Date", "Class", "Material", "Attendance", "Notes"],
     signPlace: "...................., ", signLeft: "Approved by,<br>Principal", signRight: "Subject Teacher", signNip: "ID No."
   }
 };
@@ -319,7 +333,7 @@ const UI = {
     heroNote: "Gratis, tanpa daftar. Hasilnya bisa langsung diedit, disimpan, dan dicetak.",
     heroAlt: "Ilustrasi lima guru berseragam PNS di halaman sekolah",
     infoTitle: "Deskripsi dan Penggunaan RPP AI",
-    infoDesc1: "RPP AI adalah aplikasi web gratis yang membantu guru menyusun Modul Ajar Kurikulum Merdeka dalam hitungan detik. Guru cukup memilih mata pelajaran dan kelas, lalu mengetik topik yang mau diajarkan. Aplikasi akan menyusun dokumen lengkap yang terdiri dari identitas pembelajaran, Capaian Pembelajaran (CP), Tujuan Pembelajaran (TP), Alur Tujuan Pembelajaran (ATP), Profil Pelajar Pancasila, model dan metode pembelajaran, media dan sumber belajar, langkah-langkah pembelajaran (Pendahuluan, Kegiatan Inti, dan Penutup) beserta pembagian waktunya, asesmen diagnostik, formatif, dan sumatif, rubrik penilaian empat level, Lembar Kerja Peserta Didik (LKPD), serta soal dan kunci jawaban.",
+    infoDesc1: "RPP AI adalah aplikasi web gratis yang membantu guru menyusun Modul Ajar Kurikulum Merdeka dalam hitungan detik. Guru cukup memilih mata pelajaran dan kelas, lalu mengetik topik yang mau diajarkan. Aplikasi akan menyusun dokumen lengkap yang terdiri dari identitas pembelajaran, Capaian Pembelajaran (CP), Tujuan Pembelajaran (TP), Alur Tujuan Pembelajaran (ATP), Profil Pelajar Pancasila, model dan metode pembelajaran, media dan sumber belajar, langkah-langkah pembelajaran (Pendahuluan, Kegiatan Inti, dan Penutup) beserta pembagian waktunya, asesmen diagnostik, formatif, dan sumatif, rubrik penilaian empat level, Lembar Kerja Peserta Didik (LKPD), soal dan kunci jawaban, KKTP, Program Semester, dan Jurnal Mengajar.",
     infoDesc2: "Semua dokumen yang dihasilkan adalah draf otomatis yang disusun dari basis pengetahuan terstruktur Kurikulum Merdeka, tanpa perlu kunci API atau pendaftaran akun. Setiap bagian hasil bisa diklik dan diedit langsung di halaman, sehingga guru dapat menyesuaikan isinya dengan kondisi kelas, karakteristik siswa, dan kebijakan sekolah masing-masing. RPP AI juga tersedia dalam dua bahasa: mode Indonesia untuk Modul Ajar Kurikulum Merdeka, dan mode Global (English) untuk lesson plan berbahasa Inggris. Hasil yang disimpan hanya tersimpan di peramban Anda sendiri dan tidak dikirim ke server mana pun.",
     infoStepsTitle: "Cara Penggunaan",
     infoS1: "Pilih bahasa terlebih dahulu: tekan tombol 🌐 untuk beralih antara Indonesia (Kurikulum Merdeka) dan Global (English). Tekan tombol 🌙 untuk mengganti tampilan gelap atau terang.",
@@ -346,14 +360,38 @@ const UI = {
     emptyHist: "Belum ada RPP tersimpan. Buat satu, lalu tekan \"Simpan\".",
     sem1: "Ganjil", sem2: "Genap", jp: "JP",
     step1t: "Isi kebutuhan", step1x: "Pilih mata pelajaran dan kelas, ketik topiknya. RPP AI memetakan fase dan Capaian Pembelajaran yang sesuai.",
-    step2t: "Draf tersusun", step2x: "Modul Ajar lengkap tersusun: CP, TP, ATP, Profil Pelajar Pancasila, langkah pembelajaran, asesmen, rubrik, LKPD, soal + kunci.",
+    step2t: "Draf tersusun", step2x: "Modul Ajar lengkap tersusun: CP, TP, ATP, Profil Pelajar Pancasila, langkah pembelajaran, asesmen, rubrik, KKTP, Program Semester, Jurnal Mengajar, LKPD siswa dan kunci guru, soal + kunci.",
     step3t: "Guru yang memutuskan", step3x: "Edit bagian mana pun langsung di halaman, simpan, salin, unduh, atau cetak ke PDF. AI menyusun draf, guru tetap pemegang kendali.",
-    footer: "Dibuat untuk SLAY HACKS 2026. Draf dihasilkan dari basis pengetahuan terstruktur Kurikulum Merdeka (tanpa API key); guru wajib meninjau dan menyesuaikan sebelum digunakan. Harga dan contoh bersifat demonstrasi.",
+    footer: "Dibuat untuk SLAY HACKS 2026. Draf dihasilkan dari basis pengetahuan terstruktur Kurikulum Merdeka (tanpa API key); guru wajib meninjau dan menyesuaikan sebelum digunakan.",
     errTopic: "Tulis topiknya dulu, misal: Teks Deskripsi",
     confirmNew: "Dokumen yang sedang dibuka akan disusun ulang dan editan di halaman akan hilang. Lanjut?",
     confirmMode: "Ganti bahasa akan menyusun ulang dokumen dalam bahasa lain dan editan di halaman akan hilang. Lanjut?",
     confirmDelete: "Hapus RPP ini dari riwayat?",
-    copyFailed: "Gagal menyalin otomatis. Tekan lama dokumen, lalu pilih Salin."
+    copyFailed: "Gagal menyalin otomatis. Tekan lama dokumen, lalu pilih Salin.",
+    saveFailed: "Riwayat gagal disimpan. Peramban menolak penyimpanan (mode privat atau ruang penuh). Unduh .md sebagai cadangan.",
+    meetings: "Pertemuan",
+    model: "Model pembelajaran",
+    modelPBL: "PBL - Berbasis Masalah",
+    modelPjBL: "PjBL - Berbasis Proyek",
+    modelDiscovery: "Discovery Learning",
+    modelInquiry: "Inquiry Learning",
+    qCount: "Jumlah soal",
+    qType: "Jenis soal",
+    qMc: "Pilihan ganda",
+    qShort: "Isian singkat",
+    qEssay: "Uraian",
+    qMixed: "Campuran",
+    share: "Bagikan",
+    docx: "Unduh (.docx)",
+    exportDocxDownloaded: "File .docx terunduh ✓",
+    sharedOk: "Dibagikan ✓",
+    draftRestored: "Draf dipulihkan",
+    discardDraft: "Buang draf",
+    histSearchPh: "Cari riwayat (topik, mata pelajaran, kelas)...",
+    clearHist: "Hapus semua",
+    confirmClearHist: "Hapus semua RPP tersimpan? Tindakan ini tidak bisa dibatalkan.",
+    histDropped: "Riwayat penuh (maks. 20): RPP terlama dihapus.",
+    histEmptySearch: "Tidak ada RPP yang cocok dengan pencarian."
   },
   en: {
     hero: "A lesson plan before your coffee gets cold.",
@@ -362,7 +400,7 @@ const UI = {
     heroNote: "Free, no sign-up. Edit, save, and print right away.",
     heroAlt: "Illustration of five teachers in uniform in the school yard",
     infoTitle: "RPP AI Description and Usage",
-    infoDesc1: "RPP AI is a free web app that helps teachers draft a complete Kurikulum Merdeka teaching module (Modul Ajar) in seconds. The teacher only needs to pick a subject and grade, then type the topic to be taught. The app then assembles a full document containing the lesson identity, Learning Outcomes (CP), Learning Objectives (TP), Learning Objective Sequence (ATP), Pancasila Student Profile, teaching model and methods, media and learning resources, step-by-step lesson procedures (Opening, Main Activities, and Closing) with time allocations, diagnostic, formative, and summative assessments, a four-level scoring rubric, a Student Worksheet (LKPD), and a quiz with an answer key.",
+    infoDesc1: "RPP AI is a free web app that helps teachers draft a complete Kurikulum Merdeka teaching module (Modul Ajar) in seconds. The teacher only needs to pick a subject and grade, then type the topic to be taught. The app then assembles a full document containing the lesson identity, Learning Outcomes (CP), Learning Objectives (TP), Learning Objective Sequence (ATP), Pancasila Student Profile, teaching model and methods, media and learning resources, step-by-step lesson procedures (Opening, Main Activities, and Closing) with time allocations, diagnostic, formative, and summative assessments, a four-level scoring rubric, a Student Worksheet (LKPD), a quiz with an answer key, learning criteria (KKTP), a semester program, and a teaching journal.",
     infoDesc2: "Every generated document is an automatic draft built from a structured Kurikulum Merdeka knowledge base, with no API key or account registration required. Each section of the result can be clicked and edited right on the page, so teachers can adapt the content to their classroom conditions, their students' characteristics, and their school's policies. RPP AI is also available in two languages: Indonesian mode for Kurikulum Merdeka teaching modules, and Global (English) mode for English lesson plans. Anything you save is stored only in your own browser and is never sent to any server.",
     infoStepsTitle: "How to Use",
     infoS1: "First, choose your language: press the 🌐 button to switch between Indonesia (Kurikulum Merdeka) and Global (English). Press the 🌙 button to switch between dark and light appearance.",
@@ -389,14 +427,38 @@ const UI = {
     emptyHist: "No saved plans yet. Create one, then press \"Save\".",
     sem1: "Semester 1", sem2: "Semester 2", jp: "period",
     step1t: "Fill in the need", step1x: "Pick the subject and grade, type the topic. RPP AI maps the stage and the matching learning standards.",
-    step2t: "Draft assembled", step2x: "A complete lesson plan: standards, objectives, sequence, learner profile, procedure, assessment, rubric, worksheet, quiz + key.",
+    step2t: "Draft assembled", step2x: "A complete lesson plan: standards, objectives, sequence, learner profile, procedure, assessment, rubric, learning criteria (KKTP), semester program, teaching journal, student worksheet and teacher key, quiz + key.",
     step3t: "Teacher decides", step3x: "Edit any section right on the page, save, copy, download, or print to PDF. AI drafts, the teacher stays in charge.",
-    footer: "Built for SLAY HACKS 2026. Drafts come from a structured curriculum knowledge base (no API key); teachers must review and adapt before use. Prices and examples are for demonstration.",
+    footer: "Built for SLAY HACKS 2026. Drafts come from a structured curriculum knowledge base (no API key); teachers must review and adapt before use.",
     errTopic: "Type the topic first, e.g. Descriptive Text",
     confirmNew: "The document that is open will be rebuilt and your edits on the page will be lost. Continue?",
     confirmMode: "Switching the language rebuilds the document in the other language and your edits on the page will be lost. Continue?",
     confirmDelete: "Delete this lesson plan from the history?",
-    copyFailed: "Could not copy automatically. Press and hold the document, then choose Copy."
+    copyFailed: "Could not copy automatically. Press and hold the document, then choose Copy.",
+    saveFailed: "Could not save to history. The browser refused storage (private mode or full). Download the .md as a backup.",
+    meetings: "Meetings",
+    model: "Learning model",
+    modelPBL: "PBL - Problem-Based Learning",
+    modelPjBL: "PjBL - Project-Based Learning",
+    modelDiscovery: "Discovery Learning",
+    modelInquiry: "Inquiry Learning",
+    qCount: "Number of questions",
+    qType: "Question type",
+    qMc: "Multiple choice",
+    qShort: "Short answer",
+    qEssay: "Essay",
+    qMixed: "Mixed",
+    share: "Share",
+    docx: "Download (.docx)",
+    exportDocxDownloaded: "The .docx file downloaded ✓",
+    sharedOk: "Shared ✓",
+    draftRestored: "Draft restored",
+    discardDraft: "Discard draft",
+    histSearchPh: "Search history (topic, subject, grade)...",
+    clearHist: "Delete all",
+    confirmClearHist: "Delete all saved lesson plans? This cannot be undone.",
+    histDropped: "History full (max 20): the oldest plan was removed.",
+    histEmptySearch: "No saved plans match your search."
   }
 };
 
@@ -417,6 +479,190 @@ const pick = (arr, seed) => arr[Math.abs(seed) % arr.length];
 const hash = s => { let h = 0; for (let i = 0; i < s.length; i++) h = (Math.imul(h, 31) + s.charCodeAt(i)) | 0; return h; };
 
 const PHASE_NAME_EN = { A: "Stage A (Grades 1-2)", B: "Stage B (Grades 3-4)", C: "Stage C (Grades 5-6)", D: "Stage D (Grades 7-9)", E: "Stage E (Grade 10)", F: "Stage F (Grades 11-12)" };
+
+/* ---------- model pembelajaran: teks model, langkah inti, dan tambahan asesmen ---------- */
+/* PBL (steps: null) memakai langkah inti dari bank mata pelajaran; model lain punya langkah sendiri */
+const MODELS = {
+  pbl: {
+    text: {
+      id: "Pembelajaran Berbasis Masalah (Problem Based Learning) dengan pendekatan berdiferensiasi: konten, proses, dan produk disesuaikan dengan kesiapan belajar siswa.",
+      en: "Problem Based Learning with a differentiated approach: content, process, and product adapted to students' readiness."
+    },
+    steps: null,
+    asesmenExtra: { id: "", en: "" }
+  },
+  pjbl: {
+    text: {
+      id: "Pembelajaran Berbasis Proyek (Project Based Learning): siswa menghasilkan produk nyata tentang {topik} melalui kerja kelompok yang terstruktur.",
+      en: "Project Based Learning: students create a real product about {topik} through structured group work."
+    },
+    steps: {
+      id: [
+        "Siswa menerima tantangan proyek tentang {topik}: menghasilkan sebuah produk nyata (poster, video pendek, atau model) yang bermanfaat bagi kelas.",
+        "Siswa merancang proyek {topik} dalam kelompok: menentukan tujuan, membagi tugas, dan menyusun jadwal kerja.",
+        "Siswa mengerjakan proyek {topik}: mengumpulkan bahan, membuat produk, dan mencatat kendala beserta solusinya.",
+        "Siswa mempresentasikan produk proyek {topik}; kelas memberi umpan balik dan guru menilai produk dengan rubrik proyek."
+      ],
+      en: [
+        "Students take on a project challenge about {topik}: producing a real product (poster, short video, or model) that is useful for the class.",
+        "Students plan the {topik} project in groups: setting goals, dividing tasks, and making a work schedule.",
+        "Students build the {topik} project: gathering materials, making the product, and noting problems and their solutions.",
+        "Students present the {topik} project product; the class gives feedback and the teacher scores the product with a project rubric."
+      ]
+    },
+    asesmenExtra: {
+      id: " Penilaian produk: produk proyek tentang {topik} dinilai dengan rubrik (ide, proses, produk, presentasi).",
+      en: " Product assessment: the project product about {topik} is scored with a rubric (idea, process, product, presentation)."
+    }
+  },
+  discovery: {
+    text: {
+      id: "Discovery Learning: siswa menemukan sendiri konsep {topik} melalui pengamatan, pertanyaan, dan pengujian dugaan.",
+      en: "Discovery Learning: students discover the concept of {topik} themselves through observation, questions, and testing guesses."
+    },
+    steps: {
+      id: [
+        "Siswa mengamati contoh dan data tentang {topik}, lalu menuliskan pola yang mereka temukan.",
+        "Siswa mengajukan pertanyaan tentang {topik} dan merumuskan dugaan sementara dari hasil pengamatan.",
+        "Siswa menguji dugaan tentang {topik} melalui percobaan, pengamatan, atau penelusuran sumber.",
+        "Siswa menyimpulkan sendiri konsep {topik} dari hasil penemuan dan mempresentasikannya di depan kelas."
+      ],
+      en: [
+        "Students observe examples and data about {topik}, then write down the patterns they notice.",
+        "Students ask questions about {topik} and form a tentative guess from their observations.",
+        "Students test their guess about {topik} through an experiment, observation, or source research.",
+        "Students draw their own conclusion about {topik} from what they discovered and present it to the class."
+      ]
+    },
+    asesmenExtra: {
+      id: " Penilaian proses: catatan penemuan dan kesimpulan siswa tentang {topik} dinilai bersama hasil diskusi.",
+      en: " Process assessment: students' discovery notes and conclusions about {topik} are scored together with the discussion."
+    }
+  },
+  inquiry: {
+    text: {
+      id: "Inquiry Learning: siswa menyelidiki {topik} dengan merumuskan pertanyaan, mengumpulkan data, dan menyusun jawaban berbasis bukti.",
+      en: "Inquiry Learning: students investigate {topik} by asking questions, collecting data, and building evidence-based answers."
+    },
+    steps: {
+      id: [
+        "Siswa merumuskan pertanyaan penyelidikan tentang {topik} berdasarkan masalah nyata di sekitar mereka.",
+        "Siswa merencanakan penyelidikan {topik}: menentukan sumber data dan cara memperolehnya.",
+        "Siswa mengumpulkan dan menganalisis data tentang {topik}, lalu menyusun jawaban atas pertanyaan penyelidikan.",
+        "Siswa mengomunikasikan hasil penyelidikan {topik} dan merefleksikan proses berpikirnya."
+      ],
+      en: [
+        "Students formulate an investigation question about {topik} based on a real problem around them.",
+        "Students plan the investigation of {topik}: deciding on data sources and how to collect them.",
+        "Students collect and analyze data about {topik}, then build an answer to the investigation question.",
+        "Students communicate their findings about {topik} and reflect on their thinking process."
+      ]
+    },
+    asesmenExtra: {
+      id: " Penilaian penyelidikan: laporan penyelidikan tentang {topik} dan ketepatan jawaban atas pertanyaan penelitian.",
+      en: " Investigation assessment: the investigation report on {topik} and how well it answers the research question."
+    }
+  }
+};
+
+/* ---------- bank soal: pilihan ganda / isian singkat / uraian (HOTS ditandai C4-C6) ---------- */
+const QB = {
+  id: {
+    mc: [
+      { q: "Manakah pernyataan yang paling tepat tentang {topik}?", opts: ["{topik} hanya dipelajari di sekolah dan tidak ada kaitannya dengan kehidupan sehari-hari.", "{topik} dapat dipahami melalui contoh, latihan, dan penerapannya dalam situasi nyata.", "{topik} tidak perlu dipelajari karena sudah dikuasai sejak lahir.", "{topik} hanya penting bagi siswa yang ingin menjadi guru."], key: 1 },
+      { q: "Jika kamu diminta menjelaskan {topik} kepada temanmu, langkah pertama yang paling tepat adalah ...", opts: ["Langsung memberi jawaban tanpa penjelasan.", "Menjelaskan dengan contoh yang dekat dengan pengalaman teman.", "Menyuruh teman membaca buku sendiri.", "Mengatakan bahwa topik itu terlalu sulit."], key: 1 },
+      { q: "Contoh penerapan {topik} dalam kehidupan sehari-hari adalah ...", opts: ["Mengabaikan masalah yang berkaitan dengan topik tersebut.", "Menggunakan pemahaman tentang topik tersebut untuk mengambil keputusan.", "Menghafal definisi tanpa memahami maknanya.", "Menunggu orang lain menjelaskan setiap saat."], key: 1 },
+      { q: "Saat mempelajari {topik}, apa yang sebaiknya dilakukan pertama kali?", opts: ["Langsung menghafal tanpa memahami.", "Mengamati contoh dan memahami konsep dasarnya.", "Melewati bagian yang sulit tanpa bertanya.", "Menyalin jawaban teman."], key: 1 },
+      { q: "Manakah sikap yang paling baik saat berdiskusi tentang {topik}?", opts: ["Mendengarkan pendapat teman dan menanggapi dengan santun.", "Memotong pembicaraan teman agar cepat selesai.", "Hanya mendengarkan tanpa memberi pendapat.", "Menertawakan pendapat teman yang berbeda."], key: 0 },
+      { q: "Jika hasil tugas tentang {topik} belum sesuai harapan, apa yang sebaiknya dilakukan?", opts: ["Menyerah dan tidak mencoba lagi.", "Meminta umpan balik guru dan memperbaikinya.", "Menyalahkan teman sekelompok.", "Menyembunyikan hasilnya."], key: 1, hots: "C5" },
+      { q: "Manakah contoh penerapan {topik} yang paling tepat di lingkungan sekolah?", opts: ["Menggunakan {topik} untuk menyelesaikan tugas kelompok.", "Mengabaikan {topik} di luar jam pelajaran.", "Menghafal istilah tanpa tahu artinya.", "Menunggu guru menjelaskan semuanya."], key: 0 },
+      { q: "Apa tujuan utama mempelajari {topik}?", opts: ["Agar bisa menjawab soal ujian saja.", "Agar mampu memahami dan menggunakan {topik} dalam kehidupan nyata.", "Agar terlihat pintar di depan teman.", "Agar tidak dimarahi guru."], key: 1 },
+      { q: "Manakah langkah yang menunjukkan pemahaman mendalam tentang {topik}?", opts: ["Dapat menjelaskan {topik} dengan contoh sendiri.", "Dapat menghafal definisi persis seperti di buku.", "Dapat menyalin catatan teman dengan rapi.", "Dapat menyebut judul babnya saja."], key: 0, hots: "C4" },
+      { q: "Dalam kerja kelompok tentang {topik}, pembagian tugas yang baik adalah ...", opts: ["Satu orang mengerjakan semuanya.", "Tugas dibagi sesuai kemampuan dan disepakati bersama.", "Tugas diberikan kepada yang paling cepat saja.", "Tidak perlu dibagi, kerjakan sendiri-sendiri."], key: 1 }
+    ],
+    short: [
+      { q: "Jelaskan dengan bahasamu sendiri apa yang dimaksud dengan {topik}.", key: "Jawaban memuat pengertian {topik} dengan bahasa sendiri dan satu contoh." },
+      { q: "Bandingkan {topik} dengan hal lain yang sudah kamu pelajari. Apa persamaannya?", key: "Satu persamaan yang valid dan dijelaskan singkat.", hots: "C4" },
+      { q: "Tuliskan satu hal yang menurutmu paling penting dari {topik} dan alasannya.", key: "Satu hal penting beserta alasan yang logis." },
+      { q: "Berikan satu contoh penerapan {topik} di sekolah.", key: "Satu contoh nyata penerapan {topik} di sekolah." },
+      { q: "Apa yang masih membingungkanmu tentang {topik}? Tuliskan pertanyaanmu.", key: "Pertanyaan yang relevan tentang {topik}." },
+      { q: "Sebutkan langkah-langkah dasar untuk mempelajari {topik}.", key: "Urutan langkah yang logis, minimal 3 langkah." },
+      { q: "Tuliskan satu kalimat yang merangkum {topik}.", key: "Satu kalimat rangkuman yang tepat tentang {topik}." },
+      { q: "Apa manfaat mempelajari {topik} bagi kehidupanmu?", key: "Manfaat {topik} yang jelas dan personal." },
+      { q: "Sebutkan dua contoh {topik} dalam kehidupan sehari-hari.", key: "Dua contoh nyata yang berkaitan dengan {topik}." },
+      { q: "Jika kamu menjadi guru, bagaimana kamu menjelaskan {topik} kepada temanmu?", key: "Penjelasan dengan contoh sederhana dan langkah yang jelas.", hots: "C5" }
+    ],
+    essay: [
+      { q: "Jelaskan secara rinci tentang {topik}, lengkap dengan contoh dan alasan mengapa hal itu penting.", key: "Pengertian, minimal satu contoh, dan alasan mengapa {topik} penting." },
+      { q: "Analisislah satu masalah nyata yang berkaitan dengan {topik} dan ajukan solusinya.", key: "Masalah teridentifikasi, penyebab dianalisis, satu solusi realistis.", hots: "C4" },
+      { q: "Buatlah sebuah karya atau proyek sederhana tentang {topik} dan jelaskan langkah-langkah pembuatannya.", key: "Ide proyek, bahan, langkah, dan hasil yang diharapkan.", hots: "C6" },
+      { q: "Bandingkan dua cara mempelajari {topik}. Menurutmu mana yang lebih efektif dan mengapa?", key: "Dua cara dibandingkan dengan penilaian yang beralasan.", hots: "C5" },
+      { q: "Tuliskan refleksi: apa yang sudah kamu pahami tentang {topik}, apa yang masih sulit, dan rencanamu untuk memperbaikinya.", key: "Pemahaman, kesulitan, dan rencana perbaikan yang konkret.", hots: "C5" }
+    ]
+  },
+  en: {
+    mc: [
+      { q: "Which statement about {topik} is most accurate?", opts: ["{topik} is only learned at school and has nothing to do with everyday life.", "{topik} can be understood through examples, practice, and real-life application.", "{topik} needs no study because everyone is born knowing it.", "{topik} only matters for students who want to become teachers."], key: 1 },
+      { q: "If you had to explain {topik} to a friend, what is the best first step?", opts: ["Give the answer right away with no explanation.", "Explain it with an example close to your friend's experience.", "Tell your friend to read the book alone.", "Say the topic is too hard."], key: 1 },
+      { q: "Which is an example of applying {topik} in everyday life?", opts: ["Ignoring problems related to the topic.", "Using your understanding of the topic to make a decision.", "Memorizing a definition without understanding it.", "Waiting for someone else to explain every time."], key: 1 },
+      { q: "When learning about {topik}, what should you do first?", opts: ["Memorize it without understanding.", "Observe examples and understand the basic concept.", "Skip the hard parts without asking.", "Copy a classmate's answers."], key: 1 },
+      { q: "Which attitude is best when discussing {topik}?", opts: ["Listen to friends and respond politely.", "Interrupt friends to finish faster.", "Only listen without giving opinions.", "Laugh at a friend's different opinion."], key: 0 },
+      { q: "If your work on {topik} is not yet as expected, what should you do?", opts: ["Give up and never try again.", "Ask the teacher for feedback and improve it.", "Blame your group mates.", "Hide the result."], key: 1, hots: "C5" },
+      { q: "Which is the best example of applying {topik} at school?", opts: ["Using {topik} to complete a group task.", "Ignoring {topik} outside class hours.", "Memorizing terms without knowing what they mean.", "Waiting for the teacher to explain everything."], key: 0 },
+      { q: "What is the main purpose of learning {topik}?", opts: ["Only to answer exam questions.", "To understand and use {topik} in real life.", "To look smart in front of friends.", "To avoid being scolded by the teacher."], key: 1 },
+      { q: "Which step shows a deep understanding of {topik}?", opts: ["Being able to explain {topik} with your own example.", "Being able to memorize the definition exactly as in the book.", "Being able to copy a friend's notes neatly.", "Being able to name the chapter title only."], key: 0, hots: "C4" },
+      { q: "In group work on {topik}, good task division means...", opts: ["One person does everything.", "Tasks are shared by ability and agreed together.", "Tasks go only to the fastest student.", "No need to divide; everyone works alone."], key: 1 }
+    ],
+    short: [
+      { q: "Explain in your own words what {topik} means.", key: "An answer that explains {topik} in the student's own words, with one example." },
+      { q: "Compare {topik} with something you have learned before. What is similar?", key: "One valid similarity, explained briefly.", hots: "C4" },
+      { q: "Write one thing you find most important about {topik} and why.", key: "One important point with a logical reason." },
+      { q: "Give one example of applying {topik} at school.", key: "One realistic school example of {topik}." },
+      { q: "What still confuses you about {topik}? Write your question.", key: "A relevant question about {topik}." },
+      { q: "List the basic steps for learning {topik}.", key: "A logical sequence of at least 3 steps." },
+      { q: "Write one sentence that summarizes {topik}.", key: "A single accurate summary sentence about {topik}." },
+      { q: "How is learning {topik} useful in your life?", key: "A clear personal benefit of {topik}." },
+      { q: "Name two examples of {topik} in everyday life.", key: "Two real examples related to {topik}." },
+      { q: "If you were the teacher, how would you explain {topik} to a friend?", key: "An explanation using a simple example and clear steps.", hots: "C5" }
+    ],
+    essay: [
+      { q: "Explain {topik} in detail, with examples and reasons why it matters.", key: "Definition, at least one example, and a reason why {topik} matters." },
+      { q: "Analyze a real problem related to {topik} and propose a solution.", key: "Problem identified, causes analyzed, one realistic solution.", hots: "C4" },
+      { q: "Create a simple project about {topik} and describe the steps to make it.", key: "Project idea, materials, steps, and expected result.", hots: "C6" },
+      { q: "Compare two ways of learning {topik}. Which is more effective in your opinion, and why?", key: "Two approaches compared with a reasoned judgment.", hots: "C5" },
+      { q: "Write a reflection: what do you already understand about {topik}, what is still hard, and your plan to improve.", key: "Understanding, difficulty, and a concrete improvement plan.", hots: "C5" }
+    ]
+  }
+};
+
+/* susun soal dari bank soal: jumlah dan jenis sesuai pilihan guru (campuran = mc, isian, uraian bergiliran) */
+function buildSoal(mode, type, count, topik) {
+  const bank = QB[mode] || QB.id;
+  const fill = item => {
+    const o = { ...item, q: item.q.replaceAll("{topik}", topik) };
+    if (item.opts) o.opts = item.opts.map(x => x.replaceAll("{topik}", topik));
+    if (typeof item.key === "string") o.key = item.key.replaceAll("{topik}", topik);
+    return o;
+  };
+  const idx = { mc: 0, short: 0, essay: 0 };
+  const next = t => {
+    const pool = bank[t];
+    const i = idx[t]++;
+    const item = fill(pool[i % pool.length]);
+    /* bank uraian hanya berisi 5 butir: pengulangan diberi variasi supaya tidak identik */
+    if (i >= pool.length) item.q += mode === "en" ? " Give an example from your own experience." : " Sertakan contoh dari pengalamanmu sendiri.";
+    return { type: t, ...item };
+  };
+  const out = [];
+  if (type === "mixed") {
+    const order = ["mc", "short", "essay"];
+    for (let i = 0; i < count; i++) out.push(next(order[i % 3]));
+  } else {
+    const t = bank[type] ? type : "mc";
+    for (let i = 0; i < count; i++) out.push(next(t));
+  }
+  return out;
+}
 
 /* subject mapping across languages (same subject area, different list order) */
 const SUBJECT_MAP_ID_EN = { "Bahasa Indonesia": "English Language Arts", "Matematika": "Mathematics", "IPA": "Science", "IPS": "Social Studies", "Bahasa Inggris": "World Languages", "Informatika": "Computer Science", "PPKn": "Civics", "PJOK": "Physical Education", "Seni Budaya": "Arts" };
@@ -440,8 +686,15 @@ function generateRPP(input, mode) {
   const level = Number(safeKelas) <= 6 ? "SD" : Number(safeKelas) <= 9 ? "SMP" : "SMA";
   const perJP = en ? 45 : JP_MINUTES[safeKelas];
   const menit = perJP * jpNum;
+  /* jumlah pertemuan mengikuti JP (min 2, maks 6); menit dibagi rata per pertemuan */
+  const pertemuan = Math.min(6, Math.max(2, Number(input.pertemuan) || Math.min(6, Math.max(2, jpNum))));
+  const menitPerPertemuan = Math.round(menit / pertemuan);
+  const modelKey = MODELS[input.model] ? input.model : "pbl";
+  const modelDef = MODELS[modelKey];
   const seed = Math.abs(hash(topik + subjectName + safeKelas));
-  const inti = sub.inti.map(a => a.replaceAll("{topik}", topik));
+  const inti = modelDef.steps
+    ? modelDef.steps[en ? "en" : "id"].map(a => a.replaceAll("{topik}", topik))
+    : sub.inti.map(a => a.replaceAll("{topik}", topik));
   const pendahuluan = pick(en ? PENDAHULUAN_EN : PENDAHULUAN, seed).replaceAll("{topik}", topik);
   const penutup = pick(en ? PENUTUP_EN : PENUTUP, seed + 7).replaceAll("{topik}", topik);
   const PL = en ? PPP_EN : PPP;
@@ -455,18 +708,15 @@ function generateRPP(input, mode) {
     `Peserta didik mampu menerapkan ${topik} untuk menyelesaikan masalah atau tugas yang diberikan.`,
     `Peserta didik mampu mengomunikasikan hasil belajar tentang ${topik} secara lisan dan/atau tertulis dengan percaya diri.`
   ];
-  const atp = en ? [
-    `Meeting 1: Getting to know ${topik}: understanding the basic concept and examples.`,
-    `Meeting 2: Going deeper into ${topik}: practice and group discussion.`,
-    `Meeting 3: Applying ${topik}: completing a task/project and presenting the result.`
-  ] : [
-    `Pertemuan 1: Mengenal ${topik}: memahami konsep dasar dan contohnya.`,
-    `Pertemuan 2: Mendalami ${topik}: berlatih dan berdiskusi dalam kelompok.`,
-    `Pertemuan 3: Menerapkan ${topik}: mengerjakan tugas/proyek dan mempresentasikan hasilnya.`
-  ];
-  const model = en
-    ? "Problem Based Learning with a differentiated approach: content, process, and product adapted to students' readiness."
-    : "Pembelajaran Berbasis Masalah (Problem Based Learning) dengan pendekatan berdiferensiasi: konten, proses, dan produk disesuaikan dengan kesiapan belajar siswa.";
+  const atpFocus = en ? ["practice and group discussion", "guided exercises and feedback", "case analysis and problem solving"] : ["berlatih dan berdiskusi dalam kelompok", "latihan terbimbing dan umpan balik", "analisis kasus dan pemecahan masalah"];
+  const atp = [];
+  for (let i = 1; i <= pertemuan; i++) {
+    const mnt = en ? ` (±${menitPerPertemuan} min)` : ` (±${menitPerPertemuan} menit)`;
+    if (i === 1) atp.push(en ? `Meeting 1: Getting to know ${topik}: understanding the basic concept and examples${mnt}.` : `Pertemuan 1: Mengenal ${topik}: memahami konsep dasar dan contohnya${mnt}.`);
+    else if (i === pertemuan) atp.push(en ? `Meeting ${i}: Applying ${topik}: completing a task/project and presenting the result${mnt}.` : `Pertemuan ${i}: Menerapkan ${topik}: mengerjakan tugas/proyek dan mempresentasikan hasilnya${mnt}.`);
+    else atp.push(en ? `Meeting ${i}: Going deeper into ${topik}: ${atpFocus[(i - 2) % atpFocus.length]}${mnt}.` : `Pertemuan ${i}: Mendalami ${topik}: ${atpFocus[(i - 2) % atpFocus.length]}${mnt}.`);
+  }
+  const model = modelDef.text[en ? "en" : "id"].replaceAll("{topik}", topik);
   const media = en
     ? ["Whiteboard / projector", "Student Worksheet, see Appendix", "Sample text/picture/video about " + topik, subjectName + " textbook, grade " + safeKelas]
     : ["Papan tulis / proyektor", "Lembar Kerja Peserta Didik (LKPD), lihat Lampiran", "Contoh teks/gambar/video tentang " + topik, "Buku paket " + subjectName + " kelas " + safeKelas];
@@ -489,28 +739,49 @@ function generateRPP(input, mode) {
     ["Sikap & partisipasi", "Pasif, tidak terlibat", "Terlibat jika diminta", "Aktif berpartisipasi dan bekerja sama", "Aktif, inisiatif, dan membantu teman"]
   ];
   const lkpd = en ? [
-    `Look at the sample about ${topik} from the teacher, then write down 3 important things you found.`,
-    `Discuss with your deskmate: what is challenging about ${topik} and how can it be overcome?`,
-    `Complete the task about ${topik} on your own, then swap with a classmate to check each other's work.`,
-    `Write down one question about ${topik} that still makes you curious.`
+    { t: `Look at the sample about ${topik} from the teacher, then write down 3 important things you found.`, a: `Three important points from the ${topik} sample (answers vary; the teacher checks accuracy).` },
+    { t: `Discuss with your deskmate: what is challenging about ${topik} and how can it be overcome?`, a: `A challenge students identified, with a way to overcome it; the teacher judges how logical the answer is.` },
+    { t: `Complete the task about ${topik} on your own, then swap with a classmate to check each other's work.`, a: `The task completed correctly; the peer-check result is noted.` },
+    { t: `Write down one question about ${topik} that still makes you curious.`, a: `A relevant unanswered question about ${topik}.` }
   ] : [
-    `Amati contoh tentang ${topik} yang diberikan guru, lalu tuliskan 3 hal penting yang kamu temukan.`,
-    `Diskusikan dengan teman sebangkumu: apa tantangan dalam memahami ${topik} dan bagaimana cara mengatasinya?`,
-    `Kerjakan tugas tentang ${topik} secara mandiri, lalu tukarkan dengan teman untuk saling memeriksa.`,
-    `Tuliskan satu pertanyaan tentang ${topik} yang masih membuatmu penasaran.`
+    { t: `Amati contoh tentang ${topik} yang diberikan guru, lalu tuliskan 3 hal penting yang kamu temukan.`, a: `Tiga hal penting dari contoh ${topik} (jawaban siswa bervariasi; guru memeriksa ketepatan isinya).` },
+    { t: `Diskusikan dengan teman sebangkumu: apa tantangan dalam memahami ${topik} dan bagaimana cara mengatasinya?`, a: `Tantangan yang diidentifikasi siswa beserta cara mengatasinya; guru menilai kelogisan jawaban.` },
+    { t: `Kerjakan tugas tentang ${topik} secara mandiri, lalu tukarkan dengan teman untuk saling memeriksa.`, a: `Tugas selesai dengan benar; hasil saling periksa dicatat.` },
+    { t: `Tuliskan satu pertanyaan tentang ${topik} yang masih membuatmu penasaran.`, a: `Pertanyaan relevan tentang ${topik} yang belum terjawab.` }
   ];
-  const soal = en ? [
-    { q: `Which statement about ${topik} is most accurate?`, opts: [`${topik} is only learned at school and has nothing to do with everyday life.`, `${topik} can be understood through examples, practice, and real-life application.`, `${topik} needs no study because everyone is born knowing it.`, `${topik} only matters for students who want to become teachers.`], key: 1 },
-    { q: `If you had to explain ${topik} to a friend, what is the best first step?`, opts: ["Give the answer right away with no explanation.", "Explain it with an example close to your friend's experience.", "Tell your friend to read the book alone.", "Say the topic is too hard."], key: 1 },
-    { q: `Which is an example of applying ${topik} in everyday life?`, opts: ["Ignoring problems related to the topic.", "Using your understanding of the topic to make a decision.", "Memorizing a definition without understanding it.", "Waiting for someone else to explain every time."], key: 1 }
+  const qCount = [3, 5, 10].includes(Number(input.qCount)) ? Number(input.qCount) : 3;
+  const soal = buildSoal(mode, input.qType || "mc", qCount, topik);
+  /* KKTP: interval nilai + predikat untuk topik ini */
+  const kktp = en ? [
+    ["90-100", "Excellent", `Masters ${topik} deeply and can explain it to others.`],
+    ["75-89", "Good", `Masters ${topik} well and completes tasks independently.`],
+    ["60-74", "Fair", `Understands parts of ${topik}; still needs guidance.`],
+    ["Below 60", "Needs Guidance", `Has not yet mastered ${topik}; needs remedial work and support.`]
   ] : [
-    { q: `Manakah pernyataan yang paling tepat tentang ${topik}?`, opts: [`${topik} hanya dipelajari di sekolah dan tidak ada kaitannya dengan kehidupan sehari-hari.`, `${topik} dapat dipahami melalui contoh, latihan, dan penerapannya dalam situasi nyata.`, `${topik} tidak perlu dipelajari karena sudah dikuasai sejak lahir.`, `${topik} hanya penting bagi siswa yang ingin menjadi guru.`], key: 1 },
-    { q: `Jika kamu diminta menjelaskan ${topik} kepada temanmu, langkah pertama yang paling tepat adalah …`, opts: ["Langsung memberi jawaban tanpa penjelasan.", "Menjelaskan dengan contoh yang dekat dengan pengalaman teman.", "Menyuruh teman membaca buku sendiri.", "Mengatakan bahwa topik itu terlalu sulit."], key: 1 },
-    { q: `Contoh penerapan ${topik} dalam kehidupan sehari-hari adalah …`, opts: ["Mengabaikan masalah yang berkaitan dengan topik tersebut.", "Menggunakan pemahaman tentang topik tersebut untuk mengambil keputusan.", "Menghafal definisi tanpa memahami maknanya.", "Menunggu orang lain menjelaskan setiap saat."], key: 1 }
+    ["90-100", "Sangat Baik", `Menguasai ${topik} secara mendalam dan dapat menjelaskan kepada orang lain.`],
+    ["75-89", "Baik", `Menguasai ${topik} dengan baik dan menyelesaikan tugas secara mandiri.`],
+    ["60-74", "Cukup", `Memahami sebagian ${topik}; masih perlu bimbingan.`],
+    ["< 60", "Perlu Bimbingan", `Belum menguasai ${topik}; perlu remedial dan pendampingan.`]
   ];
+  /* Program Semester: satu baris per pertemuan + satu baris pengulangan/penilaian */
+  const progsem = [];
+  for (let i = 1; i <= pertemuan; i++) {
+    const materi = i === 1
+      ? (en ? `Getting to know ${topik}: basic concept and examples` : `Mengenal ${topik}: konsep dasar dan contoh`)
+      : i === pertemuan
+        ? (en ? `Applying ${topik}: task/project and presentation` : `Menerapkan ${topik}: tugas/proyek dan presentasi`)
+        : (en ? `Going deeper into ${topik}: ${atpFocus[(i - 2) % atpFocus.length]}` : `Mendalami ${topik}: ${atpFocus[(i - 2) % atpFocus.length]}`);
+    const kegiatan = i === 1
+      ? (en ? "Introducing the concept and examples" : "Pengenalan konsep dan contoh")
+      : i === pertemuan
+        ? (en ? "Presentation and assessment" : "Presentasi dan penilaian")
+        : (en ? "Practice and group discussion" : "Latihan dan diskusi kelompok");
+    progsem.push([String(i), materi, kegiatan]);
+  }
+  progsem.push([String(pertemuan + 1), en ? `Review and assessment of ${topik}` : `Pengulangan dan penilaian ${topik}`, en ? "Test and reflection" : "Ulangan dan refleksi"]);
   const dateStr = new Date().toLocaleDateString(en ? "en-US" : "id-ID", { day: "numeric", month: "long", year: "numeric" });
   return {
-    meta: { subject: subjectName, kelas: safeKelas, fase, topik, jp: jpNum, menit, semester: sem, guru, sekolah, mode, tanggal: dateStr },
+    meta: { subject: subjectName, kelas: safeKelas, fase, topik, jp: jpNum, menit, pertemuan, menitPerPertemuan, model: modelKey, semester: sem, guru, sekolah, mode, tanggal: dateStr },
     identitas: [
       ["Nama Sekolah", sekolah || "................................"],
       ["Mata Pelajaran", subjectName],
@@ -523,14 +794,14 @@ function generateRPP(input, mode) {
     ],
     cp: sub.cp[level],
     tp, atp, ppp, model, media, pendahuluan, inti, penutup,
-    asesmen: sub.asesmen.replaceAll("{topik}", topik),
-    diagnostik, rubrik, lkpd, soal
+    asesmen: sub.asesmen.replaceAll("{topik}", topik) + modelDef.asesmenExtra[en ? "en" : "id"].replaceAll("{topik}", topik),
+    diagnostik, rubrik, lkpd, soal, kktp, progsem
   };
 }
 
 /* ---------- rendering ---------- */
 const $ = id => document.getElementById(id);
-const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 
 function renderRPP(rpp, scroll = true) {
   const m = rpp.meta;
@@ -540,10 +811,20 @@ function renderRPP(rpp, scroll = true) {
   const rows = rpp.identitas.map(([k, v]) => `<tr><td>${esc(en ? (ID_LABEL_EN[k] || k) : k)}</td><td>${esc(v)}</td></tr>`).join("");
   const rubrikRows = rpp.rubrik.map(r =>
     `<tr><td><strong>${esc(r[0])}</strong></td>${r.slice(1).map(c => `<td>${esc(c)}</td>`).join("")}</tr>`).join("");
-  const soalHtml = rpp.soal.map((s, i) => `
-    <div class="soal"><p><strong>${i + 1}. ${esc(s.q)}</strong></p>
+  const soalHtml = rpp.soal.map((s, i) => {
+    const hots = s.hots ? ` (HOTS - ${esc(s.hots)})` : "";
+    const head = `<p><strong>${i + 1}. ${esc(s.q)}${hots}</strong></p>`;
+    if (s.type === "mc") return `
+    <div class="soal">${head}
     <ol type="a">${s.opts.map((o, j) => `<li${j === s.key ? ' class="key"' : ""}>${esc(o)}</li>`).join("")}</ol>
-    <p class="kunci">${d.kunci} ${"abcd"[s.key]}. ${esc(s.opts[s.key])}</p></div>`).join("");
+    <p class="kunci">${d.kunci} ${"abcd"[s.key]}. ${esc(s.opts[s.key])}</p></div>`;
+    const label = s.type === "essay" ? d.kunciEssay : d.kunci;
+    return `<div class="soal">${head}<p class="kunci">${label} ${esc(s.key)}</p></div>`;
+  }).join("");
+  const kktpRows = (rpp.kktp || []).map(r => `<tr>${r.map((c, j) => j === 0 ? `<td><strong>${esc(c)}</strong></td>` : `<td>${esc(c)}</td>`).join("")}</tr>`).join("");
+  const progsemRows = (rpp.progsem || []).map(r => `<tr>${r.map(c => `<td>${esc(c)}</td>`).join("")}</tr>`).join("");
+  /* jurnal kosong: 4 baris untuk diisi guru saat mengajar */
+  const jurnalRows = [1, 2, 3, 4].map(() => `<tr><td>............</td><td>............</td><td>............</td><td>............</td><td>............</td></tr>`).join("");
   const headSub = en
     ? `Grade ${esc(m.kelas)} / ${esc(PHASE_NAME_EN[m.fase])} · ${esc(semLabel(m.semester, "en"))} · ${esc(m.jp)} ${Number(m.jp) === 1 ? "period" : "periods"}`
     : `Kelas ${esc(m.kelas)} / ${esc(PHASE_NAME[m.fase])} · Semester ${esc(semLabel(m.semester, "id"))} · ${esc(m.jp)} JP`;
@@ -560,7 +841,7 @@ function renderRPP(rpp, scroll = true) {
       <h2>${d.title}</h2>
       <p><strong>${esc(m.subject)}: ${esc(m.topik)}</strong><br>${headSub}</p>
     </div>
-    <section><h3>${d.a}</h3><div class="tbl-wrap"><table class="identitas">${rows}</table></div></section>
+    <section contenteditable="true"><h3>${d.a}</h3><div class="tbl-wrap"><table class="identitas">${rows}</table></div></section>
     <section contenteditable="true"><h3>${d.b}</h3><p>${esc(rpp.cp)}</p></section>
     <section contenteditable="true"><h3>${d.c}</h3><ol>${rpp.tp.map(t => `<li>${esc(t)}</li>`).join("")}</ol></section>
     <section contenteditable="true"><h3>${d.d}</h3><ol>${rpp.atp.map(t => `<li>${esc(t)}</li>`).join("")}</ol></section>
@@ -575,9 +856,16 @@ function renderRPP(rpp, scroll = true) {
       <p><strong>${d.diag}</strong></p><ol>${rpp.diagnostik.map(x => `<li>${esc(x)}</li>`).join("")}</ol>
       <p><strong>${d.rubrik}</strong></p>
       <div class="tbl-wrap"><table class="rubrik"><tr>${d.rubrikHead.map(h => `<th>${esc(h)}</th>`).join("")}</tr>${rubrikRows}</table></div></section>
-    <section contenteditable="true"><h3>${d.i}</h3><ol>${rpp.lkpd.map(l => `<li>${esc(l)}</li>`).join("")}</ol></section>
-    <section contenteditable="true"><h3>${d.j}</h3>${soalHtml}</section>
+    <section contenteditable="true"><h3>${d.i}</h3><p>${esc(d.kktpIntro.replaceAll("{topik}", m.topik))}</p>
+      <div class="tbl-wrap"><table><tr>${d.kktpHead.map(h => `<th>${esc(h)}</th>`).join("")}</tr>${kktpRows}</table></div></section>
+    <section contenteditable="true"><h3>${d.j}</h3>
+      <div class="tbl-wrap"><table><tr>${d.progsemHead.map(h => `<th>${esc(h)}</th>`).join("")}</tr>${progsemRows}</table></div></section>
     <section contenteditable="true"><h3>${d.k}</h3>
+      <div class="tbl-wrap"><table><tr>${d.jurnalHead.map(h => `<th>${esc(h)}</th>`).join("")}</tr>${jurnalRows}</table></div></section>
+    <section contenteditable="true"><h3>${d.l}</h3><ol>${rpp.lkpd.map(l => `<li>${esc(l.t)}</li>`).join("")}</ol></section>
+    <section contenteditable="true"><h3>${d.m}</h3><ol>${rpp.lkpd.map(l => `<li>${esc(l.t)}<br><strong>${d.kunci}</strong> ${esc(l.a)}</li>`).join("")}</ol></section>
+    <section contenteditable="true"><h3>${d.n}</h3>${soalHtml}</section>
+    <section contenteditable="true"><h3>${d.o}</h3>
       <p><strong>${d.refGuru}</strong> ${d.refGuruText}</p>
       <p><strong>${d.refSiswa}</strong> ${d.refSiswaText.replaceAll("{topik}", esc(m.topik))}</p></section>
     ${signBlock}
@@ -586,6 +874,8 @@ function renderRPP(rpp, scroll = true) {
   $("toolbar").hidden = false;
   /* catat teks hasil render, supaya editan guru bisa dideteksi sebelum ditimpa */
   lastRenderedText = $("doc") ? $("doc").innerText : "";
+  updatePrintHeader();
+  scheduleDraftSave();
   if (scroll) $("output").scrollIntoView({ behavior: "smooth" });
 }
 
@@ -596,14 +886,86 @@ function loadHistory() {
     return Array.isArray(h) ? h : [];
   } catch { return []; }
 }
-function saveHistory(h) { try { localStorage.setItem("rpp_history", JSON.stringify(h)); } catch (e) { /* storage penuh: riwayat lama dibiarkan */ } }
+/* mengembalikan false kalau peramban menolak menyimpan (mode privat / ruang penuh) */
+function saveHistory(h) { try { localStorage.setItem("rpp_history", JSON.stringify(h)); return true; } catch (e) { return false; } }
 function renderHistory() {
   const h = loadHistory();
-  $("historyList").innerHTML = h.length ? h.map((x, i) =>
-    `<div class="hist-row"><div><strong>${esc(x.topik)}</strong><span class="muted"> · ${esc(x.subject)} · ${x.mode === "en" ? "Grade" : "Kelas"} ${esc(x.kelas)} · ${esc(x.tanggal)}</span></div>
+  const q = ($("histSearch") && $("histSearch").value ? $("histSearch").value : "").trim().toLowerCase();
+  const rows = h.map((x, i) => ({ x, i })).filter(({ x }) => !q || `${x.topik || ""} ${x.subject || ""} ${x.kelas || ""}`.toLowerCase().includes(q));
+  $("historyList").innerHTML = rows.length ? rows.map(({ x, i }) =>
+    `<div class="hist-row"><div><strong>${esc(x.topik || "-")}</strong><span class="muted"> · ${esc(x.subject || "")} · ${x.mode === "en" ? "Grade" : "Kelas"} ${esc(x.kelas || "")} · ${esc(x.tanggal || "")}</span></div>
     <button class="btn btn-ghost" onclick="loadSaved(${i})">${x.mode === "en" ? "Open" : "Buka"}</button>
     <button class="btn btn-ghost" onclick="deleteSaved(${i})">${x.mode === "en" ? "Delete" : "Hapus"}</button></div>`).join("")
-    : `<p class="empty">${UI[mode].emptyHist}</p>`;
+    : `<p class="empty">${q ? UI[mode].histEmptySearch : UI[mode].emptyHist}</p>`;
+}
+function clearHistory() {
+  if (!loadHistory().length) return;
+  if (!confirm(UI[mode].confirmClearHist)) return;
+  const hs = $("histSearch"); if (hs) hs.value = "";
+  saveHistory([]);
+  renderHistory();
+}
+
+/* ---------- draf sesi (pulih otomatis setelah muat ulang) ---------- */
+const DRAFT_KEY = "rpp_draft";
+let draftTimer = null;
+function collectDraft() {
+  const doc = $("doc");
+  return { form: readForm(), mode, doc: doc ? doc.outerHTML : null };
+}
+function scheduleDraftSave() {
+  clearTimeout(draftTimer);
+  draftTimer = setTimeout(saveDraftNow, 500);
+}
+function saveDraftNow() {
+  try { localStorage.setItem(DRAFT_KEY, JSON.stringify(collectDraft())); } catch (e) {}
+}
+function clearDraft() {
+  clearTimeout(draftTimer);
+  try { localStorage.removeItem(DRAFT_KEY); } catch (e) {}
+  const n = $("draftNote");
+  if (n) n.hidden = true;
+}
+function restoreDraft() {
+  let d = null;
+  try { d = JSON.parse(localStorage.getItem(DRAFT_KEY) || "null"); } catch (e) {}
+  if (!d || !d.form) return;
+  const f = d.form;
+  if (f.mode && f.mode !== mode) applyMode(f.mode, true);
+  const setSel = (id, val, ok) => { const el = $(id); if (!el) return; if (ok.includes(String(val))) el.value = String(val); };
+  if (f.subject) { $("subject").value = f.subject; if ($("subject").selectedIndex < 0) $("subject").selectedIndex = 0; }
+  setSel("kelas", f.kelas, ["1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "11", "12"]);
+  setSel("jp", f.jp, ["1", "2", "3", "4"]);
+  setSel("pertemuan", f.pertemuan, ["2", "3", "4", "5", "6"]);
+  if (!f.pertemuan) $("pertemuan").value = String(Math.min(6, Math.max(2, Number($("jp").value) || 2)));
+  setSel("modelSel", f.model, ["pbl", "pjbl", "discovery", "inquiry"]);
+  setSel("qCount", f.qCount, ["3", "5", "10"]);
+  setSel("qType", f.qType, ["mc", "short", "essay", "mixed"]);
+  setSel("semester", semNum(f.semester), ["1", "2"]);
+  $("topik").value = f.topik || "";
+  $("guru").value = f.guru || "";
+  $("sekolah").value = f.sekolah || "";
+  currentInput = readForm();
+  currentRPP = generateRPP(currentInput, currentInput.mode);
+  if (typeof d.doc === "string" && d.doc) {
+    $("output").innerHTML = d.doc;
+    $("toolbar").hidden = false;
+    lastRenderedText = $("doc") ? $("doc").innerText : "";
+  } else {
+    renderRPP(currentRPP, false);
+  }
+  updatePrintHeader();
+  const n = $("draftNote");
+  if (n) n.hidden = false;
+}
+
+/* ---------- header/footer cetak (diisi dari formulir + dokumen aktif) ---------- */
+function updatePrintHeader() {
+  const school = ($("sekolah") && $("sekolah").value.trim()) || (currentInput && currentInput.sekolah) || "";
+  const title = currentInput ? `${currentInput.subject}: ${currentInput.topik}` : "RPP AI";
+  const sEl = $("printHeaderSchool"); if (sEl) sEl.textContent = school || (mode === "en" ? "School" : "Sekolah");
+  const tEl = $("printHeaderTitle"); if (tEl) tEl.textContent = title;
+  const fEl = $("printFooterDate"); if (fEl) fEl.textContent = currentRPP ? currentRPP.meta.tanggal : new Date().toLocaleDateString(mode === "en" ? "en-US" : "id-ID");
 }
 
 /* ---------- actions ---------- */
@@ -671,6 +1033,19 @@ function applyMode(m, force) {
   const curSem = semNum($("semester").value);
   $("semester").innerHTML = `<option value="1">${u.sem1}</option><option value="2">${u.sem2}</option>`;
   $("semester").value = curSem;
+  const curPert = $("pertemuan").value || "2";
+  $("pertemuan").innerHTML = [2, 3, 4, 5, 6].map(n => `<option value="${n}">${n}</option>`).join("");
+  $("pertemuan").value = ["2", "3", "4", "5", "6"].includes(curPert) ? curPert : "2";
+  const curModel = $("modelSel").value || "pbl";
+  $("modelSel").innerHTML = `<option value="pbl">${u.modelPBL}</option><option value="pjbl">${u.modelPjBL}</option><option value="discovery">${u.modelDiscovery}</option><option value="inquiry">${u.modelInquiry}</option>`;
+  $("modelSel").value = ["pbl", "pjbl", "discovery", "inquiry"].includes(curModel) ? curModel : "pbl";
+  const curQc = $("qCount").value || "3";
+  $("qCount").innerHTML = [3, 5, 10].map(n => `<option value="${n}">${n}</option>`).join("");
+  $("qCount").value = ["3", "5", "10"].includes(curQc) ? curQc : "3";
+  const curQt = $("qType").value || "mc";
+  $("qType").innerHTML = `<option value="mc">${u.qMc}</option><option value="short">${u.qShort}</option><option value="essay">${u.qEssay}</option><option value="mixed">${u.qMixed}</option>`;
+  $("qType").value = ["mc", "short", "essay", "mixed"].includes(curQt) ? curQt : "mc";
+  const hs = $("histSearch"); if (hs) hs.placeholder = u.histSearchPh;
   $("modeToggle").textContent = mode === "id" ? "🌐 English" : "🌐 Indonesia";
   renderHistory();
   /* the document itself switches language too: re-render from the form (or the last input if the topic field was cleared) */
@@ -689,6 +1064,10 @@ function readForm() {
     topik: $("topik").value.trim(),
     jp: $("jp").value,
     semester: semNum($("semester").value),
+    pertemuan: $("pertemuan").value,
+    model: $("modelSel").value,
+    qCount: $("qCount").value,
+    qType: $("qType").value,
     guru: $("guru").value.trim(),
     sekolah: $("sekolah").value.trim(),
     mode
@@ -702,15 +1081,34 @@ function doGenerate() {
   if (currentRPP && docIsEdited() && !confirm(UI[mode].confirmNew)) return;
   currentInput = input;
   currentRPP = generateRPP(input, mode);
+  const dn = $("draftNote"); if (dn) dn.hidden = true;
   renderRPP(currentRPP);
 }
 function loadSaved(i) {
   const h = loadHistory(), x = h[i];
   if (!x) return;
   if ((x.mode || "id") !== mode) applyMode(x.mode || "id", true);
-  $("subject").value = x.subject; $("kelas").value = x.kelas; $("topik").value = x.topik;
-  $("jp").value = x.jp; $("semester").value = semNum(x.semester); $("guru").value = x.guru || ""; $("sekolah").value = x.sekolah || "";
-  currentInput = { subject: x.subject, kelas: x.kelas, topik: x.topik, jp: x.jp, semester: semNum(x.semester), guru: x.guru || "", sekolah: x.sekolah || "", mode: x.mode || "id" };
+  const KELAS = ["1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "11", "12"];
+  const JP = ["1", "2", "3", "4"];
+  $("subject").value = x.subject;
+  if ($("subject").selectedIndex < 0) $("subject").selectedIndex = 0;
+  $("kelas").value = KELAS.includes(String(x.kelas)) ? String(x.kelas) : "7";
+  $("topik").value = x.topik || "";
+  $("jp").value = JP.includes(String(x.jp)) ? String(x.jp) : "2";
+  $("semester").value = semNum(x.semester);
+  $("pertemuan").value = ["2", "3", "4", "5", "6"].includes(String(x.pertemuan)) ? String(x.pertemuan) : String(Math.min(6, Math.max(2, Number($("jp").value) || 2)));
+  $("modelSel").value = ["pbl", "pjbl", "discovery", "inquiry"].includes(x.model) ? x.model : "pbl";
+  $("qCount").value = ["3", "5", "10"].includes(String(x.qCount)) ? String(x.qCount) : "3";
+  $("qType").value = ["mc", "short", "essay", "mixed"].includes(x.qType) ? x.qType : "mc";
+  $("guru").value = x.guru || "";
+  $("sekolah").value = x.sekolah || "";
+  currentInput = {
+    subject: $("subject").value, kelas: $("kelas").value, topik: $("topik").value,
+    jp: $("jp").value, semester: semNum(x.semester),
+    pertemuan: $("pertemuan").value, model: $("modelSel").value,
+    qCount: $("qCount").value, qType: $("qType").value,
+    guru: $("guru").value, sekolah: $("sekolah").value, mode: x.mode || "id"
+  };
   currentRPP = generateRPP(currentInput, currentInput.mode);
   /* pulihkan dokumen persis seperti saat disimpan, termasuk semua editan guru */
   if (typeof x.doc === "string" && x.doc) {
@@ -721,6 +1119,9 @@ function loadSaved(i) {
   } else {
     renderRPP(currentRPP);
   }
+  updatePrintHeader();
+  scheduleDraftSave();
+  const dn = $("draftNote"); if (dn) dn.hidden = true;
 }
 function deleteSaved(i) {
   const h = loadHistory();
@@ -746,11 +1147,26 @@ function saveCurrent() {
   const at = h.findIndex(same);
   if (at >= 0) h.splice(at, 1);
   h.unshift(entry);
-  saveHistory(h.slice(0, 20));
+  const dropped = h.length > 20;
+  const saved = saveHistory(h.slice(0, 20));
   renderHistory();
+  const histNote = $("histNote");
+  if (histNote) {
+    if (saved && dropped) { histNote.textContent = UI[modeAtSave].histDropped; histNote.hidden = false; }
+    else histNote.hidden = true;
+  }
+  if (saved) clearDraft();
+  if (!saved) {
+    /* jangan bilang "Tersimpan" kalau peramban menolaknya */
+    const note = document.querySelector(".toolbar .note");
+    if (note) {
+      note.textContent = UI[modeAtSave].saveFailed;
+      setTimeout(() => { note.textContent = UI[mode].note; }, 5000);
+    }
+  }
   const btn = $("saveBtn");
   if (btn) {
-    btn.textContent = UI[modeAtSave].saved;
+    btn.textContent = saved ? UI[modeAtSave].saved : UI[modeAtSave].save;
     setTimeout(() => { btn.textContent = UI[mode].save; }, 1500);
   }
 }
@@ -761,7 +1177,8 @@ function docToMarkdown() {
   const headTitle = doc.querySelector(".doc-head h2");
   let md = `# ${flat(headTitle ? headTitle.textContent : "MODUL AJAR")}\n\n`;
   const headLine = doc.querySelector(".doc-head p");
-  if (headLine) md += `${flat(headLine.textContent)}\n\n`;
+  /* innerText mempertahankan <br> sebagai baris baru, jadi mata pelajaran dan kelas tidak menempel */
+  if (headLine) md += `${flat(headLine.innerText || headLine.textContent)}\n\n`;
   doc.querySelectorAll("section").forEach(s => {
     const h = s.querySelector("h3");
     md += `## ${flat(h ? h.textContent : "")}\n\n`;
@@ -792,7 +1209,9 @@ function docToMarkdown() {
 }
 function downloadMD() {
   if (!currentRPP || !currentInput) return;
-  const blob = new Blob([docToMarkdown()], { type: "text/markdown;charset=utf-8" });
+  const md = docToMarkdown();
+  if (!md) return;
+  const blob = new Blob([md], { type: "text/markdown;charset=utf-8" });
   const url = URL.createObjectURL(blob);
   const a = document.createElement("a");
   a.href = url;
@@ -802,11 +1221,159 @@ function downloadMD() {
   /* Safari membatalkan unduhan jika URL dicabut terlalu cepat */
   setTimeout(() => { URL.revokeObjectURL(url); a.remove(); }, 1000);
 }
+/* ---------- ekspor .docx (ZIP STORED murni JS + CRC32, tanpa library) ---------- */
+const CRC_TABLE = (() => {
+  const t = new Uint32Array(256);
+  for (let n = 0; n < 256; n++) { let c = n; for (let k = 0; k < 8; k++) c = c & 1 ? 0xEDB88320 ^ (c >>> 1) : c >>> 1; t[n] = c >>> 0; }
+  return t;
+})();
+function crc32(buf) { let c = 0xFFFFFFFF; for (let i = 0; i < buf.length; i++) c = CRC_TABLE[(c ^ buf[i]) & 0xFF] ^ (c >>> 8); return (c ^ 0xFFFFFFFF) >>> 0; }
+function zipStore(files) {
+  const enc = new TextEncoder();
+  const out = [];
+  const central = [];
+  const push16 = v => { out.push(v & 0xFF, (v >> 8) & 0xFF); };
+  const push32 = v => { out.push(v & 0xFF, (v >> 8) & 0xFF, (v >> 16) & 0xFF, (v >> 24) & 0xFF); };
+  const now = new Date();
+  const dosTime = ((now.getHours() & 0x1F) << 11) | ((now.getMinutes() & 0x3F) << 5) | (Math.floor(now.getSeconds() / 2) & 0x1F);
+  const dosDate = (((now.getFullYear() - 1980) & 0x7F) << 9) | (((now.getMonth() + 1) & 0xF) << 5) | (now.getDate() & 0x1F);
+  for (const f of files) {
+    const name = enc.encode(f.name);
+    const data = typeof f.data === "string" ? enc.encode(f.data) : f.data;
+    const crc = crc32(data);
+    const offset = out.length;
+    push32(0x04034B50); push16(20); push16(0x0800); push16(0); push16(dosTime); push16(dosDate);
+    push32(crc); push32(data.length); push32(data.length); push16(name.length); push16(0);
+    out.push(...name, ...data);
+    central.push({ name, crc, size: data.length, offset });
+  }
+  const cdOffset = out.length;
+  for (const c of central) {
+    push32(0x02014B50); push16(20); push16(20); push16(0x0800); push16(0); push16(dosTime); push16(dosDate);
+    push32(c.crc); push32(c.size); push32(c.size); push16(c.name.length); push16(0); push16(0); push16(0); push16(0); push32(0); push32(c.offset);
+    out.push(...c.name);
+  }
+  const cdSize = out.length - cdOffset;
+  push32(0x06054B50); push16(0); push16(0); push16(central.length); push16(central.length); push32(cdSize); push32(cdOffset); push16(0);
+  return new Blob([new Uint8Array(out)], { type: "application/zip" });
+}
+const escXml = s => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+function docxPara(text, style) {
+  return `<w:p>${style ? `<w:pPr><w:pStyle w:val="${style}"/></w:pPr>` : ""}<w:r><w:t xml:space="preserve">${escXml(text)}</w:t></w:r></w:p>`;
+}
+function docxTable(rows) {
+  const cols = rows.length ? rows[0].length : 1;
+  const grid = Array.from({ length: cols }, () => `<w:gridCol w:w="${Math.floor(9360 / cols)}"/>`).join("");
+  const body = rows.map((r, ri) => `<w:tr>${r.map(c => `<w:tc><w:tcPr><w:tcW w:w="0" w:type="auto"/></w:tcPr><w:p><w:r>${ri === 0 ? "<w:rPr><w:b/></w:rPr>" : ""}<w:t xml:space="preserve">${escXml(c)}</w:t></w:r></w:p></w:tc>`).join("")}</w:tr>`).join("");
+  return `<w:tbl><w:tblPr><w:tblStyle w:val="TableGrid"/><w:tblW w:w="0" w:type="auto"/><w:tblBorders><w:top w:val="single" w:sz="4" w:space="0" w:color="000000"/><w:left w:val="single" w:sz="4" w:space="0" w:color="000000"/><w:bottom w:val="single" w:sz="4" w:space="0" w:color="000000"/><w:right w:val="single" w:sz="4" w:space="0" w:color="000000"/><w:insideH w:val="single" w:sz="4" w:space="0" w:color="000000"/><w:insideV w:val="single" w:sz="4" w:space="0" w:color="000000"/></w:tblBorders></w:tblPr><w:tblGrid>${grid}</w:tblGrid>${body}</w:tbl>`;
+}
+/* ubah dokumen di halaman menjadi WordprocessingML: judul, paragraf, daftar, tabel, tanda tangan */
+function docToDocxBlob() {
+  const doc = $("doc");
+  if (!doc) return null;
+  const parts = [];
+  const textOf = n => (n.innerText || n.textContent || "").replace(/\s+\n/g, "\n").trim();
+  for (const child of doc.children) {
+    if (child.classList.contains("doc-head")) {
+      const h = child.querySelector("h2");
+      if (h) parts.push(docxPara(textOf(h), "Heading1"));
+      const pp = child.querySelector("p");
+      if (pp) pp.innerText.split("\n").forEach(line => { const t = line.trim(); if (t) parts.push(docxPara(t)); });
+    } else if (child.tagName === "SECTION") {
+      const h = child.querySelector("h3");
+      if (h) parts.push(docxPara(textOf(h), "Heading2"));
+      for (const n of child.children) {
+        if (n.tagName === "H3") continue;
+        if (n.tagName === "P") { const t = textOf(n); if (t) parts.push(docxPara(t)); }
+        else if (n.tagName === "OL" || n.tagName === "UL") {
+          [...n.children].forEach((li, i) => { const t = textOf(li); if (t) parts.push(docxPara(n.tagName === "OL" ? `${i + 1}. ${t}` : `- ${t}`)); });
+        } else if (n.classList && n.classList.contains("tbl-wrap")) {
+          const table = n.querySelector("table");
+          if (table) {
+            const rows = [...table.querySelectorAll("tr")].map(tr => [...tr.children].map(c => (c.innerText || c.textContent || "").replace(/\s+/g, " ").trim()));
+            if (rows.length) parts.push(docxTable(rows));
+          }
+        } else if (n.classList && n.classList.contains("soal")) {
+          n.querySelectorAll("p, li").forEach(x => { const t = textOf(x); if (t) parts.push(docxPara(t)); });
+        }
+      }
+    } else if (child.classList.contains("sign-date")) {
+      const t = textOf(child); if (t) parts.push(docxPara(t));
+    } else if (child.classList.contains("sign")) {
+      [...child.children].forEach(d => d.querySelectorAll("p").forEach(pp => { const t = textOf(pp); if (t) parts.push(docxPara(t)); }));
+    }
+  }
+  const documentXml = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n<w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:body>${parts.join("")}<w:sectPr><w:pgSz w:w="11906" w:h="16838"/><w:pgMar w:top="1440" w:right="1440" w:bottom="1440" w:left="1440" w:header="720" w:footer="720" w:gutter="0"/></w:sectPr></w:body></w:document>`;
+  const stylesXml = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n<w:styles xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:docDefaults><w:rPrDefault><w:rPr><w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman"/><w:sz w:val="24"/><w:szCs w:val="24"/></w:rPr></w:rPrDefault></w:docDefaults><w:style w:type="paragraph" w:default="1" w:styleId="Normal"><w:name w:val="Normal"/><w:qFormat/><w:rPr><w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman"/><w:sz w:val="24"/></w:rPr></w:style><w:style w:type="paragraph" w:styleId="Heading1"><w:name w:val="heading 1"/><w:basedOn w:val="Normal"/><w:next w:val="Normal"/><w:qFormat/><w:rPr><w:b/><w:sz w:val="32"/></w:rPr></w:style><w:style w:type="paragraph" w:styleId="Heading2"><w:name w:val="heading 2"/><w:basedOn w:val="Normal"/><w:next w:val="Normal"/><w:qFormat/><w:rPr><w:b/><w:sz w:val="28"/></w:rPr></w:style></w:styles>`;
+  const contentTypes = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/><Override PartName="/word/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.styles+xml"/></Types>`;
+  const rels = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/></Relationships>`;
+  const docRels = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/></Relationships>`;
+  const zip = zipStore([
+    { name: "[Content_Types].xml", data: contentTypes },
+    { name: "_rels/.rels", data: rels },
+    { name: "word/_rels/document.xml.rels", data: docRels },
+    { name: "word/document.xml", data: documentXml },
+    { name: "word/styles.xml", data: stylesXml }
+  ]);
+  return new Blob([zip], { type: "application/vnd.openxmlformats-officedocument.wordprocessingml.document" });
+}
+function downloadBlob(blob, filename) {
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = filename;
+  document.body.appendChild(a);
+  a.click();
+  /* Safari membatalkan unduhan jika URL dicabut terlalu cepat */
+  setTimeout(() => { URL.revokeObjectURL(url); a.remove(); }, 1000);
+}
+function docBaseName() {
+  return `${currentInput.mode === "en" ? "Lesson-Plan" : "RPP"}-${currentInput.subject}-${currentInput.topik}`.replace(/[^\w\-]+/g, "-");
+}
+function exportDownloadDocx() {
+  const blob = docToDocxBlob();
+  if (!blob) return;
+  downloadBlob(blob, docBaseName() + ".docx");
+  exportMsg(UI[mode].exportDocxDownloaded);
+}
+
+/* ---------- bagikan lewat Web Share API (tidak pernah throw kalau API tidak ada) ---------- */
+function showToolbarNote(text) {
+  const note = document.querySelector(".toolbar .note");
+  if (!note) return;
+  note.textContent = text;
+  setTimeout(() => { note.textContent = UI[mode].note; }, 5000);
+}
+async function shareDoc() {
+  if (!currentRPP || !currentInput) return;
+  const title = `${currentInput.subject}: ${currentInput.topik}`;
+  try {
+    if (typeof navigator.share === "function") {
+      const md = docToMarkdown();
+      const file = new File([md], docBaseName() + ".md", { type: "text/markdown;charset=utf-8" });
+      if (navigator.canShare && navigator.canShare({ files: [file] })) {
+        await navigator.share({ files: [file], title });
+        exportMsg(UI[mode].sharedOk); showToolbarNote(UI[mode].sharedOk);
+        return;
+      }
+      const doc = $("doc");
+      await navigator.share({ title, text: `${title}\n\n${doc ? doc.innerText.slice(0, 2000) : ""}` });
+      exportMsg(UI[mode].sharedOk); showToolbarNote(UI[mode].sharedOk);
+      return;
+    }
+  } catch (e) {
+    if (e && e.name === "AbortError") return; /* dibatalkan pengguna: jangan unduh apa-apa */
+  }
+  downloadMD();
+  exportMsg(UI[mode].exportDownloaded); showToolbarNote(UI[mode].exportDownloaded);
+}
+
 /* ---------- export preview modal ---------- */
 function exportMsg(t) { const n = $("exportMsg"); if (n) n.textContent = t || ""; }
 function openExport() {
   if (!currentRPP || !currentInput) return;
   const src = $("doc");
+  if (!src) return;
   const clone = src.cloneNode(true);
   clone.removeAttribute("id");
   clone.querySelectorAll("[contenteditable]").forEach(n => n.removeAttribute("contenteditable"));
@@ -818,11 +1385,13 @@ function openExport() {
 }
 function closeExport() { closeModal("exportModal"); }
 function exportCopy() {
-  const t = $("doc").innerText;
+  const doc = $("doc");
+  if (!doc) return;
+  const t = doc.innerText;
   (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).then(
     () => exportMsg(UI[mode].exportCopied),
     () => {
-      const r = document.createRange(); r.selectNode($("doc"));
+      const r = document.createRange(); r.selectNode(doc);
       const s = getSelection(); s.removeAllRanges(); s.addRange(r);
       const copied = document.execCommand("copy");
       s.removeAllRanges();
@@ -838,27 +1407,69 @@ function setTheme(t) {
   try { localStorage.setItem("rpp_theme", t); } catch (e) {}
   const b = $("themeBtn");
   if (b) b.textContent = t === "dark" ? "☀️" : "🌙";
+  /* warna bilah status iOS ikut tema */
+  const meta = document.querySelector('meta[name="theme-color"]');
+  if (meta) meta.setAttribute("content", t === "dark" ? "#111827" : "#1d4ed8");
 }
 
 document.addEventListener("DOMContentLoaded", () => {
   applyMode("id");
-  try { setTheme(localStorage.getItem("rpp_theme") || "light"); } catch (e) { setTheme("light"); }
+  /* ikuti tema perangkat kalau guru belum pernah memilih */
+  let savedTheme = null;
+  try { savedTheme = localStorage.getItem("rpp_theme"); } catch (e) {}
+  const prefersDark = !!(window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches);
+  setTheme(savedTheme || (prefersDark ? "dark" : "light"));
   $("themeBtn").addEventListener("click", () => setTheme(document.documentElement.dataset.theme === "dark" ? "light" : "dark"));
   $("infoBtn").addEventListener("click", () => openModal("infoModal"));
   $("infoClose").addEventListener("click", () => closeModal("infoModal"));
   $("infoModal").addEventListener("click", e => { if (e.target === $("infoModal")) closeModal("infoModal"); });
   document.addEventListener("keydown", e => { if (e.key === "Escape") { closeModal("infoModal"); closeModal("exportModal"); } });
   $("modeToggle").addEventListener("click", () => applyMode(mode === "id" ? "en" : "id"));
+  /* logo bukan hiasan: kembali ke formulir dan fokus ke kolom pertama */
+  const logo = $("logoBtn");
+  if (logo) {
+    const backToForm = () => {
+      const card = document.querySelector(".form-card");
+      if (card) card.scrollIntoView({ behavior: "smooth", block: "start" });
+      $("subject").focus({ preventScroll: true });
+    };
+    logo.addEventListener("click", backToForm);
+    logo.addEventListener("keydown", e => {
+      if (e.key === "Enter" || e.key === " ") { e.preventDefault(); backToForm(); }
+    });
+  }
   $("genBtn").addEventListener("click", doGenerate);
   $("topik").addEventListener("keydown", e => { if (e.key === "Enter") doGenerate(); });
   $("topik").addEventListener("input", clearTopicError);
+  ["guru", "sekolah"].forEach(id => $(id).addEventListener("keydown", e => { if (e.key === "Enter") doGenerate(); }));
   $("saveBtn").addEventListener("click", saveCurrent);
+  /* pertemuan mengikuti JP sampai guru mengubahnya sendiri */
+  let pertemuanManual = false;
+  $("pertemuan").addEventListener("change", () => { pertemuanManual = true; scheduleDraftSave(); });
+  $("jp").addEventListener("change", () => { if (!pertemuanManual) $("pertemuan").value = String(Math.min(6, Math.max(2, Number($("jp").value) || 2))); scheduleDraftSave(); });
+  /* autosave draf: isian formulir + editan dokumen */
+  ["subject", "kelas", "modelSel", "qCount", "qType", "semester"].forEach(id => { const el = $(id); if (el) el.addEventListener("change", scheduleDraftSave); });
+  $("topik").addEventListener("input", scheduleDraftSave);
+  ["guru", "sekolah"].forEach(id => $(id).addEventListener("input", scheduleDraftSave));
+  $("output").addEventListener("input", scheduleDraftSave);
+  $("discardDraftBtn").addEventListener("click", clearDraft);
+  $("histSearch").addEventListener("input", renderHistory);
+  $("clearHistBtn").addEventListener("click", clearHistory);
+  window.addEventListener("beforeprint", updatePrintHeader);
+  /* service worker hanya saat disajikan lewat http(s): file:// dan single-file tidak pernah throw */
+  if ("serviceWorker" in navigator && location.protocol.indexOf("http") === 0) {
+    try { navigator.serviceWorker.register("sw.js").catch(() => {}); } catch (e) {}
+  }
+  restoreDraft();
   $("copyBtn").addEventListener("click", openExport);
   $("dlBtn").addEventListener("click", openExport);
   $("printBtn").addEventListener("click", openExport);
   $("exportCopyBtn").addEventListener("click", exportCopy);
   $("exportDlBtn").addEventListener("click", exportDownload);
   $("exportPrintBtn").addEventListener("click", exportPrint);
+  $("exportDocxBtn").addEventListener("click", exportDownloadDocx);
+  $("exportShareBtn").addEventListener("click", shareDoc);
+  $("shareBtn").addEventListener("click", shareDoc);
   $("exportClose").addEventListener("click", closeExport);
   $("exportDoneBtn").addEventListener("click", closeExport);
   $("exportModal").addEventListener("click", e => { if (e.target === $("exportModal")) closeExport(); });
@@ -870,6 +1481,8 @@ document.addEventListener("DOMContentLoaded", () => {
       $("subject").value = "Bahasa Indonesia"; $("kelas").value = "7";
       $("topik").value = "Teks Deskripsi"; $("jp").value = "2"; $("semester").value = "1";
     }
+    $("pertemuan").value = "2"; $("modelSel").value = "pbl";
+    $("qCount").value = "3"; $("qType").value = "mc";
     doGenerate();
   });
 });
