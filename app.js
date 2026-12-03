@@ -348,7 +348,12 @@ const UI = {
     step1t: "Isi kebutuhan", step1x: "Pilih mata pelajaran dan kelas, ketik topiknya. RPP AI memetakan fase dan Capaian Pembelajaran yang sesuai.",
     step2t: "Draf tersusun", step2x: "Modul Ajar lengkap tersusun: CP, TP, ATP, Profil Pelajar Pancasila, langkah pembelajaran, asesmen, rubrik, LKPD, soal + kunci.",
     step3t: "Guru yang memutuskan", step3x: "Edit bagian mana pun langsung di halaman, simpan, salin, unduh, atau cetak ke PDF. AI menyusun draf, guru tetap pemegang kendali.",
-    footer: "Dibuat untuk SLAY HACKS 2026. Draf dihasilkan dari basis pengetahuan terstruktur Kurikulum Merdeka (tanpa API key); guru wajib meninjau dan menyesuaikan sebelum digunakan. Harga dan contoh bersifat demonstrasi."
+    footer: "Dibuat untuk SLAY HACKS 2026. Draf dihasilkan dari basis pengetahuan terstruktur Kurikulum Merdeka (tanpa API key); guru wajib meninjau dan menyesuaikan sebelum digunakan. Harga dan contoh bersifat demonstrasi.",
+    errTopic: "Tulis topiknya dulu, misal: Teks Deskripsi",
+    confirmNew: "Dokumen yang sedang dibuka akan disusun ulang dan editan di halaman akan hilang. Lanjut?",
+    confirmMode: "Ganti bahasa akan menyusun ulang dokumen dalam bahasa lain dan editan di halaman akan hilang. Lanjut?",
+    confirmDelete: "Hapus RPP ini dari riwayat?",
+    copyFailed: "Gagal menyalin otomatis. Tekan lama dokumen, lalu pilih Salin."
   },
   en: {
     hero: "A lesson plan before your coffee gets cold.",
@@ -386,7 +391,12 @@ const UI = {
     step1t: "Fill in the need", step1x: "Pick the subject and grade, type the topic. RPP AI maps the stage and the matching learning standards.",
     step2t: "Draft assembled", step2x: "A complete lesson plan: standards, objectives, sequence, learner profile, procedure, assessment, rubric, worksheet, quiz + key.",
     step3t: "Teacher decides", step3x: "Edit any section right on the page, save, copy, download, or print to PDF. AI drafts, the teacher stays in charge.",
-    footer: "Built for SLAY HACKS 2026. Drafts come from a structured curriculum knowledge base (no API key); teachers must review and adapt before use. Prices and examples are for demonstration."
+    footer: "Built for SLAY HACKS 2026. Drafts come from a structured curriculum knowledge base (no API key); teachers must review and adapt before use. Prices and examples are for demonstration.",
+    errTopic: "Type the topic first, e.g. Descriptive Text",
+    confirmNew: "The document that is open will be rebuilt and your edits on the page will be lost. Continue?",
+    confirmMode: "Switching the language rebuilds the document in the other language and your edits on the page will be lost. Continue?",
+    confirmDelete: "Delete this lesson plan from the history?",
+    copyFailed: "Could not copy automatically. Press and hold the document, then choose Copy."
   }
 };
 
@@ -574,6 +584,8 @@ function renderRPP(rpp, scroll = true) {
     <p class="doc-foot">${d.foot}</p>
   </div>`;
   $("toolbar").hidden = false;
+  /* catat teks hasil render, supaya editan guru bisa dideteksi sebelum ditimpa */
+  lastRenderedText = $("doc") ? $("doc").innerText : "";
   if (scroll) $("output").scrollIntoView({ behavior: "smooth" });
 }
 
@@ -597,8 +609,40 @@ function renderHistory() {
 /* ---------- actions ---------- */
 let currentInput = null, currentRPP = null;
 let mode = "id";
+/* teks dokumen saat terakhir dirender: dipakai untuk tahu apakah guru sudah mengedit */
+let lastRenderedText = "";
 
-function applyMode(m) {
+const docIsEdited = () => {
+  const doc = $("doc");
+  return !!doc && lastRenderedText !== "" && doc.innerText !== lastRenderedText;
+};
+function openModal(id) {
+  const n = $(id);
+  if (!n) return;
+  n.hidden = false;
+  document.body.classList.add("modal-open");
+}
+function closeModal(id) {
+  const n = $(id);
+  if (n) n.hidden = true;
+  if (!document.querySelector(".modal-backdrop:not([hidden])")) document.body.classList.remove("modal-open");
+}
+function showTopicError() {
+  const t = $("topik");
+  t.focus();
+  t.setAttribute("aria-invalid", "true");
+  const e = $("topikError");
+  if (e) { e.textContent = UI[mode].errTopic; e.hidden = false; }
+}
+function clearTopicError() {
+  $("topik").removeAttribute("aria-invalid");
+  const e = $("topikError");
+  if (e) e.hidden = true;
+}
+
+function applyMode(m, force) {
+  /* jangan buang editan guru tanpa peringatan */
+  if (!force && m !== mode && currentRPP && docIsEdited() && !confirm(UI[mode].confirmMode)) return;
   mode = m;
   const u = UI[mode];
   document.querySelectorAll("[data-i18n]").forEach(n => {
@@ -652,7 +696,10 @@ function readForm() {
 }
 function doGenerate() {
   const input = readForm();
-  if (!input.topik) { $("topik").focus(); $("topik").placeholder = mode === "en" ? "Type the topic first, e.g. Descriptive Text" : "Tulis topiknya dulu, misal: Teks Deskripsi"; return; }
+  if (!input.topik) { showTopicError(); return; }
+  clearTopicError();
+  /* dokumen lama yang sudah diedit tidak ditimpa tanpa izin */
+  if (currentRPP && docIsEdited() && !confirm(UI[mode].confirmNew)) return;
   currentInput = input;
   currentRPP = generateRPP(input, mode);
   renderRPP(currentRPP);
@@ -660,7 +707,7 @@ function doGenerate() {
 function loadSaved(i) {
   const h = loadHistory(), x = h[i];
   if (!x) return;
-  if ((x.mode || "id") !== mode) applyMode(x.mode || "id");
+  if ((x.mode || "id") !== mode) applyMode(x.mode || "id", true);
   $("subject").value = x.subject; $("kelas").value = x.kelas; $("topik").value = x.topik;
   $("jp").value = x.jp; $("semester").value = semNum(x.semester); $("guru").value = x.guru || ""; $("sekolah").value = x.sekolah || "";
   currentInput = { subject: x.subject, kelas: x.kelas, topik: x.topik, jp: x.jp, semester: semNum(x.semester), guru: x.guru || "", sekolah: x.sekolah || "", mode: x.mode || "id" };
@@ -669,12 +716,20 @@ function loadSaved(i) {
   if (typeof x.doc === "string" && x.doc) {
     $("output").innerHTML = x.doc;
     $("toolbar").hidden = false;
+    lastRenderedText = $("doc") ? $("doc").innerText : "";
     $("output").scrollIntoView({ behavior: "smooth" });
   } else {
     renderRPP(currentRPP);
   }
 }
-function deleteSaved(i) { const h = loadHistory(); h.splice(i, 1); saveHistory(h); renderHistory(); }
+function deleteSaved(i) {
+  const h = loadHistory();
+  if (!h[i]) return;
+  if (!confirm(UI[mode].confirmDelete)) return;
+  h.splice(i, 1);
+  saveHistory(h);
+  renderHistory();
+}
 function saveCurrent() {
   if (!currentInput) return;
   const doc = $("doc");
@@ -759,14 +814,20 @@ function openExport() {
   prev.innerHTML = "";
   prev.appendChild(clone);
   exportMsg("");
-  $("exportModal").hidden = false;
+  openModal("exportModal");
 }
-function closeExport() { $("exportModal").hidden = true; }
+function closeExport() { closeModal("exportModal"); }
 function exportCopy() {
   const t = $("doc").innerText;
   (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).then(
     () => exportMsg(UI[mode].exportCopied),
-    () => { const r = document.createRange(); r.selectNode($("doc")); const s = getSelection(); s.removeAllRanges(); s.addRange(r); document.execCommand("copy"); s.removeAllRanges(); exportMsg(UI[mode].exportCopied); });
+    () => {
+      const r = document.createRange(); r.selectNode($("doc"));
+      const s = getSelection(); s.removeAllRanges(); s.addRange(r);
+      const copied = document.execCommand("copy");
+      s.removeAllRanges();
+      exportMsg(copied ? UI[mode].exportCopied : UI[mode].copyFailed);
+    });
 }
 function exportDownload() { downloadMD(); exportMsg(UI[mode].exportDownloaded); }
 function exportPrint() { exportMsg(UI[mode].exportPrintHint); window.print(); }
@@ -783,13 +844,14 @@ const onReady = () => {
   applyMode("id");
   try { setTheme(localStorage.getItem("rpp_theme") || "light"); } catch (e) { setTheme("light"); }
   $("themeBtn").addEventListener("click", () => setTheme(document.documentElement.dataset.theme === "dark" ? "light" : "dark"));
-  $("infoBtn").addEventListener("click", () => { $("infoModal").hidden = false; });
-  $("infoClose").addEventListener("click", () => { $("infoModal").hidden = true; });
-  $("infoModal").addEventListener("click", e => { if (e.target === $("infoModal")) $("infoModal").hidden = true; });
-  document.addEventListener("keydown", e => { if (e.key === "Escape") { $("infoModal").hidden = true; $("exportModal").hidden = true; } });
+  $("infoBtn").addEventListener("click", () => openModal("infoModal"));
+  $("infoClose").addEventListener("click", () => closeModal("infoModal"));
+  $("infoModal").addEventListener("click", e => { if (e.target === $("infoModal")) closeModal("infoModal"); });
+  document.addEventListener("keydown", e => { if (e.key === "Escape") { closeModal("infoModal"); closeModal("exportModal"); } });
   $("modeToggle").addEventListener("click", () => applyMode(mode === "id" ? "en" : "id"));
   $("genBtn").addEventListener("click", doGenerate);
   $("topik").addEventListener("keydown", e => { if (e.key === "Enter") doGenerate(); });
+  $("topik").addEventListener("input", clearTopicError);
   $("saveBtn").addEventListener("click", saveCurrent);
   $("copyBtn").addEventListener("click", openExport);
   $("dlBtn").addEventListener("click", openExport);
