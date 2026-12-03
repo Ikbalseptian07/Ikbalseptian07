@@ -4,7 +4,7 @@
 
 const JP_MINUTES = { "1": 35, "2": 35, "3": 35, "4": 35, "5": 35, "6": 35, "7": 40, "8": 40, "9": 40, "10": 45, "11": 45, "12": 45 };
 const PHASE_OF = k => (k <= 2 ? "A" : k <= 4 ? "B" : k <= 6 ? "C" : k <= 9 ? "D" : k === 10 ? "E" : "F");
-const PHASE_NAME = { A: "Fase A (Kelas 1–2)", B: "Fase B (Kelas 3–4)", C: "Fase C (Kelas 5–6)", D: "Fase D (Kelas 7–9)", E: "Fase E (Kelas 10)", F: "Fase F (Kelas 11–12)" };
+const PHASE_NAME = { A: "Fase A (Kelas 1-2)", B: "Fase B (Kelas 3-4)", C: "Fase C (Kelas 5-6)", D: "Fase D (Kelas 7-9)", E: "Fase E (Kelas 10)", F: "Fase F (Kelas 11-12)" };
 
 const SUBJECTS_ID = {
   "Bahasa Indonesia": {
@@ -16,7 +16,7 @@ const SUBJECTS_ID = {
     inti: [
       "Siswa membaca contoh teks tentang {topik}, lalu mengidentifikasi gagasan pokok dan gagasan pendukung pada setiap paragraf.",
       "Siswa berdiskusi kelompok: membandingkan dua contoh teks tentang {topik} dan menilai mana yang lebih efektif serta alasannya.",
-      "Siswa menyusun kerangka tulisan tentang {topik} (pembuka – isi – penutup), lalu mengembangkan satu paragraf dengan kalimat topik yang jelas.",
+      "Siswa menyusun kerangka tulisan tentang {topik} (pembuka, isi, penutup), lalu mengembangkan satu paragraf dengan kalimat topik yang jelas.",
       "Siswa mempresentasikan hasil tulisannya tentang {topik} di depan kelas; teman memberi tanggapan dengan kalimat santun dan spesifik."
     ],
     asesmen: "Formatif: observasi partisipasi diskusi dan draf paragraf tentang {topik}. Sumatif: teks tulis utuh tentang {topik} beserta rubrik penilaian."
@@ -31,7 +31,7 @@ const SUBJECTS_ID = {
       "Siswa mengamati masalah kontekstual tentang {topik}, lalu menuliskan apa yang diketahui dan apa yang ditanyakan.",
       "Siswa bekerja berpasangan memodelkan masalah {topik} ke dalam bentuk matematika dan menyelesaikan dengan dua cara berbeda.",
       "Siswa mempresentasikan strategi penyelesaian {topik}; kelas membandingkan cara yang paling efisien dan alasannya.",
-      "Siswa mengerjakan latihan bertingkat tentang {topik} (mudah – sedang – menantang) dan memeriksa jawabannya dengan teman sebangku."
+      "Siswa mengerjakan latihan bertingkat tentang {topik} (mudah, sedang, menantang) dan memeriksa jawabannya dengan teman sebangku."
     ],
     asesmen: "Formatif: kuis singkat dan observasi proses pemecahan masalah {topik}. Sumatif: tes tertulis berisi soal penerapan {topik} dalam konteks nyata."
   },
@@ -146,7 +146,7 @@ const SUBJECTS_EN = {
     inti: [
       "Students read a sample text about {topik} and identify the main idea and supporting details in each paragraph.",
       "Students discuss in groups: compare two texts about {topik} and judge which is more effective, with reasons.",
-      "Students outline a piece about {topik} (opening – body – closing), then develop one paragraph with a clear topic sentence.",
+      "Students outline a piece about {topik} (opening, body, closing), then develop one paragraph with a clear topic sentence.",
       "Students present their writing about {topik}; classmates respond with specific, respectful feedback."
     ],
     asesmen: "Formative: observation of discussion participation and paragraph drafts about {topik}. Summative: a complete written text about {topik} with a scoring rubric."
@@ -161,7 +161,7 @@ const SUBJECTS_EN = {
       "Students examine a real-world problem about {topik}, then write down what is known and what is asked.",
       "Students work in pairs to model the {topik} problem mathematically and solve it in two different ways.",
       "Students present their solution strategy for {topik}; the class compares which way is most efficient and why.",
-      "Students work through tiered practice on {topik} (easy – medium – challenging) and check answers with a partner."
+      "Students work through tiered practice on {topik} (easy, medium, challenging) and check answers with a partner."
     ],
     asesmen: "Formative: short quiz and observation of problem-solving on {topik}. Summative: written test with applied {topik} problems in real contexts."
   },
@@ -284,11 +284,11 @@ const DOC = {
   id: {
     title: "MODUL AJAR", a: "A. Identitas", b: "B. Capaian Pembelajaran (CP)", c: "C. Tujuan Pembelajaran (TP)",
     d: "D. Alur Tujuan Pembelajaran (ATP)", e: "E. Profil Pelajar Pancasila", f: "F. Model & Metode Pembelajaran",
-    g: "G. Langkah-Langkah Pembelajaran", h: "H. Asesmen", i: "I. Lampiran 1 — LKPD", j: "J. Lampiran 2 — Soal & Kunci Jawaban",
+    g: "G. Langkah-Langkah Pembelajaran", h: "H. Asesmen", i: "I. Lampiran 1: LKPD", j: "J. Lampiran 2: Soal & Kunci Jawaban",
     k: "K. Refleksi", media: "Media & Sumber Belajar:", steps: ["Pendahuluan", "Kegiatan Inti", "Penutup"],
     diag: "Asesmen Diagnostik (awal pembelajaran):", rubrik: "Rubrik Penilaian",
-    rubrikHead: ["Aspek", "1 — Belum Berkembang", "2 — Mulai Berkembang", "3 — Berkembang Sesuai Harapan", "4 — Sangat Berkembang"],
-    foot: "Dibuat dengan RPP AI — draf otomatis, guru meninjau dan menyesuaikan sebelum digunakan.",
+    rubrikHead: ["Aspek", "1. Belum Berkembang", "2. Mulai Berkembang", "3. Berkembang Sesuai Harapan", "4. Sangat Berkembang"],
+    foot: "Dibuat dengan RPP AI. Draf otomatis, guru meninjau dan menyesuaikan sebelum digunakan.",
     refGuru: "Refleksi Guru:", refGuruText: "Apa yang berjalan baik dalam pembelajaran hari ini? Bagian mana yang perlu diperbaiki pada pertemuan berikutnya?",
     refSiswa: "Refleksi Siswa:", refSiswaText: "Apa satu hal baru yang kamu pelajari tentang {topik} hari ini? Apa yang masih membuatmu penasaran?",
     kunci: "Kunci:",
@@ -297,11 +297,11 @@ const DOC = {
   en: {
     title: "LESSON PLAN", a: "A. Lesson Information", b: "B. Learning Standards", c: "C. Learning Objectives",
     d: "D. Learning Sequence", e: "E. Learner Profile", f: "F. Model & Methods",
-    g: "G. Lesson Procedure", h: "H. Assessment", i: "I. Appendix 1 — Worksheet", j: "J. Appendix 2 — Quiz & Answer Key",
+    g: "G. Lesson Procedure", h: "H. Assessment", i: "I. Appendix 1: Worksheet", j: "J. Appendix 2: Quiz & Answer Key",
     k: "K. Reflection", media: "Media & Resources:", steps: ["Opening", "Main Activities", "Closing"],
     diag: "Diagnostic Assessment (start of lesson):", rubrik: "Scoring Rubric",
-    rubrikHead: ["Aspect", "1 — Beginning", "2 — Developing", "3 — Proficient", "4 — Advanced"],
-    foot: "Created with RPP AI — an automatic draft; the teacher reviews and adapts it before use.",
+    rubrikHead: ["Aspect", "1. Beginning", "2. Developing", "3. Proficient", "4. Advanced"],
+    foot: "Created with RPP AI. An automatic draft; the teacher reviews and adapts it before use.",
     refGuru: "Teacher Reflection:", refGuruText: "What went well in today's lesson? What should be improved next time?",
     refSiswa: "Student Reflection:", refSiswaText: "What is one new thing you learned about {topik} today? What are you still curious about?",
     kunci: "Answer:",
@@ -314,75 +314,75 @@ const ID_LABEL_EN = { "Nama Sekolah": "School", "Mata Pelajaran": "Subject", "Ke
 const UI = {
   id: {
     hero: "RPP selesai sebelum kopi Anda dingin.",
-    heroSub: "Ketik mata pelajaran, kelas, dan topik — Modul Ajar lengkap tersusun dalam hitungan detik.",
+    heroSub: "Ketik mata pelajaran, kelas, dan topik. Modul Ajar lengkap tersusun dalam hitungan detik.",
     tagline: "Modul Ajar Kurikulum Merdeka, langsung jadi tanpa ribet",
-    heroNote: "Gratis, tanpa daftar — hasilnya bisa langsung diedit, disimpan, dan dicetak.",
+    heroNote: "Gratis, tanpa daftar. Hasilnya bisa langsung diedit, disimpan, dan dicetak.",
     infoTitle: "Deskripsi dan Penggunaan RPP AI",
-    infoDesc1: "RPP AI adalah aplikasi web gratis yang membantu guru menyusun Modul Ajar Kurikulum Merdeka dalam hitungan detik. Guru cukup memilih mata pelajaran dan kelas, lalu mengetik topik yang mau diajarkan — aplikasi akan menyusun dokumen lengkap yang terdiri dari identitas pembelajaran, Capaian Pembelajaran (CP), Tujuan Pembelajaran (TP), Alur Tujuan Pembelajaran (ATP), Profil Pelajar Pancasila, model dan metode pembelajaran, media dan sumber belajar, langkah-langkah pembelajaran (Pendahuluan, Kegiatan Inti, dan Penutup) beserta pembagian waktunya, asesmen diagnostik, formatif, dan sumatif, rubrik penilaian empat level, Lembar Kerja Peserta Didik (LKPD), serta soal dan kunci jawaban.",
+    infoDesc1: "RPP AI adalah aplikasi web gratis yang membantu guru menyusun Modul Ajar Kurikulum Merdeka dalam hitungan detik. Guru cukup memilih mata pelajaran dan kelas, lalu mengetik topik yang mau diajarkan. Aplikasi akan menyusun dokumen lengkap yang terdiri dari identitas pembelajaran, Capaian Pembelajaran (CP), Tujuan Pembelajaran (TP), Alur Tujuan Pembelajaran (ATP), Profil Pelajar Pancasila, model dan metode pembelajaran, media dan sumber belajar, langkah-langkah pembelajaran (Pendahuluan, Kegiatan Inti, dan Penutup) beserta pembagian waktunya, asesmen diagnostik, formatif, dan sumatif, rubrik penilaian empat level, Lembar Kerja Peserta Didik (LKPD), serta soal dan kunci jawaban.",
     infoDesc2: "Semua dokumen yang dihasilkan adalah draf otomatis yang disusun dari basis pengetahuan terstruktur Kurikulum Merdeka, tanpa perlu kunci API atau pendaftaran akun. Setiap bagian hasil bisa diklik dan diedit langsung di halaman, sehingga guru dapat menyesuaikan isinya dengan kondisi kelas, karakteristik siswa, dan kebijakan sekolah masing-masing. RPP AI juga tersedia dalam dua bahasa: mode Indonesia untuk Modul Ajar Kurikulum Merdeka, dan mode Global (English) untuk lesson plan berbahasa Inggris. Hasil yang disimpan hanya tersimpan di peramban Anda sendiri dan tidak dikirim ke server mana pun.",
     infoStepsTitle: "Cara Penggunaan",
     infoS1: "Pilih bahasa terlebih dahulu: tekan tombol 🌐 untuk beralih antara Indonesia (Kurikulum Merdeka) dan Global (English). Tekan tombol 🌙 untuk mengganti tampilan gelap atau terang.",
-    infoS2: "Isi formulir: pilih mata pelajaran, kelas (1–12), ketik topik atau materi yang mau diajarkan, atur jumlah Jam Pelajaran (JP) dan semester, lalu isi nama guru dan sekolah bila perlu.",
-    infoS3: "Tekan tombol “Buatkan RPP-nya”. Dokumen Modul Ajar lengkap akan langsung tersusun di bawah formulir — periksa setiap bagiannya dari atas ke bawah.",
+    infoS2: "Isi formulir: pilih mata pelajaran, kelas (1-12), ketik topik atau materi yang mau diajarkan, atur jumlah Jam Pelajaran (JP) dan semester, lalu isi nama guru dan sekolah bila perlu.",
+    infoS3: "Tekan tombol “Buatkan RPP-nya”. Dokumen Modul Ajar lengkap akan langsung tersusun di bawah formulir. Periksa setiap bagiannya dari atas ke bawah.",
     infoS4: "Edit bila perlu: klik teks mana pun di dalam dokumen untuk mengubahnya langsung, misalnya menyesuaikan langkah kegiatan atau soal dengan kondisi kelas Anda.",
     infoS5: "Simpan hasilnya: tekan “Simpan” untuk menyimpan ke riwayat di peramban, “Salin” untuk menyalin seluruh dokumen, “Unduh (.md)” untuk mengunduh sebagai berkas teks, atau “Cetak / PDF” untuk mencetak. RPP yang tersimpan bisa dibuka lagi kapan saja dari bagian “RPP tersimpan”.",
-    infoNote: "Penting: dokumen yang dihasilkan adalah draf otomatis. Guru wajib meninjau dan menyesuaikannya sebelum digunakan mengajar, karena hanya guru yang memahami kondisi nyata kelasnya. RPP AI tidak menggantikan pertimbangan profesional guru — ia hanya mempercepat pekerjaan administrasi agar guru punya lebih banyak waktu untuk mengajar.",
+    infoNote: "Penting: dokumen yang dihasilkan adalah draf otomatis. Guru wajib meninjau dan menyesuaikannya sebelum digunakan mengajar, karena hanya guru yang memahami kondisi nyata kelasnya. RPP AI tidak menggantikan pertimbangan profesional guru. Ia hanya mempercepat pekerjaan administrasi agar guru punya lebih banyak waktu untuk mengajar.",
     subject: "Mata Pelajaran", grade: "Kelas", topic: "Topik / Materi", topicPh: "misal: Teks Deskripsi",
     time: "Alokasi Waktu", semester: "Semester", teacher: "Nama Guru (opsional)", teacherPh: "misal: Ikbal Septian, S.Pd.",
     school: "Nama Sekolah (opsional)", schoolPh: "misal: SMP Negeri 1 Baturaja",
-    gen: "Buatkan RPP-nya", sample: "Coba contoh", hint: "Semua bagian hasil bisa diedit langsung — klik teksnya, lalu ubah.",
+    gen: "Buatkan RPP-nya", sample: "Coba contoh", hint: "Semua bagian hasil bisa diedit langsung. Klik teksnya, lalu ubah.",
     save: "Simpan", copy: "Salin", dl: "Unduh (.md)", print: "Cetak / PDF",
     exportTitle: "Pratinjau & Ekspor Dokumen",
     exportSub: "Ini tampilan Modul Ajar seperti yang akan disalin, diunduh, atau dicetak. Periksa dulu, lalu pilih salah satu.",
     exportClose: "Tutup",
-    exportCopied: "Disalin ✓ — tempel di mana saja (Ctrl+V).",
+    exportCopied: "Disalin ✓. Tempel di mana saja (Ctrl+V).",
     exportDownloaded: "File .md terunduh ✓",
-    exportPrintHint: "Jendela cetak dibuka — pilih “Save as PDF” untuk menyimpan sebagai PDF.",
-    note: "Draf otomatis — periksa dan sesuaikan sebelum dipakai mengajar.",
+    exportPrintHint: "Jendela cetak dibuka. Pilih “Save as PDF” untuk menyimpan sebagai PDF.",
+    note: "Draf otomatis. Periksa dan sesuaikan sebelum dipakai mengajar.",
     how: "Cara kerja", howSub: "Tiga langkah dari topik ke dokumen siap pakai.",
     hist: "RPP tersimpan", histSub: "Tersimpan di peramban Anda (localStorage).",
     emptyHist: "Belum ada RPP tersimpan. Buat satu, lalu tekan \"Simpan\".",
     sem1: "Ganjil", sem2: "Genap", jp: "JP",
     step1t: "Isi kebutuhan", step1x: "Pilih mata pelajaran dan kelas, ketik topiknya. RPP AI memetakan fase dan Capaian Pembelajaran yang sesuai.",
     step2t: "Draf tersusun", step2x: "Modul Ajar lengkap tersusun: CP, TP, ATP, Profil Pelajar Pancasila, langkah pembelajaran, asesmen, rubrik, LKPD, soal + kunci.",
-    step3t: "Guru yang memutuskan", step3x: "Edit bagian mana pun langsung di halaman, simpan, salin, unduh, atau cetak ke PDF. AI menyusun draf — guru tetap pemegang kendali.",
-    footer: "— dibuat untuk SLAY HACKS 2026. Draf dihasilkan dari basis pengetahuan terstruktur Kurikulum Merdeka (tanpa API key); guru wajib meninjau dan menyesuaikan sebelum digunakan. Harga dan contoh bersifat demonstrasi."
+    step3t: "Guru yang memutuskan", step3x: "Edit bagian mana pun langsung di halaman, simpan, salin, unduh, atau cetak ke PDF. AI menyusun draf, guru tetap pemegang kendali.",
+    footer: "Dibuat untuk SLAY HACKS 2026. Draf dihasilkan dari basis pengetahuan terstruktur Kurikulum Merdeka (tanpa API key); guru wajib meninjau dan menyesuaikan sebelum digunakan. Harga dan contoh bersifat demonstrasi."
   },
   en: {
     hero: "A lesson plan before your coffee gets cold.",
-    heroSub: "Type the subject, grade, and topic — a complete lesson plan, ready in seconds.",
+    heroSub: "Type the subject, grade, and topic. A complete lesson plan, ready in seconds.",
     tagline: "Kurikulum Merdeka lesson plans, made easy",
-    heroNote: "Free, no sign-up — edit, save, and print right away.",
+    heroNote: "Free, no sign-up. Edit, save, and print right away.",
     infoTitle: "RPP AI Description and Usage",
-    infoDesc1: "RPP AI is a free web app that helps teachers draft a complete Kurikulum Merdeka teaching module (Modul Ajar) in seconds. The teacher only needs to pick a subject and grade, then type the topic to be taught — the app then assembles a full document containing the lesson identity, Learning Outcomes (CP), Learning Objectives (TP), Learning Objective Sequence (ATP), Pancasila Student Profile, teaching model and methods, media and learning resources, step-by-step lesson procedures (Opening, Main Activities, and Closing) with time allocations, diagnostic, formative, and summative assessments, a four-level scoring rubric, a Student Worksheet (LKPD), and a quiz with an answer key.",
+    infoDesc1: "RPP AI is a free web app that helps teachers draft a complete Kurikulum Merdeka teaching module (Modul Ajar) in seconds. The teacher only needs to pick a subject and grade, then type the topic to be taught. The app then assembles a full document containing the lesson identity, Learning Outcomes (CP), Learning Objectives (TP), Learning Objective Sequence (ATP), Pancasila Student Profile, teaching model and methods, media and learning resources, step-by-step lesson procedures (Opening, Main Activities, and Closing) with time allocations, diagnostic, formative, and summative assessments, a four-level scoring rubric, a Student Worksheet (LKPD), and a quiz with an answer key.",
     infoDesc2: "Every generated document is an automatic draft built from a structured Kurikulum Merdeka knowledge base, with no API key or account registration required. Each section of the result can be clicked and edited right on the page, so teachers can adapt the content to their classroom conditions, their students' characteristics, and their school's policies. RPP AI is also available in two languages: Indonesian mode for Kurikulum Merdeka teaching modules, and Global (English) mode for English lesson plans. Anything you save is stored only in your own browser and is never sent to any server.",
     infoStepsTitle: "How to Use",
     infoS1: "First, choose your language: press the 🌐 button to switch between Indonesia (Kurikulum Merdeka) and Global (English). Press the 🌙 button to switch between dark and light appearance.",
-    infoS2: "Fill in the form: pick the subject and grade (1–12), type the topic or material you want to teach, set the number of periods and the semester, then fill in the teacher and school names if needed.",
-    infoS3: "Press the “Generate My Lesson Plan” button. The complete lesson plan will appear right below the form — read through every section from top to bottom.",
+    infoS2: "Fill in the form: pick the subject and grade (1-12), type the topic or material you want to teach, set the number of periods and the semester, then fill in the teacher and school names if needed.",
+    infoS3: "Press the “Generate My Lesson Plan” button. The complete lesson plan will appear right below the form. Read through every section from top to bottom.",
     infoS4: "Edit if needed: click any text inside the document to change it directly, for example to adapt an activity or a question to your classroom.",
     infoS5: "Save your result: press “Save” to keep it in your browser history, “Copy” to copy the whole document, “Download (.md)” to download it as a text file, or “Print / PDF” to print it. Saved plans can be reopened anytime from the “Saved lesson plans” section.",
-    infoNote: "Important: the generated document is an automatic draft. Teachers must review and adapt it before using it in class, because only the teacher truly understands their classroom. RPP AI does not replace a teacher's professional judgment — it only speeds up administrative work so teachers have more time to teach.",
+    infoNote: "Important: the generated document is an automatic draft. Teachers must review and adapt it before using it in class, because only the teacher truly understands their classroom. RPP AI does not replace a teacher's professional judgment. It only speeds up administrative work so teachers have more time to teach.",
     subject: "Subject", grade: "Grade", topic: "Topic", topicPh: "e.g. Descriptive Text",
     time: "Time Allocation", semester: "Semester", teacher: "Teacher Name (optional)", teacherPh: "e.g. Ikbal Septian, M.Pd.",
     school: "School Name (optional)", schoolPh: "e.g. Baturaja Junior High School",
-    gen: "Generate My Lesson Plan", sample: "Try an example", hint: "Every section of the result is editable — click the text and change it.",
+    gen: "Generate My Lesson Plan", sample: "Try an example", hint: "Every section of the result is editable. Click the text and change it.",
     save: "Save", copy: "Copy", dl: "Download (.md)", print: "Print / PDF",
     exportTitle: "Preview & Export Document",
     exportSub: "This is how the lesson plan will look when copied, downloaded, or printed. Check it first, then pick one.",
     exportClose: "Close",
-    exportCopied: "Copied ✓ — paste it anywhere (Ctrl+V).",
+    exportCopied: "Copied ✓. Paste it anywhere (Ctrl+V).",
     exportDownloaded: "The .md file downloaded ✓",
-    exportPrintHint: "The print window opened — choose “Save as PDF” to save it as a PDF.",
-    note: "Automatic draft — review and adapt before teaching.",
+    exportPrintHint: "The print window opened. Choose “Save as PDF” to save it as a PDF.",
+    note: "Automatic draft. Review and adapt before teaching.",
     how: "How it works", howSub: "Three steps from topic to ready document.",
     hist: "Saved lesson plans", histSub: "Saved in your browser (localStorage).",
     emptyHist: "No saved plans yet. Create one, then press \"Save\".",
     sem1: "Semester 1", sem2: "Semester 2", jp: "period",
     step1t: "Fill in the need", step1x: "Pick the subject and grade, type the topic. RPP AI maps the stage and the matching learning standards.",
     step2t: "Draft assembled", step2x: "A complete lesson plan: standards, objectives, sequence, learner profile, procedure, assessment, rubric, worksheet, quiz + key.",
-    step3t: "Teacher decides", step3x: "Edit any section right on the page, save, copy, download, or print to PDF. AI drafts — the teacher stays in charge.",
-    footer: "— built for SLAY HACKS 2026. Drafts come from a structured curriculum knowledge base (no API key); teachers must review and adapt before use. Prices and examples are for demonstration."
+    step3t: "Teacher decides", step3x: "Edit any section right on the page, save, copy, download, or print to PDF. AI drafts, the teacher stays in charge.",
+    footer: "Built for SLAY HACKS 2026. Drafts come from a structured curriculum knowledge base (no API key); teachers must review and adapt before use. Prices and examples are for demonstration."
   }
 };
 
@@ -402,7 +402,7 @@ const PPP = ["Beriman, bertakwa kepada Tuhan YME, dan berakhlak mulia", "Berkebi
 const pick = (arr, seed) => arr[Math.abs(seed) % arr.length];
 const hash = s => { let h = 0; for (let i = 0; i < s.length; i++) h = (Math.imul(h, 31) + s.charCodeAt(i)) | 0; return h; };
 
-const PHASE_NAME_EN = { A: "Stage A (Grades 1–2)", B: "Stage B (Grades 3–4)", C: "Stage C (Grades 5–6)", D: "Stage D (Grades 7–9)", E: "Stage E (Grade 10)", F: "Stage F (Grades 11–12)" };
+const PHASE_NAME_EN = { A: "Stage A (Grades 1-2)", B: "Stage B (Grades 3-4)", C: "Stage C (Grades 5-6)", D: "Stage D (Grades 7-9)", E: "Stage E (Grade 10)", F: "Stage F (Grades 11-12)" };
 
 function generateRPP(input, mode) {
   mode = mode || "id";
@@ -430,20 +430,20 @@ function generateRPP(input, mode) {
     `Peserta didik mampu mengomunikasikan hasil belajar tentang ${topik} secara lisan dan/atau tertulis dengan percaya diri.`
   ];
   const atp = en ? [
-    `Meeting 1: Getting to know ${topik} — understanding the basic concept and examples.`,
-    `Meeting 2: Going deeper into ${topik} — practice and group discussion.`,
-    `Meeting 3: Applying ${topik} — completing a task/project and presenting the result.`
+    `Meeting 1: Getting to know ${topik}: understanding the basic concept and examples.`,
+    `Meeting 2: Going deeper into ${topik}: practice and group discussion.`,
+    `Meeting 3: Applying ${topik}: completing a task/project and presenting the result.`
   ] : [
-    `Pertemuan 1: Mengenal ${topik} — memahami konsep dasar dan contohnya.`,
-    `Pertemuan 2: Mendalami ${topik} — berlatih dan berdiskusi dalam kelompok.`,
-    `Pertemuan 3: Menerapkan ${topik} — mengerjakan tugas/proyek dan mempresentasikan hasilnya.`
+    `Pertemuan 1: Mengenal ${topik}: memahami konsep dasar dan contohnya.`,
+    `Pertemuan 2: Mendalami ${topik}: berlatih dan berdiskusi dalam kelompok.`,
+    `Pertemuan 3: Menerapkan ${topik}: mengerjakan tugas/proyek dan mempresentasikan hasilnya.`
   ];
   const model = en
-    ? "Problem Based Learning with a differentiated approach — content, process, and product adapted to students' readiness."
-    : "Pembelajaran Berbasis Masalah (Problem Based Learning) dengan pendekatan berdiferensiasi — konten, proses, dan produk disesuaikan dengan kesiapan belajar siswa.";
+    ? "Problem Based Learning with a differentiated approach: content, process, and product adapted to students' readiness."
+    : "Pembelajaran Berbasis Masalah (Problem Based Learning) dengan pendekatan berdiferensiasi: konten, proses, dan produk disesuaikan dengan kesiapan belajar siswa.";
   const media = en
-    ? ["Whiteboard / projector", "Student Worksheet — see Appendix", "Sample text/picture/video about " + topik, subject + " textbook, grade " + kelas]
-    : ["Papan tulis / proyektor", "Lembar Kerja Peserta Didik (LKPD) — lihat Lampiran", "Contoh teks/gambar/video tentang " + topik, "Buku paket " + subject + " kelas " + kelas];
+    ? ["Whiteboard / projector", "Student Worksheet, see Appendix", "Sample text/picture/video about " + topik, subject + " textbook, grade " + kelas]
+    : ["Papan tulis / proyektor", "Lembar Kerja Peserta Didik (LKPD), lihat Lampiran", "Contoh teks/gambar/video tentang " + topik, "Buku paket " + subject + " kelas " + kelas];
   const diagnostik = en ? [
     `What do you already know about ${topik}?`,
     `Have you ever come across ${topik} in everyday life? Tell us about it.`,
@@ -517,7 +517,7 @@ function renderRPP(rpp) {
   const soalHtml = rpp.soal.map((s, i) => `
     <div class="soal"><p><strong>${i + 1}. ${esc(s.q)}</strong></p>
     <ol type="a">${s.opts.map((o, j) => `<li${j === s.key ? ' class="key"' : ""}>${esc(o)}</li>`).join("")}</ol>
-    <p class="kunci">${d.kunci} ${"abcd"[s.key]} — ${esc(s.opts[s.key])}</p></div>`).join("");
+    <p class="kunci">${d.kunci} ${"abcd"[s.key]}. ${esc(s.opts[s.key])}</p></div>`).join("");
   const headSub = en
     ? `Grade ${esc(m.kelas)} / ${esc(PHASE_NAME_EN[m.fase])} · Semester ${esc(m.semester)} · ${esc(m.jp)} periods`
     : `Kelas ${esc(m.kelas)} / ${esc(PHASE_NAME[m.fase])} · Semester ${esc(m.semester)} · ${esc(m.jp)} JP`;
@@ -532,7 +532,7 @@ function renderRPP(rpp) {
   <div class="doc" id="doc">
     <div class="doc-head" contenteditable="true">
       <h2>${d.title}</h2>
-      <p><strong>${esc(m.subject)} — ${esc(m.topik)}</strong><br>${headSub}</p>
+      <p><strong>${esc(m.subject)}: ${esc(m.topik)}</strong><br>${headSub}</p>
     </div>
     <section><h3>${d.a}</h3><table class="identitas">${rows}</table></section>
     <section contenteditable="true"><h3>${d.b}</h3><p>${esc(rpp.cp)}</p></section>
@@ -632,7 +632,7 @@ function saveCurrent() {
 }
 function docToMarkdown() {
   const doc = $("doc");
-  let md = `# MODUL AJAR\n\n## ${currentInput.subject} — ${currentInput.topik}\nKelas ${currentInput.kelas} · Semester ${currentInput.semester} · ${currentInput.jp} JP\n\n`;
+  let md = `# MODUL AJAR\n\n## ${currentInput.subject}: ${currentInput.topik}\nKelas ${currentInput.kelas} · Semester ${currentInput.semester} · ${currentInput.jp} JP\n\n`;
   doc.querySelectorAll("section").forEach(s => {
     const h = s.querySelector("h3");
     md += `## ${h ? h.textContent : ""}\n\n`;

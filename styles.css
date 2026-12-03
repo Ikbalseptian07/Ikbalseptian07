@@ -69,7 +69,7 @@ header { background:var(--card); border-bottom:1px solid var(--line); }
 .doc section { margin-bottom:22px; }
 .doc h3 { font-size:17px; margin:0 0 8px; }
 .doc p { margin:6px 0; }
-.doc section p, .doc section li { text-align:justify; }
+.doc section p, .doc section li { text-align:justify; hyphens:auto; text-justify:inter-word; }
 .doc ol, .doc ul { margin:6px 0; padding-left:22px; }
 .doc li { margin-bottom:4px; }
 .doc table { border-collapse:collapse; width:100%; font-size:14px; margin:8px 0; font-family:"Times New Roman",Times,Georgia,serif; }
@@ -133,4 +133,6 @@ footer { border-top:1px solid var(--line); margin-top:44px; padding:22px 0 36px;
   .form-grid { grid-template-columns:1fr; }
   .hero h1 { font-size:28px; }
   .doc { padding:24px 20px; }
+  .doc section p, .doc section li { text-align:left; }
+  .doc .sign { font-size:14px; gap:8px; }
 }

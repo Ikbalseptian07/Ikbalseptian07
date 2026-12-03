@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>RPP AI — Generator Modul Ajar Kurikulum Merdeka</title>
-<meta name="description" content="RPP AI: ketik mata pelajaran, kelas, dan topik — dapatkan Modul Ajar Kurikulum Merdeka lengkap (CP, TP, ATP, langkah pembelajaran, asesmen, rubrik, LKPD, soal + kunci) yang siap diedit guru.">
+<title>RPP AI: Generator Modul Ajar Kurikulum Merdeka</title>
+<meta name="description" content="RPP AI: ketik mata pelajaran, kelas, dan topik untuk mendapatkan Modul Ajar Kurikulum Merdeka lengkap (CP, TP, ATP, langkah pembelajaran, asesmen, rubrik, LKPD, soal + kunci) yang siap diedit guru.">
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -21,8 +21,8 @@
   <span class="spark s1"></span><span class="spark s2"></span>
   <div class="wrap">
     <h1 data-i18n="hero">RPP selesai sebelum kopi Anda dingin.</h1>
-    <p data-i18n="heroSub">Ketik mata pelajaran, kelas, dan topik — Modul Ajar lengkap tersusun dalam hitungan detik.</p>
-    <p class="hero-note" data-i18n="heroNote">Gratis, tanpa daftar — hasilnya bisa langsung diedit, disimpan, dan dicetak.</p>
+    <p data-i18n="heroSub">Ketik mata pelajaran, kelas, dan topik. Modul Ajar lengkap tersusun dalam hitungan detik.</p>
+    <p class="hero-note" data-i18n="heroNote">Gratis, tanpa daftar. Hasilnya bisa langsung diedit, disimpan, dan dicetak.</p>
   </div>
 </div>
 
@@ -77,7 +77,7 @@
     <div class="form-actions">
       <button id="genBtn" class="btn btn-primary" data-i18n="gen">Buatkan RPP-nya</button>
       <button id="sampleBtn" class="btn btn-ghost" data-i18n="sample">Coba contoh</button>
-      <span class="hint" data-i18n="hint">Semua bagian hasil bisa diedit langsung — klik teksnya, lalu ubah.</span>
+      <span class="hint" data-i18n="hint">Semua bagian hasil bisa diedit langsung. Klik teksnya, lalu ubah.</span>
     </div>
   </div>
 
@@ -86,7 +86,7 @@
     <button id="copyBtn" class="btn btn-ghost" data-i18n="copy">Salin</button>
     <button id="dlBtn" class="btn btn-ghost" data-i18n="dl">Unduh (.md)</button>
     <button id="printBtn" class="btn btn-ghost" data-i18n="print">Cetak / PDF</button>
-    <span class="note" data-i18n="note">Draf otomatis — periksa dan sesuaikan sebelum dipakai mengajar.</span>
+    <span class="note" data-i18n="note">Draf otomatis. Periksa dan sesuaikan sebelum dipakai mengajar.</span>
   </div>
 
   <div id="output"></div>
@@ -97,7 +97,7 @@
     <div class="how">
       <div class="step"><div class="num">1</div><h3 data-i18n="step1t">Isi kebutuhan</h3><p data-i18n="step1x">Pilih mata pelajaran dan kelas, ketik topiknya. RPP AI memetakan fase dan Capaian Pembelajaran yang sesuai.</p></div>
       <div class="step"><div class="num">2</div><h3 data-i18n="step2t">Draf tersusun</h3><p data-i18n="step2x">Modul Ajar lengkap tersusun: CP, TP, ATP, Profil Pelajar Pancasila, langkah pembelajaran, asesmen, rubrik, LKPD, soal + kunci.</p></div>
-      <div class="step"><div class="num">3</div><h3 data-i18n="step3t">Guru yang memutuskan</h3><p data-i18n="step3x">Edit bagian mana pun langsung di halaman, simpan, salin, unduh, atau cetak ke PDF. AI menyusun draf — guru tetap pemegang kendali.</p></div>
+      <div class="step"><div class="num">3</div><h3 data-i18n="step3t">Guru yang memutuskan</h3><p data-i18n="step3x">Edit bagian mana pun langsung di halaman, simpan, salin, unduh, atau cetak ke PDF. AI menyusun draf, guru tetap pemegang kendali.</p></div>
     </div>
   </section>
 
@@ -110,7 +110,7 @@
 
 <footer>
   <div class="wrap">
-    <strong>RPP AI</strong> <span data-i18n="footer">— dibuat untuk SLAY HACKS 2026. Draf dihasilkan dari basis pengetahuan terstruktur Kurikulum Merdeka (tanpa API key); guru wajib meninjau dan menyesuaikan sebelum digunakan. Harga dan contoh bersifat demonstrasi.</span>
+    <strong>RPP AI</strong> <span data-i18n="footer">Dibuat untuk SLAY HACKS 2026. Draf dihasilkan dari basis pengetahuan terstruktur Kurikulum Merdeka (tanpa API key); guru wajib meninjau dan menyesuaikan sebelum digunakan. Harga dan contoh bersifat demonstrasi.</span>
   </div>
 </footer>
 
@@ -118,17 +118,17 @@
   <div class="modal" role="dialog" aria-modal="true" aria-labelledby="infoTitle">
     <button class="modal-close" id="infoClose" type="button" aria-label="Tutup">✕</button>
     <h2 id="infoTitle" data-i18n="infoTitle">Deskripsi dan Penggunaan RPP AI</h2>
-    <p class="modal-desc" data-i18n="infoDesc1">RPP AI adalah aplikasi web gratis yang membantu guru menyusun Modul Ajar Kurikulum Merdeka dalam hitungan detik. Guru cukup memilih mata pelajaran dan kelas, lalu mengetik topik yang mau diajarkan — aplikasi akan menyusun dokumen lengkap yang terdiri dari identitas pembelajaran, Capaian Pembelajaran (CP), Tujuan Pembelajaran (TP), Alur Tujuan Pembelajaran (ATP), Profil Pelajar Pancasila, model dan metode pembelajaran, media dan sumber belajar, langkah-langkah pembelajaran (Pendahuluan, Kegiatan Inti, dan Penutup) beserta pembagian waktunya, asesmen diagnostik, formatif, dan sumatif, rubrik penilaian empat level, Lembar Kerja Peserta Didik (LKPD), serta soal dan kunci jawaban.</p>
+    <p class="modal-desc" data-i18n="infoDesc1">RPP AI adalah aplikasi web gratis yang membantu guru menyusun Modul Ajar Kurikulum Merdeka dalam hitungan detik. Guru cukup memilih mata pelajaran dan kelas, lalu mengetik topik yang mau diajarkan. Aplikasi akan menyusun dokumen lengkap yang terdiri dari identitas pembelajaran, Capaian Pembelajaran (CP), Tujuan Pembelajaran (TP), Alur Tujuan Pembelajaran (ATP), Profil Pelajar Pancasila, model dan metode pembelajaran, media dan sumber belajar, langkah-langkah pembelajaran (Pendahuluan, Kegiatan Inti, dan Penutup) beserta pembagian waktunya, asesmen diagnostik, formatif, dan sumatif, rubrik penilaian empat level, Lembar Kerja Peserta Didik (LKPD), serta soal dan kunci jawaban.</p>
     <p class="modal-desc" data-i18n="infoDesc2">Semua dokumen yang dihasilkan adalah draf otomatis yang disusun dari basis pengetahuan terstruktur Kurikulum Merdeka, tanpa perlu kunci API atau pendaftaran akun. Setiap bagian hasil bisa diklik dan diedit langsung di halaman, sehingga guru dapat menyesuaikan isinya dengan kondisi kelas, karakteristik siswa, dan kebijakan sekolah masing-masing. RPP AI juga tersedia dalam dua bahasa: mode Indonesia untuk Modul Ajar Kurikulum Merdeka, dan mode Global (English) untuk lesson plan berbahasa Inggris. Hasil yang disimpan hanya tersimpan di peramban Anda sendiri dan tidak dikirim ke server mana pun.</p>
     <h3 data-i18n="infoStepsTitle">Cara Penggunaan</h3>
     <ol>
       <li data-i18n="infoS1">Pilih bahasa terlebih dahulu: tekan tombol 🌐 untuk beralih antara Indonesia (Kurikulum Merdeka) dan Global (English). Tekan tombol 🌙 untuk mengganti tampilan gelap atau terang.</li>
-      <li data-i18n="infoS2">Isi formulir: pilih mata pelajaran, kelas (1–12), ketik topik atau materi yang mau diajarkan, atur jumlah Jam Pelajaran (JP) dan semester, lalu isi nama guru dan sekolah bila perlu.</li>
-      <li data-i18n="infoS3">Tekan tombol “Buatkan RPP-nya”. Dokumen Modul Ajar lengkap akan langsung tersusun di bawah formulir — periksa setiap bagiannya dari atas ke bawah.</li>
+      <li data-i18n="infoS2">Isi formulir: pilih mata pelajaran, kelas (1-12), ketik topik atau materi yang mau diajarkan, atur jumlah Jam Pelajaran (JP) dan semester, lalu isi nama guru dan sekolah bila perlu.</li>
+      <li data-i18n="infoS3">Tekan tombol “Buatkan RPP-nya”. Dokumen Modul Ajar lengkap akan langsung tersusun di bawah formulir. Periksa setiap bagiannya dari atas ke bawah.</li>
       <li data-i18n="infoS4">Edit bila perlu: klik teks mana pun di dalam dokumen untuk mengubahnya langsung, misalnya menyesuaikan langkah kegiatan atau soal dengan kondisi kelas Anda.</li>
       <li data-i18n="infoS5">Simpan hasilnya: tekan “Simpan” untuk menyimpan ke riwayat di peramban, “Salin” untuk menyalin seluruh dokumen, “Unduh (.md)” untuk mengunduh sebagai berkas teks, atau “Cetak / PDF” untuk mencetak. RPP yang tersimpan bisa dibuka lagi kapan saja dari bagian “RPP tersimpan”.</li>
     </ol>
-    <p data-i18n="infoNote">Penting: dokumen yang dihasilkan adalah draf otomatis. Guru wajib meninjau dan menyesuaikannya sebelum digunakan mengajar, karena hanya guru yang memahami kondisi nyata kelasnya. RPP AI tidak menggantikan pertimbangan profesional guru — ia hanya mempercepat pekerjaan administrasi agar guru punya lebih banyak waktu untuk mengajar.</p>
+    <p data-i18n="infoNote">Penting: dokumen yang dihasilkan adalah draf otomatis. Guru wajib meninjau dan menyesuaikannya sebelum digunakan mengajar, karena hanya guru yang memahami kondisi nyata kelasnya. RPP AI tidak menggantikan pertimbangan profesional guru. Ia hanya mempercepat pekerjaan administrasi agar guru punya lebih banyak waktu untuk mengajar.</p>
   </div>
 </div>
 
