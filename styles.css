@@ -63,6 +63,21 @@ header { background:var(--card); border-bottom:1px solid var(--line); }
 .field input[aria-invalid="true"] { border-color:#dc2626; }
 body.modal-open { overflow:hidden; }
 
+/* respons instan: tidak ada jeda 300ms saat tap di iOS, ada umpan balik visual */
+button, .chip, .btn, .logo[role="button"] { touch-action:manipulation; }
+.btn, .chip, .logo[role="button"] { transition:background .15s ease, border-color .15s ease, color .15s ease, transform .08s ease; }
+.btn:active, .chip:active { transform:scale(.97); }
+.btn:disabled { opacity:.6; cursor:progress; }
+.logo[role="button"] { cursor:pointer; }
+.logo[role="button"]:hover { opacity:.85; }
+::selection { background:var(--brand); color:#fff; }
+/* dokumen baru muncul dengan lembut supaya klik terasa langsung dijawab */
+.doc { animation:docIn .18s ease-out; }
+@keyframes docIn { from { opacity:.35; transform:translateY(4px); } to { opacity:1; transform:none; } }
+@media (prefers-reduced-motion: reduce) { .btn, .chip { transition:none; } .doc { animation:none; } }
+/* toolbar menempel di desktop supaya tombol Simpan/Salin selalu terjangkau */
+@media (min-width:641px) { .toolbar { position:sticky; top:0; z-index:6; background:var(--bg); padding:10px 0; } }
+
 /* buttons */
 .btn { border:none; border-radius:9px; padding:11px 20px; font-size:15px; cursor:pointer; min-height:44px; display:inline-flex; align-items:center; justify-content:center; text-align:center; }
 .btn-primary { background:var(--brand); color:#fff; }
@@ -140,7 +155,7 @@ footer { border-top:1px solid var(--line); margin-top:44px; padding:22px 0 36px;
 @media print {
   header, .hero, .form-card, .toolbar, section.block, footer, .modal-backdrop { display:none !important; }
   body { background:#fff; }
-  .doc { border:none; padding:0; margin:0; max-width:none; box-shadow:none; }
+  .doc { border:none; padding:0; margin:0; max-width:none; box-shadow:none; animation:none; opacity:1; transform:none; }
   .doc section, .doc table, .doc .sign { page-break-inside:avoid; }
   .doc h3 { page-break-after:avoid; }
   .doc-foot { display:none !important; }

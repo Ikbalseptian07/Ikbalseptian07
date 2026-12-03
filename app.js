@@ -532,7 +532,7 @@ function generateRPP(input, mode) {
 
 /* ---------- rendering ---------- */
 const $ = id => document.getElementById(id);
-const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 
 function renderRPP(rpp, scroll = true) {
   const m = rpp.meta;
@@ -885,6 +885,19 @@ document.addEventListener("DOMContentLoaded", () => {
   $("infoModal").addEventListener("click", e => { if (e.target === $("infoModal")) closeModal("infoModal"); });
   document.addEventListener("keydown", e => { if (e.key === "Escape") { closeModal("infoModal"); closeModal("exportModal"); } });
   $("modeToggle").addEventListener("click", () => applyMode(mode === "id" ? "en" : "id"));
+  /* logo bukan hiasan: kembali ke formulir dan fokus ke kolom pertama */
+  const logo = $("logoBtn");
+  if (logo) {
+    const backToForm = () => {
+      const card = document.querySelector(".form-card");
+      if (card) card.scrollIntoView({ behavior: "smooth", block: "start" });
+      $("subject").focus({ preventScroll: true });
+    };
+    logo.addEventListener("click", backToForm);
+    logo.addEventListener("keydown", e => {
+      if (e.key === "Enter" || e.key === " ") { e.preventDefault(); backToForm(); }
+    });
+  }
   $("genBtn").addEventListener("click", doGenerate);
   $("topik").addEventListener("keydown", e => { if (e.key === "Enter") doGenerate(); });
   $("topik").addEventListener("input", clearTopicError);
