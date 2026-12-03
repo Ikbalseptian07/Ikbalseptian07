@@ -840,7 +840,7 @@ function setTheme(t) {
   if (b) b.textContent = t === "dark" ? "☀️" : "🌙";
 }
 
-const onReady = () => {
+document.addEventListener("DOMContentLoaded", () => {
   applyMode("id");
   try { setTheme(localStorage.getItem("rpp_theme") || "light"); } catch (e) { setTheme("light"); }
   $("themeBtn").addEventListener("click", () => setTheme(document.documentElement.dataset.theme === "dark" ? "light" : "dark"));
@@ -872,7 +872,4 @@ const onReady = () => {
     }
     doGenerate();
   });
-};
-if (typeof document !== "undefined") document.addEventListener("DOMContentLoaded", onReady);
-/* dipakai oleh tests/generator.test.js (Node, tanpa DOM) */
-if (typeof module !== "undefined" && module.exports) module.exports = { generateRPP, semNum, PHASE_OF };
+});
