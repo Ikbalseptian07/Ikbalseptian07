@@ -219,6 +219,8 @@ footer { border-top:1px solid var(--line); margin-top:44px; padding:22px 0 36px;
   .hist-tools input { flex:1 1 100%; }
   .hist-tools .btn { flex:1 1 auto; }
   .draft-note .btn { flex:1 1 auto; }
+  .doc .country-note { font-size:12px; padding:9px 11px; }
+  .modal { padding:18px; max-height:88vh; }
 }
 
 /* lokalisasi: catatan bahasa + form RTL */
