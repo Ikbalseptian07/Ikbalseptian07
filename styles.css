@@ -72,9 +72,12 @@ button, .chip, .btn, .logo[role="button"] { touch-action:manipulation; }
 .logo[role="button"] { cursor:pointer; }
 .logo[role="button"]:hover { opacity:.85; }
 ::selection { background:var(--brand); color:#fff; }
-/* dokumen baru muncul dengan lembut supaya klik terasa langsung dijawab */
+/* dokumen baru muncul dengan lembut supaya klik terasa langsung dijawab.
+   HANYA transform (tanpa opacity): opacity pada ancestor + .tbl-wrap
+   (overflow-x:auto) bisa membuat lapisan tabel di iOS WebKit terjebak di
+   opacity awal animasi sehingga teks tabel tampak pudar. */
 .doc { animation:docIn .18s ease-out; }
-@keyframes docIn { from { opacity:.35; transform:translateY(4px); } to { opacity:1; transform:none; } }
+@keyframes docIn { from { transform:translateY(4px); } to { transform:none; } }
 @media (prefers-reduced-motion: reduce) { .btn, .chip { transition:none; } .doc { animation:none; } }
 /* toolbar menempel di desktop supaya tombol Simpan/Salin selalu terjangkau */
 @media (min-width:641px) { .toolbar { position:sticky; top:0; z-index:6; background:var(--bg); padding:10px 0; } }
@@ -90,8 +93,10 @@ button, .chip, .btn, .logo[role="button"] { touch-action:manipulation; }
 .toolbar { display:flex; gap:10px; flex-wrap:wrap; margin:28px 0 14px; align-items:center; }
 .toolbar .note { font-size:13px; color:var(--muted); }
 
-/* document - formal Modul Ajar look (A4 paper, serif) */
-.doc { background:#fff; color:#111827; border:1px solid #d1d5db; border-radius:4px; padding:48px 52px; max-width:820px; margin:0 auto; box-shadow:0 6px 24px rgba(0,0,0,.08); font-family:"Times New Roman",Times,Georgia,serif; font-size:16px; line-height:1.6; overflow-wrap:anywhere; }
+/* document - formal Modul Ajar look (A4 paper, serif).
+   Kertas selalu terang: color-scheme: light mencegah adaptasi mode gelap
+   iOS/WebKit di dalam kertas putih. */
+.doc { background:#fff; color:#111827; color-scheme:light; border:1px solid #d1d5db; border-radius:4px; padding:48px 52px; max-width:820px; margin:0 auto; box-shadow:0 6px 24px rgba(0,0,0,.08); font-family:"Times New Roman",Times,Georgia,serif; font-size:16px; line-height:1.6; overflow-wrap:anywhere; }
 .doc-head { text-align:center; border-bottom:3px double #111827; padding-bottom:14px; margin-bottom:20px; }
 .doc-head h2 { margin:0 0 6px; letter-spacing:.14em; font-size:24px; }
 .doc-head p { margin:0; text-align:center; }
@@ -102,7 +107,7 @@ button, .chip, .btn, .logo[role="button"] { touch-action:manipulation; }
 .doc ol, .doc ul { margin:6px 0; padding-left:22px; }
 .doc li { margin-bottom:4px; }
 .doc table { border-collapse:collapse; width:100%; font-size:14px; margin:8px 0; font-family:"Times New Roman",Times,Georgia,serif; }
-.doc th, .doc td { border:1px solid #6b7280; padding:7px 9px; text-align:left; vertical-align:top; }
+.doc th, .doc td { border:1px solid #6b7280; padding:7px 9px; text-align:left; vertical-align:top; color:#111827; }
 .doc th { background:#f3f4f6; }
 .doc .identitas td:first-child { width:170px; font-weight:600; }
 .doc .tbl-wrap { overflow-x:auto; -webkit-overflow-scrolling:touch; margin:8px 0; }
@@ -117,6 +122,16 @@ button, .chip, .btn, .logo[role="button"] { touch-action:manipulation; }
 .doc .sign > div { flex:1; text-align:center; }
 .doc .sign p { margin:4px 0; text-align:center; }
 .doc .sign .sign-name { font-weight:700; }
+/* catatan jujur di atas dokumen negara: format, standar, status verifikasi, bahasa draf */
+.doc .country-note { background:#eff6ff; border:1px solid #bfdbfe; border-radius:8px; padding:10px 14px; font-size:13px; color:#1e3a8a; font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; margin-bottom:18px; line-height:1.55; text-align:left; }
+/* dokumen Arab: kanan-ke-kiri; letter-spacing dimatikan agar huruf Arab tetap tersambung */
+.doc[dir="rtl"] { font-family:"Times New Roman","Traditional Arabic",Tahoma,serif; text-align:right; }
+.doc[dir="rtl"] .doc-head h2 { letter-spacing:0; }
+.doc[dir="rtl"] .doc-head p { text-align:center; }
+.doc[dir="rtl"] ol, .doc[dir="rtl"] ul { padding-left:0; padding-right:22px; }
+.doc[dir="rtl"] th, .doc[dir="rtl"] td { text-align:right; }
+.doc[dir="rtl"] .doc .identitas td:first-child { width:170px; }
+.doc[dir="rtl"] .country-note { text-align:right; }
 [contenteditable="true"]:hover { outline:1px dashed #bfdbfe; outline-offset:4px; }
 [contenteditable="true"]:focus { outline:2px solid var(--brand); outline-offset:4px; }
 button:focus-visible, input:focus-visible, select:focus-visible { outline:2px solid var(--brand); outline-offset:2px; }
@@ -205,3 +220,14 @@ footer { border-top:1px solid var(--line); margin-top:44px; padding:22px 0 36px;
   .hist-tools .btn { flex:1 1 auto; }
   .draft-note .btn { flex:1 1 auto; }
 }
+
+/* lokalisasi: catatan bahasa + form RTL */
+.lang-note { font-size:13px; color:var(--muted); margin:0 0 12px; }
+.chip:disabled { opacity:.55; cursor:not-allowed; }
+.confirm-actions { display:flex; gap:8px; justify-content:flex-end; margin-top:16px; }
+#confirmModal .modal { max-width:440px; }
+[dir="rtl"] .field label, [dir="rtl"] .field input, [dir="rtl"] .field select,
+[dir="rtl"] .hist-tools input, [dir="rtl"] .lang-note { text-align:right; }
+[dir="rtl"] .hero p { text-align:right; }
+[dir="rtl"] .form-actions, [dir="rtl"] .toolbar, [dir="rtl"] .confirm-actions { direction:rtl; }
+[dir="rtl"] .modal-close { right:auto; left:12px; }

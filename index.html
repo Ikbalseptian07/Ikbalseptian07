@@ -41,6 +41,7 @@
         <button id="infoBtn" class="chip icon-btn" type="button" aria-label="Informasi penggunaan" title="Cara pakai">ⓘ</button>
       </span>
     </div>
+    <p class="lang-note" id="langNote" hidden><span data-i18n="toggleNote"></span></p>
     <div class="form-grid">
       <div class="field">
         <label data-i18n="subject">Mata Pelajaran</label>
@@ -48,6 +49,29 @@
           <option>Bahasa Indonesia</option><option>Matematika</option><option>IPA</option>
           <option>IPS</option><option>Bahasa Inggris</option><option>Informatika</option>
           <option>PPKn</option><option>PJOK</option><option>Seni Budaya</option>
+        </select>
+      </div>
+      <div class="field">
+        <label data-i18n="country">Negara</label>
+        <select id="country">
+          <option value="id" selected>Indonesia</option>
+          <option value="us">Amerika Serikat</option>
+          <option value="ru">Rusia</option>
+          <option value="de">Jerman</option>
+          <option value="fr">Prancis</option>
+          <option value="my">Malaysia</option>
+          <option value="th">Thailand</option>
+          <option value="jp">Jepang</option>
+          <option value="au">Australia</option>
+          <option value="vn">Vietnam</option>
+          <option value="kh">Kamboja</option>
+          <option value="cn">Tiongkok</option>
+          <option value="ua">Ukraina</option>
+          <option value="pl">Polandia</option>
+          <option value="kr">Korea Selatan</option>
+          <option value="kp">Korea Utara</option>
+          <option value="sa">Arab Saudi</option>
+          <option value="ps">Palestina</option>
         </select>
       </div>
       <div class="field">
@@ -181,6 +205,15 @@
 <div class="print-header" id="printHeader" aria-hidden="true"><span id="printHeaderSchool"></span> - <span id="printHeaderTitle"></span></div>
 <div class="print-footer" id="printFooter" aria-hidden="true"><span>RPP AI</span> - <span id="printFooterDate"></span></div>
 
+<div class="modal-backdrop" id="confirmModal" hidden>
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="confirmMsg">
+    <p class="modal-desc" id="confirmMsg"></p>
+    <div class="confirm-actions">
+      <button id="confirmCancelBtn" class="btn btn-ghost" type="button" data-i18n="confirmCancel">Batal</button>
+      <button id="confirmOkBtn" class="btn btn-primary" type="button" data-i18n="confirmOk">Ya, lanjutkan</button>
+    </div>
+  </div>
+</div>
 <script src="app.js"></script>
 </body>
 </html>

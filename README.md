@@ -57,6 +57,67 @@ teacher review flow.
   Profil Pelajar Pancasila, and LKPD; and *Global (English)* — a lesson plan in English
   with learning standards, objectives, procedure, assessment, rubric, worksheet, and
   quiz, using 45-minute periods. Switch with the toggle at the top of the form.
+- **17 countries** — the "Negara" dropdown generates the lesson plan in that country's
+  own authentic format (not one generic template with translated headings): USA (Madeline
+  Hunter Lesson Plan, CCSS), Russia (Технологическая карта урока, FGOS, UUD table),
+  Germany (Unterrichtsentwurf: Sachanalyse + Verlaufsplan), France (Fiche de préparation:
+  Déroulement table, institutionnalisation), Malaysia (RPH: DSKP + Refleksi with
+  pemulihan/pengukuhan/pengayaan), Thailand (แผนการจัดการเรียนรู้), Japan (学習指導案:
+  単元観/生徒観/指導観 + 本時案), Australia (AC v9.0: Learning Intention + Success
+  Criteria), Vietnam (Kế hoạch bài dạy: 4 fixed sub-parts per activity + product),
+  Cambodia (SEAMEO example — official MoEYS form not verified), China (教案:
+  板书设计 + layered homework), Ukraine (Конспект уроку, НУШ), Poland (Konspekt
+  lekcji: NaCoBeZU + bilet wyjścia), South Korea (수업 지도안: 단원의 개관 + 본시 전개),
+  Saudi Arabia (تحضير الدرس + Madrasati fields, RTL), Palestine (دليل المعلم —
+  نموذج درس مقترح, 2018 guide), and North Korea — **no fabricated format**: shows an
+  explicit "not verifiable" notice with verified system context plus a clearly labelled
+  UNESCO IBE universal competency template. Each country document carries an honest
+  note about its governing standard, verification status, and draft language
+  (activity text is an English draft — Indonesian for Malaysia — to adapt locally).
+  Sources: `~/workspace/research_notes/lesson-plan-formats-4-countries-20261204-1357/`.
+  Key research finding: no country has one nationally mandated blank form — the
+  binding element is always the curriculum/standards.
+
+## Per-country UI language + learning models (i18n, Dec 2026)
+
+- Choosing a country switches the **whole app** to that country's main language:
+  all labels, placeholders, buttons, hero, export modal, history, and status
+  messages (`UIL` table in `app.js`, applied by `applyUILanguage(code)`). The
+  generated document is also fully in that language (`DOC_STR` draft text:
+  objectives, opening/closing, assessment, diagnostics, media). User-entered
+  content (subject/topic/teacher/school) stays as typed.
+- 17 languages: Indonesian, English (US + Australia, with Australian spelling),
+  Russian, German, French, Malay, Thai, Japanese, Vietnamese, Khmer, Mandarin,
+  Ukrainian, Polish, Korean, Arabic (Saudi + Palestine). **Khmer is a partial
+  fallback**: short labels are Khmer; long texts (hero, info modal, step texts,
+  confirm messages, footer, print hint) are honestly English, marked
+  `/* FALLBACK EN */` in the source. The Cambodia document itself is in English
+  (the verified SEAMEO example language).
+- The ID-EN toggle only applies when country = Indonesia; for other countries it
+  is disabled with a short explanation (`#langNote`). Saudi Arabia and Palestine
+  switch the form to RTL as well as the document.
+- **Learning models follow the country** (`COUNTRY_MODELS` in `app.js`): the
+  model dropdown and the model section in the document use each country's own
+  local model names, descriptions, and phases — e.g. US Gold Standard PBL
+  (Buck Institute / PBLWorks), German Projektunterricht (Peterssen phases),
+  French démarche d'investigation (official science programmes), Japanese
+  課題解決型学習 / 探究的な学習 (Course of Study), Russian проблемное обучение
+  (Makhmutov / FGOS), Chinese 问题导向学习 / 探究式学习 (2022 curriculum
+  standards), Thai 5E + GPAAS (OBEC). **North Korea has no verified model** —
+  the model dropdown is disabled with a single "no verified model" option, and
+  the document keeps the Korean "format not verifiable" notice + verified
+  context + a clearly labelled UNESCO IBE competency template (NOT a North
+  Korean format). **Cambodia's model names are English** (SEAMEO example is
+  English — nearest verified equivalent, labelled as such).
+- Dialogs: native `confirm()` is replaced by an in-page dialog (`confirmDlg`);
+  the Print button shows an in-page Ctrl+P/Cmd+P → Save as PDF hint and never
+  calls `window.print()`. Both are kept in the single-file build.
+- "Coba contoh" still loads the Indonesian example and resets the country to
+  Indonesia. Save/history/draft restore/.md download/.docx export still work.
+- Rebuild: `node build-single.mjs` (then `node build-single.mjs --check`).
+- Verify: `node ~/workspace/makefun/browser-tools/rpp-i18n-verify.mjs`
+  (78 checks, incl. screenshots in /tmp) and
+  `node ~/workspace/makefun/browser-tools/rpp-country-verify.mjs` (54 checks).
 - Live demo (GitHub Pages): https://ikbalseptian07.github.io/Ikbalseptian07/
 - Run locally: open `index.html` in any browser, or `python3 -m http.server` in this folder.
 - Try: Bahasa Indonesia, Kelas 7, topik "Teks Deskripsi", 2 JP — or press "Coba contoh".
