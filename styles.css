@@ -71,9 +71,11 @@ button, .chip, .btn, .logo[role="button"] { touch-action:manipulation; }
 .logo[role="button"] { cursor:pointer; }
 .logo[role="button"]:hover { opacity:.85; }
 ::selection { background:var(--brand); color:#fff; }
-/* dokumen baru muncul dengan lembut supaya klik terasa langsung dijawab */
-.doc { animation:docIn .18s ease-out; }
-@keyframes docIn { from { opacity:.35; transform:translateY(4px); } to { opacity:1; transform:none; } }
+/* dokumen baru muncul dengan lembut supaya klik terasa langsung dijawab
+   (keyframes hanya transform: animasi opacity beku di iOS WebKit dan bikin tabel pudar) */
+.doc { animation:docIn .18s ease-out; color-scheme:light; }
+@keyframes docIn { from { transform:translateY(4px); } to { transform:none; } }
+.doc th, .doc td { color:#111827; }
 @media (prefers-reduced-motion: reduce) { .btn, .chip { transition:none; } .doc { animation:none; } }
 /* toolbar menempel di desktop supaya tombol Simpan/Salin selalu terjangkau */
 @media (min-width:641px) { .toolbar { position:sticky; top:0; z-index:6; background:var(--bg); padding:10px 0; } }

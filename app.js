@@ -339,7 +339,7 @@ const UI = {
     exportClose: "Tutup",
     exportCopied: "Disalin ✓. Tempel di mana saja (Ctrl+V).",
     exportDownloaded: "File .md terunduh ✓",
-    exportPrintHint: "Jendela cetak dibuka. Pilih “Save as PDF” untuk menyimpan sebagai PDF.",
+    exportPrintHint: "Tekan Ctrl+P (Windows) atau ⌘+P (Mac) di peramban untuk menyimpan PDF. Di iPhone: Bagikan → Cetak → Simpan ke PDF.",
     note: "Draf otomatis. Periksa dan sesuaikan sebelum dipakai mengajar.",
     how: "Cara kerja", howSub: "Tiga langkah dari topik ke dokumen siap pakai.",
     hist: "RPP tersimpan", histSub: "Tersimpan di peramban Anda (localStorage).",
@@ -353,6 +353,7 @@ const UI = {
     confirmNew: "Dokumen yang sedang dibuka akan disusun ulang dan editan di halaman akan hilang. Lanjut?",
     confirmMode: "Ganti bahasa akan menyusun ulang dokumen dalam bahasa lain dan editan di halaman akan hilang. Lanjut?",
     confirmDelete: "Hapus RPP ini dari riwayat?",
+    confirmTitle: "Konfirmasi", confirmYes: "Lanjut", confirmNo: "Batal",
     copyFailed: "Gagal menyalin otomatis. Tekan lama dokumen, lalu pilih Salin.",
     saveFailed: "Riwayat gagal disimpan. Peramban menolak penyimpanan (mode privat atau ruang penuh). Unduh .md sebagai cadangan."
   },
@@ -383,7 +384,7 @@ const UI = {
     exportClose: "Close",
     exportCopied: "Copied ✓. Paste it anywhere (Ctrl+V).",
     exportDownloaded: "The .md file downloaded ✓",
-    exportPrintHint: "The print window opened. Choose “Save as PDF” to save it as a PDF.",
+    exportPrintHint: "Press Ctrl+P (Windows) or ⌘+P (Mac) in the browser to save a PDF. On iPhone: Share → Print → Save to PDF.",
     note: "Automatic draft. Review and adapt before teaching.",
     how: "How it works", howSub: "Three steps from topic to ready document.",
     hist: "Saved lesson plans", histSub: "Saved in your browser (localStorage).",
@@ -397,6 +398,7 @@ const UI = {
     confirmNew: "The document that is open will be rebuilt and your edits on the page will be lost. Continue?",
     confirmMode: "Switching the language rebuilds the document in the other language and your edits on the page will be lost. Continue?",
     confirmDelete: "Delete this lesson plan from the history?",
+    confirmTitle: "Confirm", confirmYes: "Continue", confirmNo: "Cancel",
     copyFailed: "Could not copy automatically. Press and hold the document, then choose Copy.",
     saveFailed: "Could not save to history. The browser refused storage (private mode or full). Download the .md as a backup."
   }
@@ -630,6 +632,20 @@ function closeModal(id) {
   if (n) n.hidden = true;
   if (!document.querySelector(".modal-backdrop:not([hidden])")) document.body.classList.remove("modal-open");
 }
+/* dialog konfirmasi in-page: confirm() native mati di iframe Muse */
+let confirmCallback = null;
+function confirmDlg(message, onYes) {
+  const t = $("confirmText");
+  if (t) t.textContent = message;
+  confirmCallback = onYes;
+  openModal("confirmModal");
+}
+function closeConfirm(result) {
+  closeModal("confirmModal");
+  const cb = confirmCallback;
+  confirmCallback = null;
+  if (result && cb) cb();
+}
 function showTopicError() {
   const t = $("topik");
   t.focus();
@@ -644,8 +660,11 @@ function clearTopicError() {
 }
 
 function applyMode(m, force) {
-  /* jangan buang editan guru tanpa peringatan */
-  if (!force && m !== mode && currentRPP && docIsEdited() && !confirm(UI[mode].confirmMode)) return;
+  /* jangan buang editan guru tanpa peringatan (dialog in-page, bukan confirm native) */
+  if (!force && m !== mode && currentRPP && docIsEdited()) {
+    confirmDlg(UI[mode].confirmMode, () => applyMode(m, true));
+    return;
+  }
   mode = m;
   const u = UI[mode];
   document.querySelectorAll("[data-i18n]").forEach(n => {
@@ -697,15 +716,21 @@ function readForm() {
     mode
   };
 }
+function runGenerate(input) {
+  clearTopicError();
+  currentInput = input;
+  currentRPP = generateRPP(input, currentInput.mode || input.mode || mode);
+  renderRPP(currentRPP);
+}
 function doGenerate() {
   const input = readForm();
   if (!input.topik) { showTopicError(); return; }
-  clearTopicError();
   /* dokumen lama yang sudah diedit tidak ditimpa tanpa izin */
-  if (currentRPP && docIsEdited() && !confirm(UI[mode].confirmNew)) return;
-  currentInput = input;
-  currentRPP = generateRPP(input, mode);
-  renderRPP(currentRPP);
+  if (currentRPP && docIsEdited()) {
+    confirmDlg(UI[mode].confirmNew, () => runGenerate(input));
+    return;
+  }
+  runGenerate(input);
 }
 function loadSaved(i) {
   const h = loadHistory(), x = h[i];
@@ -738,12 +763,14 @@ function loadSaved(i) {
   }
 }
 function deleteSaved(i) {
-  const h = loadHistory();
-  if (!h[i]) return;
-  if (!confirm(UI[mode].confirmDelete)) return;
-  h.splice(i, 1);
-  saveHistory(h);
-  renderHistory();
+  if (!loadHistory()[i]) return;
+  confirmDlg(UI[mode].confirmDelete, () => {
+    /* baca ulang: indeks bisa bergeser kalau riwayat berubah */
+    const h = loadHistory();
+    h.splice(i, 1);
+    saveHistory(h);
+    renderHistory();
+  });
 }
 function saveCurrent() {
   if (!currentInput) return;
@@ -859,7 +886,8 @@ function exportCopy() {
     });
 }
 function exportDownload() { downloadMD(); exportMsg(UI[mode].exportDownloaded); }
-function exportPrint() { exportMsg(UI[mode].exportPrintHint); window.print(); }
+/* di dalam iframe Muse, window.print() tidak jalan: tampilkan petunjuk Ctrl+P / ⌘+P */
+function exportPrint() { exportMsg(UI[mode].exportPrintHint); }
 
 /* ---------- theme + info modal ---------- */
 function setTheme(t) {
@@ -883,7 +911,7 @@ document.addEventListener("DOMContentLoaded", () => {
   $("infoBtn").addEventListener("click", () => openModal("infoModal"));
   $("infoClose").addEventListener("click", () => closeModal("infoModal"));
   $("infoModal").addEventListener("click", e => { if (e.target === $("infoModal")) closeModal("infoModal"); });
-  document.addEventListener("keydown", e => { if (e.key === "Escape") { closeModal("infoModal"); closeModal("exportModal"); } });
+  document.addEventListener("keydown", e => { if (e.key === "Escape") { closeModal("infoModal"); closeModal("exportModal"); closeConfirm(false); } });
   $("modeToggle").addEventListener("click", () => applyMode(mode === "id" ? "en" : "id"));
   /* logo bukan hiasan: kembali ke formulir dan fokus ke kolom pertama */
   const logo = $("logoBtn");
@@ -912,6 +940,9 @@ document.addEventListener("DOMContentLoaded", () => {
   $("exportClose").addEventListener("click", closeExport);
   $("exportDoneBtn").addEventListener("click", closeExport);
   $("exportModal").addEventListener("click", e => { if (e.target === $("exportModal")) closeExport(); });
+  $("confirmYes").addEventListener("click", () => closeConfirm(true));
+  $("confirmNo").addEventListener("click", () => closeConfirm(false));
+  $("confirmModal").addEventListener("click", e => { if (e.target === $("confirmModal")) closeConfirm(false); });
   $("sampleBtn").addEventListener("click", () => {
     if (mode === "en") {
       $("subject").value = "English Language Arts"; $("kelas").value = "7";
