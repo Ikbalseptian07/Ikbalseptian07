@@ -64,6 +64,14 @@ header { background:var(--card); border-bottom:1px solid var(--line); }
 .field input[aria-invalid="true"] { border-color:#dc2626; }
 body.modal-open { overflow:hidden; }
 
+/* logo sekolah: kontrol upload di form + tampil di kop dokumen */
+.logo-tools { display:flex; gap:8px; align-items:center; flex-wrap:wrap; margin-top:8px; }
+.logo-pick { cursor:pointer; font-size:14px; }
+.logo-preview { height:36px; width:auto; max-width:110px; object-fit:contain; border:1px solid var(--line); border-radius:6px; background:#fff; padding:2px 4px; }
+.doc .doc-logo { display:block; height:70px; width:auto; max-width:220px; object-fit:contain; margin:0 auto 8px; }
+@media (max-width:640px) { .logo-tools .btn { flex:0 1 auto; } .doc .doc-logo { height:60px; max-width:180px; } }
+@media print { .doc .doc-logo { height:60px; max-width:180px; } }
+
 /* respons instan: tidak ada jeda 300ms saat tap di iOS, ada umpan balik visual */
 button, .chip, .btn, .logo[role="button"] { touch-action:manipulation; }
 .btn, .chip, .logo[role="button"] { transition:background .15s ease, border-color .15s ease, color .15s ease, transform .08s ease; }

@@ -119,6 +119,12 @@
       <div class="field">
         <label data-i18n="school">Nama Sekolah (opsional)</label>
         <input id="sekolah" type="text" placeholder="misal: SMP Negeri 1 Baturaja">
+        <div class="logo-tools">
+          <label class="btn btn-ghost logo-pick" for="logoInput" data-logo-i18n="schoolLogo">Logo sekolah</label>
+          <input id="logoInput" type="file" accept="image/png,image/jpeg,image/webp" hidden>
+          <img id="logoPreview" class="logo-preview" alt="" hidden>
+          <button id="logoClearBtn" class="btn btn-ghost" type="button" data-logo-i18n="removeLogo" hidden>Hapus logo</button>
+        </div>
       </div>
     </div>
     <div class="form-actions">

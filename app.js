@@ -3001,11 +3001,117 @@ function buildCountryDoc(input) {
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 
+/* ---------- logo sekolah: upload, downscale, simpan di localStorage (tanpa server) ---------- */
+const LOGO_KEY = "rpp_school_logo";
+const LOGO_MAX_PX = 512;            /* sisi terpanjang hasil downscale */
+const LOGO_MAX_BYTES = 200 * 1024;   /* target ukuran simpan */
+let schoolLogo = "";
+
+/* label 18 bahasa; yang belum yakin memakai fallback Inggris (seperti pola v4) */
+const LOGO_LBL = {
+  id: { schoolLogo: "Logo sekolah", removeLogo: "Hapus logo" },
+  en: { schoolLogo: "School logo", removeLogo: "Remove logo" },
+  us: { schoolLogo: "School logo", removeLogo: "Remove logo" },
+  au: { schoolLogo: "School logo", removeLogo: "Remove logo" },
+  ru: { schoolLogo: "Логотип школы", removeLogo: "Удалить логотип" },
+  de: { schoolLogo: "Schullogo", removeLogo: "Logo entfernen" },
+  fr: { schoolLogo: "Logo de l'école", removeLogo: "Supprimer le logo" },
+  my: { schoolLogo: "Logo sekolah", removeLogo: "Buang logo" },
+  th: { schoolLogo: "โลโก้โรงเรียน", removeLogo: "ลบโลโก้" },
+  jp: { schoolLogo: "学校のロゴ", removeLogo: "ロゴを削除" },
+  vn: { schoolLogo: "Logo trường", removeLogo: "Xóa logo" },
+  cn: { schoolLogo: "学校标志", removeLogo: "删除标志" },
+  ua: { schoolLogo: "Логотип школи", removeLogo: "Видалити логотип" },
+  pl: { schoolLogo: "Logo szkoły", removeLogo: "Usuń logo" },
+  kr: { schoolLogo: "학교 로고", removeLogo: "로고 삭제" },
+  kp: { schoolLogo: "School logo", removeLogo: "Remove logo" }, /* FALLBACK EN */
+  sa: { schoolLogo: "شعار المدرسة", removeLogo: "حذف الشعار" },
+  ps: { schoolLogo: "شعار المدرسة", removeLogo: "حذف الشعار" },
+  kh: { schoolLogo: "School logo", removeLogo: "Remove logo" }  /* FALLBACK EN */
+};
+const logoLbl = code => LOGO_LBL[code === "id" ? mode : code] || LOGO_LBL.en;
+
+function readLogoFile(file) {
+  return new Promise(res => {
+    const fr = new FileReader();
+    fr.onload = () => res(fr.result);
+    fr.onerror = () => res("");
+    fr.readAsDataURL(file);
+  });
+}
+/* perkecil ke maksimal 512px sisi terpanjang, jaga rasio; PNG dulu (transparansi), lalu JPEG */
+function downscaleLogo(dataUrl) {
+  return new Promise(res => {
+    const img = new Image();
+    img.onload = () => {
+      const scale = Math.min(1, LOGO_MAX_PX / Math.max(img.width, img.height));
+      const w = Math.max(1, Math.round(img.width * scale));
+      const h = Math.max(1, Math.round(img.height * scale));
+      const cv = document.createElement("canvas");
+      cv.width = w; cv.height = h;
+      const cx = cv.getContext("2d");
+      if (!cx) { res(""); return; }
+      cx.drawImage(img, 0, 0, w, h);
+      let out = cv.toDataURL("image/png");
+      /* base64 ~4/3 dari ukuran berkas; kalau terlalu besar, JPEG 0.85 */
+      if (out.length > LOGO_MAX_BYTES * 1.37) out = cv.toDataURL("image/jpeg", 0.85);
+      res(out);
+    };
+    img.onerror = () => res("");
+    img.src = dataUrl;
+  });
+}
+function applyLogoToUI() {
+  const prev = $("logoPreview"), clr = $("logoClearBtn");
+  if (prev) { prev.src = schoolLogo || ""; prev.hidden = !schoolLogo; }
+  if (clr) clr.hidden = !schoolLogo;
+}
+function loadLogo() {
+  try { schoolLogo = localStorage.getItem(LOGO_KEY) || ""; } catch (e) { schoolLogo = ""; }
+  applyLogoToUI();
+}
+async function handleLogoFile(e) {
+  const f = e.target && e.target.files && e.target.files[0];
+  if (!f) return;
+  if (!/^image\/(png|jpeg|webp)$/.test(f.type)) return;
+  const raw = await readLogoFile(f);
+  const out = raw ? await downscaleLogo(raw) : "";
+  if (!out) return;
+  schoolLogo = out;
+  try { localStorage.setItem(LOGO_KEY, out); } catch (err) { /* mode privat: penyimpanan bisa gagal */ }
+  applyLogoToUI();
+  insertLogoIntoDoc();
+}
+function clearLogo() {
+  schoolLogo = "";
+  try { localStorage.removeItem(LOGO_KEY); } catch (e) {}
+  const inp = $("logoInput"); if (inp) inp.value = "";
+  applyLogoToUI();
+  insertLogoIntoDoc();
+}
+/* masukkan logo ke kop dokumen tanpa menyusun ulang isi dokumen */
+function insertLogoIntoDoc() {
+  const doc = $("doc");
+  if (!doc) return;
+  const head = doc.querySelector(".doc-head");
+  if (!head) return;
+  let img = head.querySelector(".doc-logo");
+  if (!schoolLogo) { if (img) img.remove(); return; }
+  if (!img) {
+    img = document.createElement("img");
+    img.className = "doc-logo";
+    img.alt = "";
+    head.insertBefore(img, head.firstChild);
+  }
+  img.src = schoolLogo;
+}
+
 function renderRPP(rpp, scroll = true) {
   /* dokumen negara: HTML sudah lengkap dari pembangun negaranya */
   if (rpp.countryDoc) {
     $("output").innerHTML = rpp.countryDoc;
     $("toolbar").hidden = false;
+    insertLogoIntoDoc();
     lastRenderedText = $("doc") ? $("doc").innerText : "";
     updatePrintHeader();
     scheduleDraftSave();
@@ -3080,6 +3186,8 @@ function renderRPP(rpp, scroll = true) {
     <p class="doc-foot">${d.foot}</p>
   </div>`;
   $("toolbar").hidden = false;
+  /* logo sekolah di kop (semua negara), isi dokumen tidak disentuh */
+  insertLogoIntoDoc();
   /* catat teks hasil render, supaya editan guru bisa dideteksi sebelum ditimpa */
   lastRenderedText = $("doc") ? $("doc").innerText : "";
   updatePrintHeader();
@@ -3160,6 +3268,7 @@ function restoreDraft() {
   if (typeof d.doc === "string" && d.doc) {
     $("output").innerHTML = d.doc;
     $("toolbar").hidden = false;
+    insertLogoIntoDoc();
     lastRenderedText = $("doc") ? $("doc").innerText : "";
   } else {
     renderRPP(currentRPP, false);
@@ -3235,6 +3344,12 @@ function applyUILanguage(code) {
   document.querySelectorAll("[data-i18n]").forEach(n => {
     const k = n.dataset.i18n;
     if (typeof u[k] === "string") n.textContent = u[k];
+  });
+  /* label upload logo mengikuti bahasa negara; Khmer memakai fallback Inggris */
+  const lg = logoLbl(langCode);
+  document.querySelectorAll("[data-logo-i18n]").forEach(n => {
+    const k = n.dataset.logoI18n;
+    if (lg[k]) n.textContent = lg[k];
   });
   document.documentElement.lang = u.lang || "id";
   document.documentElement.dir = u.dir || "ltr";
@@ -3761,6 +3876,12 @@ document.addEventListener("DOMContentLoaded", () => {
     try { navigator.serviceWorker.register("sw.js").catch(() => {}); } catch (e) {}
   }
   restoreDraft();
+  /* logo sekolah: dimuat saat halaman dibuka, tetap ada setelah reload/ganti negara */
+  loadLogo();
+  const logoInput = $("logoInput");
+  if (logoInput) logoInput.addEventListener("change", handleLogoFile);
+  const logoClear = $("logoClearBtn");
+  if (logoClear) logoClear.addEventListener("click", clearLogo);
   $("copyBtn").addEventListener("click", openExport);
   $("dlBtn").addEventListener("click", openExport);
   $("printBtn").addEventListener("click", openExport);
