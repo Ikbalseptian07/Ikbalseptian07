@@ -344,8 +344,8 @@ const UI = {
     infoNote: "Penting: dokumen yang dihasilkan adalah draf otomatis. Guru wajib meninjau dan menyesuaikannya sebelum digunakan mengajar, karena hanya guru yang memahami kondisi nyata kelasnya. RPP AI tidak menggantikan pertimbangan profesional guru. Ia hanya mempercepat pekerjaan administrasi agar guru punya lebih banyak waktu untuk mengajar.",
     subject: "Mata Pelajaran", grade: "Kelas", topic: "Topik / Materi", topicPh: "misal: Teks Deskripsi",
     country: "Negara",
-    time: "Alokasi Waktu", semester: "Semester", teacher: "Nama Guru (opsional)", teacherPh: "misal: Ikbal Septian, S.Pd.",
-    school: "Nama Sekolah (opsional)", schoolPh: "misal: SMP Negeri 1 Baturaja",
+    time: "Alokasi Waktu", semester: "Semester", teacher: "Nama Guru (opsional)",
+    school: "Nama Sekolah (opsional)", schoolPh: "misal: SMP Negeri 1 Muaralima",
     gen: "Buatkan RPP-nya", sample: "Coba contoh", hint: "Semua bagian hasil bisa diedit langsung. Klik teksnya, lalu ubah.",
     save: "Simpan", copy: "Salin", dl: "Unduh (.md)", print: "Cetak / PDF",
     saved: "Tersimpan ✓",
@@ -412,8 +412,8 @@ const UI = {
     infoNote: "Important: the generated document is an automatic draft. Teachers must review and adapt it before using it in class, because only the teacher truly understands their classroom. RPP AI does not replace a teacher's professional judgment. It only speeds up administrative work so teachers have more time to teach.",
     subject: "Subject", grade: "Grade", topic: "Topic", topicPh: "e.g. Descriptive Text",
     country: "Country",
-    time: "Time Allocation", semester: "Semester", teacher: "Teacher Name (optional)", teacherPh: "e.g. Ikbal Septian, M.Pd.",
-    school: "School Name (optional)", schoolPh: "e.g. Baturaja Junior High School",
+    time: "Time Allocation", semester: "Semester", teacher: "Teacher Name (optional)",
+    school: "School Name (optional)", schoolPh: "e.g. Muaralima Junior High School",
     gen: "Generate My Lesson Plan", sample: "Try an example", hint: "Every section of the result is editable. Click the text and change it.",
     save: "Save", copy: "Copy", dl: "Download (.md)", print: "Print / PDF",
     saved: "Saved ✓",
@@ -512,8 +512,8 @@ const UIL = {
     infoNote: "Wichtig: Das erstellte Dokument ist ein automatischer Entwurf. Lehrkräfte müssen ihn vor dem Einsatz im Unterricht prüfen und anpassen, denn nur sie kennen ihre Klasse wirklich. RPP AI ersetzt nicht das professionelle Urteil der Lehrkraft.",
     subject: "Fach", grade: "Klasse", topic: "Thema", topicPh: "z. B.: Beschreibungstexte",
     country: "Land",
-    time: "Zeitumfang", semester: "Halbjahr", teacher: "Name der Lehrkraft (optional)", teacherPh: "z. B.: Ikbal Septian",
-    school: "Name der Schule (optional)", schoolPh: "z. B.: Musterschule Baturaja",
+    time: "Zeitumfang", semester: "Halbjahr", teacher: "Name der Lehrkraft (optional)",
+    school: "Name der Schule (optional)", schoolPh: "z. B.: Gymnasium am Stadtpark",
     gen: "Unterrichtsentwurf erstellen", sample: "Beispiel ausprobieren", hint: "Alle Abschnitte des Ergebnisses lassen sich direkt bearbeiten. Klicken Sie auf den Text.",
     save: "Speichern", copy: "Kopieren", dl: "Herunterladen (.md)", print: "Drucken / PDF",
     saved: "Gespeichert ✓",
@@ -585,8 +585,8 @@ const UIL = {
     infoNote: "Important : le document généré est un brouillon automatique. L'enseignant doit le relire et l'adapter avant de l'utiliser en classe, car lui seul connaît vraiment sa classe. RPP AI ne remplace pas le jugement professionnel de l'enseignant.",
     subject: "Discipline", grade: "Niveau", topic: "Sujet", topicPh: "ex. : Texte descriptif",
     country: "Pays",
-    time: "Durée", semester: "Semestre", teacher: "Nom de l'enseignant(e) (facultatif)", teacherPh: "ex. : Ikbal Septian",
-    school: "Nom de l'école (facultatif)", schoolPh: "ex. : Collège de Baturaja",
+    time: "Durée", semester: "Semestre", teacher: "Nom de l'enseignant(e) (facultatif)",
+    school: "Nom de l'école (facultatif)", schoolPh: "ex. : Collège Jean Moulin",
     gen: "Créer ma fiche", sample: "Essayer un exemple", hint: "Chaque partie du résultat est modifiable. Cliquez sur le texte pour le changer.",
     save: "Enregistrer", copy: "Copier", dl: "Télécharger (.md)", print: "Imprimer / PDF",
     saved: "Enregistré ✓",
@@ -658,8 +658,8 @@ const UIL = {
     infoNote: "Важно: созданный документ — автоматический черновик. Учитель обязан проверить и адаптировать его перед уроком, ведь только он по-настоящему знает свой класс. RPP AI не заменяет профессиональное суждение учителя.",
     subject: "Предмет", grade: "Класс", topic: "Тема", topicPh: "напр.: Текст-описание",
     country: "Страна",
-    time: "Время", semester: "Полугодие", teacher: "Имя учителя (необязательно)", teacherPh: "напр.: Икбал Септиан",
-    school: "Название школы (необязательно)", schoolPh: "напр.: Школа № 1, Батураджа",
+    time: "Время", semester: "Полугодие", teacher: "Имя учителя (необязательно)",
+    school: "Название школы (необязательно)", schoolPh: "напр.: Средняя школа № 5, Москва",
     gen: "Создать технологическую карту", sample: "Попробовать пример", hint: "Все разделы результата можно редактировать. Нажмите на текст и измените его.",
     save: "Сохранить", copy: "Копировать", dl: "Скачать (.md)", print: "Печать / PDF",
     saved: "Сохранено ✓",
@@ -712,8 +712,28 @@ const UIL = {
     confirmOk: "Да, продолжить", confirmCancel: "Отмена", modelNone: "Нет модели",
     gradeFmt: n => n + " класс", jpFmt: n => n + " ур." }
 };
-/* mode "en" (toggle ID-EN) memakai string Amerika Serikat */
-UIL.en = UIL.us;
+/* mode "en" (toggle ID-EN) memakai SALINAN string Amerika Serikat — bukan
+   referensi yang sama, supaya override khusus US/AU di bawah tidak ikut
+   mengubah mode EN (guru Indonesia berbahasa Inggris tetap melihat
+   deskripsi Kurikulum Merdeka yang benar untuknya). */
+UIL.en = { ...UIL.us };
+
+/* mode negara US/AU: deskripsi produk mengikuti negara itu, bukan Kurikulum Merdeka */
+Object.assign(UIL.us, {
+  tagline: "Lesson plans, made easy",
+  infoS1: "Choose the country first: the app language follows the selected country. Press the 🌙 button to switch between dark and light view.",
+  infoDesc1: "RPP AI is a free web app that helps teachers draft a complete lesson plan in seconds. Choose the subject and grade, type the topic — the app assembles a complete document: lesson identity, learning objectives, phases, methods, media, assessment and exercises.",
+  infoDesc2: "Every generated document is an automatic draft built from a structured curriculum knowledge base, with no API key or account registration. Each section can be clicked and edited directly on the page. Anything saved stays in your own browser and is never sent to a server.",
+  step2x: "A complete lesson plan: standards, objectives, sequence, learner profile, procedure, assessment, rubric, learning criteria, semester program, teaching journal, student worksheet and teacher key, quiz + key.",
+  schoolPh: "e.g. Lincoln Middle School"
+});
+Object.assign(UIL.au, {
+  infoS1: "Choose the country first: the app language follows the selected country. Press the 🌙 button to switch between dark and light view.",
+  infoDesc1: "RPP AI is a free web app that helps teachers draft a complete lesson plan in seconds. Choose the subject and year level, type the topic — the app assembles a complete document: Learning Intention, Success Criteria, phases, methods, media, assessment and exercises.",
+  infoDesc2: "Every generated document is an automatic draft built from a structured curriculum knowledge base, with no API key or account registration. Each section can be clicked and edited directly on the page. Anything saved stays in your own browser and is never sent to a server.",
+  step2x: "A complete lesson plan: standards, objectives, sequence, learner profile, procedure, assessment, rubric, learning criteria, semester program, teaching journal, student worksheet and teacher key, quiz + key.",
+  schoolPh: "e.g. Brisbane State High School"
+});
 
 Object.assign(UIL, {
   ua: {
@@ -736,8 +756,8 @@ Object.assign(UIL, {
     infoNote: "Важливо: створений документ — автоматична чернетка. Учитель має перевірити й адаптувати його перед уроком, адже лише він по-справжньому знає свій клас. RPP AI не замінює професійне судження вчителя.",
     subject: "Предмет", grade: "Клас", topic: "Тема", topicPh: "напр.: Текст-опис",
     country: "Країна",
-    time: "Час", semester: "Семестр", teacher: "Ім'я вчителя (необов'язково)", teacherPh: "напр.: Ікбал Септіан",
-    school: "Назва школи (необов'язково)", schoolPh: "напр.: Школа № 1, Батураджа",
+    time: "Час", semester: "Семестр", teacher: "Ім'я вчителя (необов'язково)",
+    school: "Назва школи (необов'язково)", schoolPh: "напр.: Середня школа № 5, Київ",
     gen: "Створити конспект", sample: "Спробувати приклад", hint: "Усі розділи результату можна редагувати. Натисніть на текст і змініть його.",
     save: "Зберегти", copy: "Копіювати", dl: "Завантажити (.md)", print: "Друк / PDF",
     saved: "Збережено ✓",
@@ -809,8 +829,8 @@ Object.assign(UIL, {
     infoNote: "Ważne: utworzony dokument to automatyczny szkic. Nauczyciel musi go sprawdzić i dostosować przed lekcją, bo tylko on naprawdę zna swoją klasę. RPP AI nie zastępuje profesjonalnego osądu nauczyciela.",
     subject: "Przedmiot", grade: "Klasa", topic: "Temat", topicPh: "np.: Tekst opisowy",
     country: "Kraj",
-    time: "Czas", semester: "Semestr", teacher: "Nauczyciel (opcjonalnie)", teacherPh: "np.: Ikbal Septian",
-    school: "Nazwa szkoły (opcjonalnie)", schoolPh: "np.: Szkoła Podstawowa nr 1 w Baturadży",
+    time: "Czas", semester: "Semestr", teacher: "Nauczyciel (opcjonalnie)",
+    school: "Nazwa szkoły (opcjonalnie)", schoolPh: "np.: Szkoła Podstawowa nr 5 w Warszawie",
     gen: "Utwórz konspekt", sample: "Wypróbuj przykład", hint: "Każdą część wyniku można edytować. Kliknij tekst i zmień go.",
     save: "Zapisz", copy: "Kopiuj", dl: "Pobierz (.md)", print: "Drukuj / PDF",
     saved: "Zapisano ✓",
@@ -882,8 +902,8 @@ Object.assign(UIL, {
     infoNote: "Penting: dokumen yang dihasilkan ialah draf automatik. Guru wajib menyemak dan menyesuaikannya sebelum digunakan untuk mengajar, kerana hanya guru yang benar-benar memahami keadaan kelasnya. RPP AI tidak menggantikan pertimbangan profesional guru.",
     subject: "Mata Pelajaran", grade: "Kelas", topic: "Topik / Tajuk", topicPh: "cth: Teks Deskriptif",
     country: "Negara",
-    time: "Peruntukan Masa", semester: "Semester", teacher: "Nama Guru (pilihan)", teacherPh: "cth: Ikbal Septian, S.Pd.",
-    school: "Nama Sekolah (pilihan)", schoolPh: "cth: SK Baturaja",
+    time: "Peruntukan Masa", semester: "Semester", teacher: "Nama Guru (pilihan)",
+    school: "Nama Sekolah (pilihan)", schoolPh: "cth: SMK Taman Jaya",
     gen: "Hasilkan RPH", sample: "Cuba contoh", hint: "Semua bahagian hasil boleh diedit terus. Klik teksnya, kemudian ubah.",
     save: "Simpan", copy: "Salin", dl: "Muat Turun (.md)", print: "Cetak / PDF",
     saved: "Tersimpan ✓",
@@ -955,8 +975,8 @@ Object.assign(UIL, {
     infoNote: "สำคัญ: เอกสารที่สร้างขึ้นเป็นร่างอัตโนมัติ ครูต้องตรวจสอบและปรับให้เหมาะสมก่อนนำไปใช้สอน เพราะมีเพียงครูเท่านั้นที่รู้จักห้องเรียนของตนอย่างแท้จริง RPP AI ไม่ได้มาแทนที่วิจารณญาณทางวิชาชีพของครู",
     subject: "วิชา", grade: "ชั้น", topic: "หัวข้อ", topicPh: "เช่น ข้อความบรรยาย",
     country: "ประเทศ",
-    time: "เวลาที่จัดสรร", semester: "ภาคเรียน", teacher: "ชื่อครู (ไม่บังคับ)", teacherPh: "เช่น อิกบาล เซปเตียน",
-    school: "ชื่อโรงเรียน (ไม่บังคับ)", schoolPh: "เช่น โรงเรียนบาตูราจา",
+    time: "เวลาที่จัดสรร", semester: "ภาคเรียน", teacher: "ชื่อครู (ไม่บังคับ)",
+    school: "ชื่อโรงเรียน (ไม่บังคับ)", schoolPh: "เช่น โรงเรียนมัธยมวัดสุทธิ",
     gen: "สร้างแผนการจัดการเรียนรู้", sample: "ลองตัวอย่าง", hint: "ทุกส่วนของผลลัพธ์แก้ไขได้โดยตรง คลิกที่ข้อความแล้วเปลี่ยนได้เลย",
     save: "บันทึก", copy: "คัดลอก", dl: "ดาวน์โหลด (.md)", print: "พิมพ์ / PDF",
     saved: "บันทึกแล้ว ✓",
@@ -1028,8 +1048,8 @@ Object.assign(UIL, {
     infoNote: "重要：生成される文書は自動の下書きです。授業で使う前に、教師が必ず確認し、調整してください。自分の学級を本当に知っているのは教師だけです。RPP AIは教師の専門的な判断に代わるものではありません。",
     subject: "教科", grade: "学年", topic: "単元", topicPh: "例：説明文",
     country: "国",
-    time: "時間配当", semester: "学期", teacher: "指導者名（任意）", teacherPh: "例：イクバル・セプティアン",
-    school: "学校名（任意）", schoolPh: "例：バトゥラジャ中学校",
+    time: "時間配当", semester: "学期", teacher: "指導者名（任意）",
+    school: "学校名（任意）", schoolPh: "例：東京都立第一中学校",
     gen: "指導案を作成する", sample: "例を試す", hint: "結果のすべての項目を直接編集できます。テキストをクリックして変更してください。",
     save: "保存", copy: "コピー", dl: "ダウンロード（.md）", print: "印刷／PDF",
     saved: "保存しました ✓",
@@ -1104,8 +1124,8 @@ Object.assign(UIL, {
     infoNote: "Quan trọng: tài liệu được tạo ra là bản nháp tự động. Giáo viên phải xem lại và điều chỉnh trước khi dạy, vì chỉ giáo viên mới thực sự hiểu lớp học của mình. RPP AI không thay thế nhận định chuyên môn của giáo viên.",
     subject: "Môn học", grade: "Lớp", topic: "Chủ đề", topicPh: "vd: Văn miêu tả",
     country: "Quốc gia",
-    time: "Thời lượng", semester: "Học kỳ", teacher: "Tên giáo viên (không bắt buộc)", teacherPh: "vd: Ikbal Septian",
-    school: "Tên trường (không bắt buộc)", schoolPh: "vd: Trường THCS Baturaja",
+    time: "Thời lượng", semester: "Học kỳ", teacher: "Tên giáo viên (không bắt buộc)",
+    school: "Tên trường (không bắt buộc)", schoolPh: "vd: Trường THCS Nguyễn Trãi",
     gen: "Tạo kế hoạch bài dạy", sample: "Thử ví dụ", hint: "Mọi phần của kết quả đều chỉnh sửa được. Bấm vào văn bản rồi thay đổi.",
     save: "Lưu", copy: "Sao chép", dl: "Tải xuống (.md)", print: "In / PDF",
     saved: "Đã lưu ✓",
@@ -1177,8 +1197,8 @@ Object.assign(UIL, {
     infoNote: "重要提示：生成的文档是自动草稿。教师在使用前必须检查并调整，因为只有教师真正了解自己的班级。RPP AI 不能代替教师的专业判断。",
     subject: "学科", grade: "年级", topic: "课题", topicPh: "例如：描写文",
     country: "国家",
-    time: "课时安排", semester: "学期", teacher: "授课教师（选填）", teacherPh: "例如：伊克巴尔·塞普蒂安",
-    school: "学校名称（选填）", schoolPh: "例如：巴图拉贾第一中学",
+    time: "课时安排", semester: "学期", teacher: "授课教师（选填）",
+    school: "学校名称（选填）", schoolPh: "例如：北京市第一中学",
     gen: "生成教案", sample: "试试示例", hint: "结果的每一部分都可以直接编辑。点击文字即可修改。",
     save: "保存", copy: "复制", dl: "下载（.md）", print: "打印／PDF",
     saved: "已保存 ✓",
@@ -1250,8 +1270,8 @@ Object.assign(UIL, {
     infoNote: "중요: 생성된 문서는 자동 초안입니다. 수업에 사용하기 전에 교사가 반드시 검토하고 조정해야 합니다. 자신의 학급을 진정으로 아는 사람은 교사뿐입니다. RPP AI는 교사의 전문적 판단을 대신하지 않습니다.",
     subject: "교과", grade: "학년", topic: "단원", topicPh: "예: 설명문",
     country: "국가",
-    time: "시간 배당", semester: "학기", teacher: "지도 교사 이름(선택)", teacherPh: "예: 이크발 셉티안",
-    school: "학교 이름(선택)", schoolPh: "예: 바투라자 중학교",
+    time: "시간 배당", semester: "학기", teacher: "지도 교사 이름(선택)",
+    school: "학교 이름(선택)", schoolPh: "예: 서울중학교",
     gen: "지도안 만들기", sample: "예시 체험하기", hint: "결과의 모든 항목을 직접 편집할 수 있습니다. 텍스트를 클릭하여 바꾸세요.",
     save: "저장", copy: "복사", dl: "다운로드(.md)", print: "인쇄／PDF",
     saved: "저장됨 ✓",
@@ -1323,8 +1343,8 @@ Object.assign(UIL, {
     infoNote: "중요: 북한의 수업 지도안 양식은 공개 자료에서 검증할 수 없습니다. 이 앱은 북한 양식을 지어내지 않으며, 아래에 표시되는 것은 역량 기반 일반 템플릿일 뿐 북한 양식이 아닙니다.",
     subject: "교과", grade: "학년", topic: "단원", topicPh: "예: 설명문",
     country: "국가",
-    time: "시간 배당", semester: "학기", teacher: "지도 교사 이름(선택)", teacherPh: "예: 이크발 셉티안",
-    school: "학교 이름(선택)", schoolPh: "예: 바투라자 중학교",
+    time: "시간 배당", semester: "학기", teacher: "지도 교사 이름(선택)",
+    school: "학교 이름(선택)", schoolPh: "예: 평양제1중학교",
     gen: "지도안 만들기", sample: "예시 체험하기", hint: "결과의 모든 항목을 직접 편집할 수 있습니다. 텍스트를 클릭하여 바꾸세요.",
     save: "저장", copy: "복사", dl: "다운로드(.md)", print: "인쇄／PDF",
     saved: "저장됨 ✓",
@@ -1399,8 +1419,8 @@ Object.assign(UIL, {
     infoNote: "مهم: الوثيقة المُنشأة مسودة تلقائية. يجب على المعلم مراجعتها وتكييفها قبل استخدامها في التدريس، لأنه وحده من يعرف صفه حقاً. RPP AI لا يحل محل الحكم المهني للمعلم.",
     subject: "المادة الدراسية", grade: "الصف", topic: "موضوع الدرس", topicPh: "مثال: النص الوصفي",
     country: "الدولة",
-    time: "المدة الزمنية", semester: "الفصل الدراسي", teacher: "اسم المعلم (اختياري)", teacherPh: "مثال: إقبال سيبتيان",
-    school: "اسم المدرسة (اختياري)", schoolPh: "مثال: مدرسة باتوراجا",
+    time: "المدة الزمنية", semester: "الفصل الدراسي", teacher: "اسم المعلم (اختياري)",
+    school: "اسم المدرسة (اختياري)", schoolPh: "مثال: مدرسة الرياض المتوسطة",
     gen: "إنشاء تحضير الدرس", sample: "جرّب مثالاً", hint: "كل أقسام النتيجة قابلة للتحرير مباشرة. انقر على النص ثم غيّره.",
     save: "حفظ", copy: "نسخ", dl: "تنزيل (.md)", print: "طباعة / PDF",
     saved: "تم الحفظ ✓",
@@ -1472,8 +1492,8 @@ Object.assign(UIL, {
     infoNote: "مهم: الوثيقة المُنشأة مسودة تلقائية. يجب على المعلم مراجعتها وتكييفها قبل استخدامها في التدريس، لأنه وحده من يعرف صفه حقاً. RPP AI لا يحل محل الحكم المهني للمعلم.",
     subject: "المبحث", grade: "الصف", topic: "موضوع الدرس", topicPh: "مثال: النص الوصفي",
     country: "الدولة",
-    time: "المدة الزمنية", semester: "الفصل الدراسي", teacher: "اسم المعلم (اختياري)", teacherPh: "مثال: إقبال سيبتيان",
-    school: "اسم المدرسة (اختياري)", schoolPh: "مثال: مدرسة باتوراجا",
+    time: "المدة الزمنية", semester: "الفصل الدراسي", teacher: "اسم المعلم (اختياري)",
+    school: "اسم المدرسة (اختياري)", schoolPh: "مثال: مدرسة غزة الأساسية",
     gen: "إنشاء نموذج الدرس", sample: "جرّب مثالاً", hint: "كل أقسام النتيجة قابلة للتحرير مباشرة. انقر على النص ثم غيّره.",
     save: "حفظ", copy: "نسخ", dl: "تنزيل (.md)", print: "طباعة / PDF",
     saved: "تم الحفظ ✓",
@@ -1548,8 +1568,8 @@ Object.assign(UIL, {
     infoNote: "Important: the generated document is an automatic draft. Teachers must review and adapt it before using it in class, because only the teacher truly understands their classroom.", /* FALLBACK EN */
     subject: "មុខវិជ្ជា", grade: "ថ្នាក់", topic: "ប្រធានបទ", topicPh: "ឧ. អត្ថបទពិពណ៌នា",
     country: "ប្រទេស",
-    time: "ពេលវេលា", semester: "ឆមាស", teacher: "ឈ្មោះគ្រូ (មិនចាំបាច់)", teacherPh: "ឧ. អ៊ិកបាល់ សេបធៀន",
-    school: "ឈ្មោះសាលា (មិនចាំបាច់)", schoolPh: "ឧ. សាលាបាទូរ៉ាចា",
+    time: "ពេលវេលា", semester: "ឆមាស", teacher: "ឈ្មោះគ្រូ (មិនចាំបាច់)",
+    school: "ឈ្មោះសាលា (មិនចាំបាច់)", schoolPh: "ឧ. វិទ្យាល័យព្រះសីហនុ",
     gen: "បង្កើតផែនការមេរៀន", sample: "សាកល្បងឧទាហរណ៍", hint: "គ្រប់ផ្នែកទាំងអស់អាចកែបានដោយផ្ទាល់។ ចុចលើអត្ថបទ រួចកែប្រែ។",
     save: "រក្សាទុក", copy: "ចម្លង", dl: "ទាញយក (.md)", print: "បោះពុម្ព / PDF",
     saved: "រក្សាទុកแล้ว ✓",
@@ -2603,7 +2623,7 @@ function buildMY(k) {
   const inner =
     cNote(k.code, "Rancangan Pengajaran Harian (RPH)", "Malaysia", "KSSR (Semakan 2017) / KSSM; DSKP (BPK, KPM)",
       "Format BPK/KPM (10 bahagian). KPM (17 Feb 2023) juga membenarkan RPH ringkas — hanya objektif, pengajaran, dan refleksi. Untuk sekolah rendah, hanya SATU Standard Pembelajaran (SP) bagi setiap pelajaran.", noteDraftFor(k.code)) +
-    cSec("Maklumat Pelajaran", `<div class="tbl-wrap"><table class="identitas"><tr><td>Mata Pelajaran</td><td>${esc(k.subject)}</td></tr><tr><td>Kelas / Masa</td><td>Kelas ${esc(k.kelas)} · ${k.menit} minit (${k.jp} JP)</td></tr><tr><td>Tema / Tajuk</td><td>${esc(k.topik)}</td></tr><tr><td>Guru</td><td>${esc(k.guru || "................................")}</td></tr><tr><td>Sekolah</td><td>${esc(k.sekolah || "................................")}</td></tr><tr><td>Tarikh</td><td>${esc(k.tanggal)}</td></tr></table></div>`) +
+    cSec("Maklumat Pelajaran", `<div class="tbl-wrap"><table class="identitas"><tr><td>Mata Pelajaran</td><td>${esc(k.subject)}</td></tr><tr><td>Kelas / Masa</td><td>Kelas ${esc(k.kelas)} · ${k.menit} minit</td></tr><tr><td>Tema / Tajuk</td><td>${esc(k.topik)}</td></tr><tr><td>Guru</td><td>${esc(k.guru || "................................")}</td></tr><tr><td>Sekolah</td><td>${esc(k.sekolah || "................................")}</td></tr><tr><td>Tarikh</td><td>${esc(k.tanggal)}</td></tr></table></div>`) +
     cSec("Standard Pembelajaran (SP)", cP(`Kod SP daripada DSKP untuk ${k.topik} — guru menulis kodnya di sini (cth: 1.7.2) beserta pernyataannya. Hanya satu SP bagi satu pelajaran (sekolah rendah).`)) +
     cSec("Objektif (Objektif Pembelajaran)", `<p>Pada akhir pengajaran dan pembelajaran ini, murid akan dapat:</p>${cOl(k.obj)}`) +
     cSec("Aktiviti (Aktiviti Pengajaran dan Pembelajaran)", `<p><strong>1. Set Induksi.</strong> ${esc(k.open)}</p><p><strong>2. Penyampaian / Perkembangan.</strong></p>${cOl(k.steps)}<p><strong>3. Penutup.</strong> ${esc(k.close)}</p><p>Aktiviti berpusatkan murid (PAK21 — Pembelajaran Abad ke-21), berkumpulan/berpasangan/individu, menerapkan KBAT (Kemahiran Berfikir Aras Tinggi).</p>`) +
@@ -3226,6 +3246,40 @@ function closeConfirm(val) {
   if (confirmResolve) { const r = confirmResolve; confirmResolve = null; r(val); }
 }
 
+/* ---------- placeholder generik nama guru (v4.2) ----------
+   TEACHER_PH[langCode]: placeholder input "Nama Guru" — SELALU generik
+   ("Nama Kamu" + gelar bila ada), BUKAN nama orang. Satu sumber kebenaran;
+   jangan taruh lagi kunci placeholder guru di blok-blok UIL.
+   Terpisah dari COUNTRY_SAMPLES: data "Coba contoh" tetap memakai nama
+   sample nyata (mis. RU "Анна Сергеевна Иванова") — itu isi form, bukan
+   placeholder. Gelar: id S.Pd. (Sarjana Pendidikan); en S.Pd. dipertahankan
+   karena gurunya tetap guru Indonesia, hanya bahasa UI yang Inggris;
+   us M.Ed.; au B.Ed.; de M.Ed.; my B.Ed. (Ijazah Sarjana Muda Pendidikan);
+   fr/ru/ua/th/jp/vn/cn/kr/kp/sa/ps tanpa gelar (tidak ada konvensi
+   post-nominal untuk guru); pl "mgr" ditulis SEBELUM nama; kh nama generik
+   Khmer pendek (fallback jujur); kp bahasa Korea hanya untuk UI. */
+const TEACHER_PH = {
+  id: "misal: Nama Kamu, S.Pd.",
+  en: "e.g. Your Name, S.Pd.",
+  us: "e.g. Your Name, M.Ed.",
+  au: "e.g. Your Name, B.Ed.",
+  de: "z. B.: Ihr Name, M.Ed.",
+  fr: "ex. : Votre nom",
+  ru: "напр.: Ваше имя и отчество",
+  ua: "напр.: Ваше ім'я та по батькові",
+  pl: "np.: mgr Imię Nazwisko",
+  my: "cth: Nama Anda, B.Ed.",
+  th: "เช่น ชื่อของคุณ",
+  jp: "例：あなたのお名前",
+  vn: "vd: Tên của bạn",
+  cn: "例如：您的姓名",
+  kr: "예: 당신의 이름",
+  kp: "예: 당신의 이름",
+  sa: "مثال: اسمك",
+  ps: "مثال: اسمك",
+  kh: "ឧ. ឈ្មោះរបស់អ្នក"
+};
+
 /* ---------- lokalisasi UI mengikuti negara ---------- */
 function applyUILanguage(code) {
   code = COUNTRY_CODES.includes(code) ? code : "id";
@@ -3241,7 +3295,7 @@ function applyUILanguage(code) {
   document.title = u.title || document.title;
   const heroImg = $("heroTeacher"); if (heroImg) heroImg.alt = u.heroAlt;
   $("topik").placeholder = u.topicPh;
-  $("guru").placeholder = u.teacherPh;
+  $("guru").placeholder = TEACHER_PH[langCode] || TEACHER_PH.id;
   $("sekolah").placeholder = u.schoolPh;
   const hs = $("histSearch"); if (hs) hs.placeholder = u.histSearchPh;
   /* toggle ID-EN hanya aktif saat negara = Indonesia */
@@ -3688,7 +3742,7 @@ function setTheme(t) {
    Korea Utara: isinya tetap contoh berbahasa Korea, tetapi dokumen yang
    dihasilkan tetap pemberitahuan "tidak terverifikasi" + template umum. */
 const COUNTRY_SAMPLES = {
-  id: { subject: "Bahasa Indonesia", kelas: "7", topik: "Teks Deskripsi", topikEn: "Descriptive Text", jp: "2", semester: "1", pertemuan: "2", model: "pbl", qCount: "3", qType: "mc", guru: "Ibu Sari Wijaya, S.Pd.", sekolah: "SMP Negeri 1 Baturaja" },
+  id: { subject: "Bahasa Indonesia", kelas: "7", topik: "Teks Deskripsi", topikEn: "Descriptive Text", jp: "2", semester: "1", pertemuan: "2", model: "pbl", qCount: "3", qType: "mc", guru: "Ibu Sari Wijaya, S.Pd.", sekolah: "SMP Negeri 1 Muaralima" },
   us: { subject: "Bahasa Indonesia", kelas: "7", topik: "Descriptive Text", jp: "2", semester: "1", pertemuan: "2", model: "pbl", qCount: "3", qType: "mc", guru: "Ms. Sarah Johnson", sekolah: "Lincoln Middle School" },
   au: { subject: "Bahasa Indonesia", kelas: "7", topik: "Descriptive Text", jp: "2", semester: "1", pertemuan: "2", model: "pbl", qCount: "3", qType: "mc", guru: "Ms. Emily Carter", sekolah: "Brisbane State High School" },
   ru: { subject: "Bahasa Indonesia", kelas: "7", topik: "Описание природы", jp: "2", semester: "1", pertemuan: "2", model: "pbl", qCount: "3", qType: "mc", guru: "Анна Сергеевна Иванова", sekolah: "Средняя школа № 5, Москва" },
