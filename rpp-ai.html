@@ -2078,6 +2078,9 @@ function uiLangCode() {
   return c === "id" ? mode : c;
 }
 const U = () => UIL[uiLangCode()] || UIL.id;
+/* bahasa entri riwayat: ikut negara entri itu, bukan bahasa UI yang sedang aktif */
+const entryLangCode = x => ((x.country && x.country !== "id") ? x.country : (x.mode || "id"));
+const UEntry = x => UIL[entryLangCode(x)] || UIL.id;
 
 const PENDAHULUAN = [
   "Guru membuka pembelajaran dengan salam, doa, dan memeriksa kehadiran. Guru menyampaikan tujuan pembelajaran hari ini dan mengaitkannya dengan pengalaman siswa.",
@@ -3568,11 +3571,11 @@ function saveHistory(h) { try { localStorage.setItem("rpp_history", JSON.stringi
 function renderHistory() {
   const h = loadHistory();
   const q = ($("histSearch") && $("histSearch").value ? $("histSearch").value : "").trim().toLowerCase();
-  const rows = h.map((x, i) => ({ x, i })).filter(({ x }) => !q || `${x.topik || ""} ${x.subject || ""} ${x.kelas || ""}`.toLowerCase().includes(q));
+  const rows = h.map((x, i) => ({ x, i })).filter(({ x }) => !q || `${x.topik || ""} ${x.subject || ""} ${x.kelas || ""} ${x.guru || ""} ${x.sekolah || ""}`.toLowerCase().includes(q));
   $("historyList").innerHTML = rows.length ? rows.map(({ x, i }) =>
-    `<div class="hist-row"><div><strong>${esc(x.topik || "-")}</strong><span class="muted"> · ${esc(subjectLabel(x.subject, x.country || "id"))} · ${esc(U().gradeFmt(x.kelas || "7"))} · ${esc(countryLabel(x.country || "id", uiLangCode()))} · ${esc(x.tanggal || "")}</span></div>
-    <button class="btn btn-ghost" onclick="loadSaved(${i})">${U().openBtn}</button>
-    <button class="btn btn-ghost" onclick="deleteSaved(${i})">${U().delBtn}</button></div>`).join("")
+    `<div class="hist-row"><div><strong>${esc(x.topik || "-")}</strong><span class="muted"> · ${esc(subjectLabel(x.subject, x.country || "id"))} · ${esc(UEntry(x).gradeFmt(x.kelas || "7"))} · ${esc(countryLabel(x.country || "id", uiLangCode()))} · ${esc(x.tanggal || "")}</span></div>
+    <button class="btn btn-ghost" onclick="loadSaved(${i})">${UEntry(x).openBtn}</button>
+    <button class="btn btn-ghost" onclick="deleteSaved(${i})">${UEntry(x).delBtn}</button></div>`).join("")
     : `<p class="empty">${q ? U().histEmptySearch : U().emptyHist}</p>`;
 }
 async function clearHistory() {
