@@ -3572,10 +3572,13 @@ function renderHistory() {
   const h = loadHistory();
   const q = ($("histSearch") && $("histSearch").value ? $("histSearch").value : "").trim().toLowerCase();
   const rows = h.map((x, i) => ({ x, i })).filter(({ x }) => !q || `${x.topik || ""} ${x.subject || ""} ${x.kelas || ""} ${x.guru || ""} ${x.sekolah || ""}`.toLowerCase().includes(q));
-  $("historyList").innerHTML = rows.length ? rows.map(({ x, i }) =>
-    `<div class="hist-row"><div><strong>${esc(x.topik || "-")}</strong><span class="muted"> · ${esc(subjectLabel(x.subject, x.country || "id"))} · ${esc(UEntry(x).gradeFmt(x.kelas || "7"))} · ${esc(countryLabel(x.country || "id", uiLangCode()))} · ${esc(x.tanggal || "")}</span></div>
-    <button class="btn btn-ghost" onclick="loadSaved(${i})">${UEntry(x).openBtn}</button>
-    <button class="btn btn-ghost" onclick="deleteSaved(${i})">${UEntry(x).delBtn}</button></div>`).join("")
+  $("historyList").innerHTML = rows.length ? rows.map(({ x, i }) => {
+    /* label per entri memakai bahasa negara entri itu (bukan bahasa UI yang aktif) */
+    const ux = UEntry(x);
+    return `<div class="hist-row"><div><strong>${esc(x.topik || "-")}</strong><span class="muted"> · ${esc(subjectLabel(x.subject, x.country || "id"))} · ${esc(ux.gradeFmt(x.kelas || "7"))} · ${esc(countryLabel(x.country || "id", uiLangCode()))} · ${esc(x.tanggal || "")}</span></div>
+    <button class="btn btn-ghost" onclick="loadSaved(${i})">${esc(ux.openBtn)}</button>
+    <button class="btn btn-ghost" onclick="deleteSaved(${i})">${esc(ux.delBtn)}</button></div>`;
+  }).join("")
     : `<p class="empty">${q ? U().histEmptySearch : U().emptyHist}</p>`;
 }
 async function clearHistory() {
