@@ -3235,15 +3235,22 @@ function clearTopicError() {
 /* ---------- dialog konfirmasi in-page (pengganti window.confirm) ---------- */
 let confirmResolve = null;
 function confirmDlg(msg) {
+  /* jangan menumpuk dialog: permintaan kedua langsung dijawab "batal" */
+  if (confirmResolve) return Promise.resolve(false);
   return new Promise(res => {
     confirmResolve = res;
-    $("confirmMsg").textContent = msg;
+    const m = $("confirmMsg");
+    if (m) m.textContent = msg;
     openModal("confirmModal");
+    /* pindahkan fokus ke tombol: Enter tidak memicu aksi di belakang dialog */
+    const ok = $("confirmOkBtn");
+    if (ok) ok.focus();
   });
 }
 function closeConfirm(val) {
   closeModal("confirmModal");
   if (confirmResolve) { const r = confirmResolve; confirmResolve = null; r(val); }
+  const t = $("topik"); if (t) t.focus({ preventScroll: true });
 }
 
 /* ---------- placeholder generik nama guru (v4.2) ----------
@@ -3349,10 +3356,19 @@ function applyUILanguage(code) {
 }
 
 /* ganti negara: UI langsung berganti bahasa; dokumen yang belum diedit ikut berganti */
-function onCountryChange() {
+async function onCountryChange() {
   const code = $("country") ? $("country").value : "id";
+  const prevCountry = (currentInput && currentInput.country) || "id";
+  /* dokumen yang sudah diedit jangan dibiarkan berbahasa negara lama */
+  if (currentRPP && docIsEdited()) {
+    const okSwitch = await confirmDlg(U().confirmNew || U().confirmMode || "");
+    if (!okSwitch) {
+      if ($("country")) $("country").value = prevCountry;
+      return;
+    }
+  }
   applyUILanguage(code);
-  if (currentRPP && $("topik").value.trim() && !docIsEdited()) {
+  if (currentRPP && $("topik").value.trim()) {
     currentInput = readForm();
     currentRPP = generateRPP(currentInput, mode);
     renderRPP(currentRPP, false);
@@ -3395,11 +3411,14 @@ function readForm() {
   };
 }
 async function doGenerate() {
-  const input = readForm();
-  if (!input.topik) { showTopicError(); return; }
+  const check = readForm();
+  if (!check.topik) { showTopicError(); return; }
   clearTopicError();
   /* dokumen lama yang sudah diedit tidak ditimpa tanpa izin */
   if (currentRPP && docIsEdited() && !(await confirmDlg(U().confirmNew))) return;
+  /* baca formulir LAGI setelah dialog: jangan pakai isian basi kalau guru mengubahnya */
+  const input = readForm();
+  if (!input.topik) { showTopicError(); return; }
   currentInput = input;
   currentRPP = generateRPP(input, mode);
   const dn = $("draftNote"); if (dn) dn.hidden = true;
