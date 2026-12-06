@@ -135,7 +135,7 @@ teacher review flow.
 - `app.js` — subject knowledge base, generator, rendering, history
 - `rpp-ai.html` — single-file build (CSS + JS inlined) for easy sharing
 - `manifest.json` + `sw.js` — PWA manifest and service worker (offline shell)
-- `guru-pns.png` — hero illustration (also the PWA icon)
+- `favicon.png` + `apple-touch-icon.png` — site icon and PWA icon (generated)
 
 ## License
 

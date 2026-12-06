@@ -1,11 +1,13 @@
 // RPP AI - service worker: cache app shell supaya bisa dibuka offline setelah muat pertama.
 // Hanya didaftarkan saat disajikan lewat http(s); file:// dan single-file build tidak memakai ini.
-const CACHE = "rpp-ai-v2";
+const CACHE = "rpp-ai-v3";
 const SHELL = [
   "index.html",
   "styles.css",
   "app.js",
   "manifest.json",
+  "favicon.png",
+  "apple-touch-icon.png",
   "https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
 ];
 
